@@ -163,6 +163,24 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 
 .collection-info { padding: 1.25rem 1.5rem 1.75rem; text-align: center; font-size: 0.92rem; text-wrap: balance; }
 
+/* In use ----------------------------------------- */
+
+.in-use { background: var(--panel); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); margin: clamp(3rem, 6vw, 4.5rem) 0; }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: var(--cream); font-variant-numeric: tabular-nums; }
+.stats dd { margin: 0.75rem 0 0; max-width: 18em; color: var(--muted); text-wrap: pretty; }
+
+.index { list-style: none; columns: 2; column-gap: clamp(2rem, 4vw, 4rem); }
+.index li { break-inside: avoid; border-top: 1px solid var(--line); }
+.index a { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 0.9rem 0; font-weight: 400; text-decoration: none; transition: color 0.2s, padding 0.2s; }
+.index .who span { color: var(--muted); margin-left: 0.5rem; transition: color 0.2s; }
+.index .count { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; transition: color 0.2s; }
+.index a:hover { color: var(--cream); padding-left: 0.5rem; }
+.index a:hover .who span, .index a:hover .count { color: var(--cream); }
+.index-note { margin-top: 2rem; max-width: 40em; color: var(--muted); font-size: 0.95rem; }
+
 /* Features ----------------------------------------- */
 
 .features { background: var(--ink); }
@@ -173,7 +191,7 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 
 /* Get started ----------------------------------------- */
 
-.start { background: var(--panel); }
+.start { background: var(--panel-2); }
 .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 4vw, 4rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
 .steps li { counter-increment: step; }
 .steps li::before {
@@ -233,7 +251,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* Small screens ----------------------------------------- */
 
 @media (max-width: 800px) {
-  .triad, .feature-grid, .steps { grid-template-columns: 1fr; }
+  .triad, .feature-grid, .steps, .stats { grid-template-columns: 1fr; }
+  .index { columns: 1; }
+  .index .who span { display: block; margin-left: 0; font-size: 0.92rem; }
   .triad { gap: 3.5rem; }
   .triad li { max-width: 26em; margin-inline: auto; }
   .steps { gap: 2.5rem; }
