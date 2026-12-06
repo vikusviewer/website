@@ -2,7 +2,7 @@
 
 The website of [VIKUS Viewer](https://vikusviewer.org).
 
-The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is a small script for the arrow buttons of the collections band. GitHub Pages serves the repository root as it is.
+The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is `assets/site.js`, a small script for the arrow buttons of the collections band and the "Show all" button of the project list. GitHub Pages serves the repository root as it is.
 
 ## Edit
 

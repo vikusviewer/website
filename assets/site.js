@@ -33,3 +33,20 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+// "Show all" for the list of projects. Without JavaScript the list is fully visible.
+(function () {
+  var wrap = document.getElementById("index");
+  var button = document.getElementById("index-toggle");
+  if (!wrap || !button) return;
+
+  var label = button.textContent;
+  wrap.classList.add("collapsed");
+  button.hidden = false;
+
+  button.addEventListener("click", function () {
+    var open = wrap.classList.toggle("collapsed") === false;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Show fewer" : label;
+  });
+})();
