@@ -2,17 +2,18 @@
 
 The website of [VIKUS Viewer](https://vikusviewer.org).
 
-The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step, no JavaScript and no external requests. GitHub Pages serves the repository root as it is.
+The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is a small script for the arrow buttons of the collections band. GitHub Pages serves the repository root as it is.
 
 ## Edit
 
 - `index.html`: the page
+- `imprint.html`, `privacy.html`: legal pages
 - `assets/style.css`: all styles
 - `assets/collections/`: screenshots of the showcased collections (WebP)
 - `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
 - `CNAME`: the custom domain for GitHub Pages
 
-To add a collection, copy one of the `<section class="collection">` blocks in `index.html` and set its colours in the `style` attribute.
+To add a collection, copy one of the `<li class="collection">` blocks in `index.html` and set its colours in the `style` attribute.
 
 ## Preview locally
 

@@ -86,36 +86,67 @@ section { padding: 5rem 0; }
 .features img { width: 70%; margin: 0 auto; }
 .features p { text-wrap: pretty; }
 
-/* Intro bands ----------------------------------------- */
-
-.band { background: var(--grey-3); padding: 3rem 0; text-align: center; font-size: 1.35rem; }
-
 /* Collections ----------------------------------------- */
 
-.collection { --bg: #1d1e20; --circle: var(--cream); --circle-text: #000; --caption: #fff; padding: 0; background: var(--bg); color: var(--caption); }
-.collection .container { position: relative; }
-.collection-link { display: block; position: relative; text-decoration: none; }
-.collection-link img { width: 100%; }
+.collections { background: var(--grey-3); padding: 0; }
+.collections-title { padding: 3rem 0; text-align: center; font-size: 1.35rem; }
+
+.slider { position: relative; }
+
+.track {
+  display: flex; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--grey-1) var(--black);
+}
+.has-slider .track { scrollbar-width: none; }
+.has-slider .track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline-offset: -3px; }
+
+.collection {
+  --bg: #1d1e20; --caption: #fff;
+  flex: 0 0 min(36rem, 86vw);
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--bg); color: var(--caption);
+}
+
+.collection-link { display: block; position: relative; text-decoration: none; container-type: inline-size; }
+.collection-link img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 .circle {
   position: absolute; top: 50%; left: 50%;
-  width: min(16rem, 44vw); aspect-ratio: 1;
+  width: 40%; aspect-ratio: 1;
   display: grid; place-items: center;
-  padding: 1rem;
+  padding: 0.5rem;
   border-radius: 50%;
   background: var(--circle, var(--cream)); color: var(--circle-text, #000);
   text-align: center; text-transform: uppercase; letter-spacing: 0.1em;
-  font-weight: 900; font-size: clamp(1.1rem, 3.4vw, 2rem); line-height: 1.25;
+  font-weight: 900; font-size: 1.2rem; font-size: clamp(0.85rem, 4.6cqw, 1.5rem); line-height: 1.25;
   transform: translate(-50%, -50%);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s;
 }
 .collection-link:hover .circle, .collection-link:focus-visible .circle { background: var(--grey-2); color: #fff; transform: translate(-50%, -50%) scale(1.06); }
 .collection-link:focus-visible { outline-offset: -3px; }
 
-.collection-info { padding: 1em; text-align: center; font-size: 1rem; font-weight: 400; text-wrap: balance; }
+.collection-info { padding: 1.25rem 1.5rem 1.75rem; text-align: center; font-size: 0.95rem; font-weight: 400; text-wrap: balance; }
 
-.collection.cover { background-size: cover; background-position: center; }
-.collection.cover .collection-link { aspect-ratio: 3 / 2; }
+.slider-button {
+  position: absolute; top: calc(min(36rem, 86vw) / 3); z-index: 2;
+  width: 3.25rem; height: 3.25rem;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; padding: 0;
+  background: var(--black); color: #fff; cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.slider-button[hidden] { display: none; }
+.slider-button:hover { background: var(--grey-1); }
+.slider-button:disabled { opacity: 0; pointer-events: none; }
+.slider-button.prev { left: 1rem; }
+.slider-button.prev svg { transform: scaleX(-1); }
+.slider-button.next { right: 1rem; }
 
 /* Get started ----------------------------------------- */
 
@@ -139,7 +170,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .institutions p { font-size: 1.25rem; max-width: 36rem; }
 .institutions p + p { margin-top: 1.5rem; }
 
-.circle.static { position: static; transform: none; width: min(14rem, 60vw); font-size: 1.4rem; text-decoration: none; }
+.circle.static { position: static; transform: none; width: min(14rem, 60vw); padding: 1rem; font-size: 1.4rem; text-decoration: none; }
 .circle.static:hover, .circle.static:focus-visible { background: var(--grey-1); color: #fff; transform: scale(1.06); }
 
 /* Info ----------------------------------------- */
@@ -159,6 +190,19 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .footer-links a { text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
 .footer-links a:hover { opacity: 1; text-decoration: underline; }
 
+/* Legal pages ----------------------------------------- */
+
+.header.small { padding-bottom: 3rem; }
+.header.small .nav { padding-bottom: 2.5rem; }
+.legal { background: var(--grey-2); }
+.legal .container { max-width: 42rem; }
+.legal h2 { margin-top: 3.5rem; }
+.legal h2:first-child { margin-top: 0; }
+.legal p, .legal ul, .legal address { margin: 0 0 1.25rem; font-style: normal; }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin-bottom: 0.5rem; }
+.legal .updated { margin-top: 3.5rem; opacity: 0.7; font-size: 1rem; }
+
 /* 404 ----------------------------------------- */
 
 .notfound { min-height: 100vh; display: grid; place-content: center; text-align: center; background: var(--grey-1); gap: 1.5rem; }
@@ -167,7 +211,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 @media (max-width: 740px) {
   section { padding: 4rem 0; }
-  .teaser, .collection { padding: 0; }
+  .teaser, .collections { padding: 0; }
   .header { padding-bottom: 4rem; }
   .nav { padding-bottom: 3rem; }
   .features { grid-template-columns: 1fr; gap: 2rem; margin-top: 4rem; }
@@ -176,8 +220,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .features .time-text { order: 4; }
   .steps { grid-template-columns: 1fr; }
   .institutions .container { grid-template-columns: 1fr; justify-items: center; }
-  .collection .container { width: 100%; }
-  .collection-info { padding: 1em 1.5em; }
+  .slider-button { width: 2.75rem; height: 2.75rem; }
+  .slider-button.prev { left: 0.5rem; }
+  .slider-button.next { right: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

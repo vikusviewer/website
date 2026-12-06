@@ -63,80 +63,55 @@
     </div>
   </section>
 
-  <section class="band" id="collections">
-    <div class="container">
-      <p>Try out <em>VIKUS Viewer</em> with these cultural collections:</p>
-    </div>
-  </section>
-
-  <section class="collection">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer">
-        <img src="assets/collections/fw4.webp" alt="Screenshot of Past Visions: drawings stacked in columns by year above a timeline" width="1600" height="1000" loading="lazy">
-        <span class="circle">Past<br>Visions</span>
-      </a>
-      <p class="collection-info">
-        6905 drawings by Frederick William IV of Prussia (1795–1861)<br> made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="collection" style="--bg:#9f6416; --circle:#f8e0bd; --circle-text:#422c0e; --caption:#000;">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/goethe/" aria-label="Open Goethe’s Library in VIKUS Viewer">
-        <img src="assets/collections/goethe.webp" alt="Screenshot of Goethe’s Library: book covers arranged by year with timeline notes" width="1426" height="951" loading="lazy">
-        <span class="circle">Goethe’s Library</span>
-      </a>
-      <p class="collection-info">
-        3273 books contained in the library of Johann Wolfgang von Goethe (1749–1832)<br> made available in collaboration with <a href="http://www.mww-forschung.de">Forschungsverbund Marbach Weimar Wolfenbüttel</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="collection" style="--bg:#999989; --circle:#eeefe1; --caption:#000;">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/recs/" aria-label="Open Pamphlet leaflets in VIKUS Viewer">
-        <img src="assets/collections/recs.webp" alt="Screenshot of the pamphlet collection: title pages grouped by year" width="1500" height="1000" loading="lazy">
-        <span class="circle">Pamphlet leaflets</span>
-      </a>
-      <p class="collection-info">
-        212 multi-page pamphlets from the time of the Seven Years’ War (1756–1763)<br> made available in collaboration with the <a href="https://recs.hypotheses.org">Research Center Sanssouci</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="collection" style="--bg:#f8f9fb; --circle:#c6c6cb; --caption:#000;">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/muenzen/" aria-label="Open Prussian Coins in VIKUS Viewer">
-        <img src="assets/collections/muenzen.webp" alt="Screenshot of Prussian Coins: coins stacked in columns by year" width="1500" height="1000" loading="lazy">
-        <span class="circle">Prussian Coins</span>
-      </a>
-      <p class="collection-info">
-        1506 coins of Brandenburg-Prussian origin dating from 16th to 19th century<br> made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="collection" style="--bg:#eee8d5; --circle:#326f86; --circle-text:#eae2cb; --caption:#000;">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/vangogh/" aria-label="Open Vincent Van Gogh in VIKUS Viewer">
-        <img src="assets/collections/vangogh.webp" alt="Screenshot of the Van Gogh collection: paintings and drawings grouped by year" width="1440" height="960" loading="lazy">
-        <span class="circle">Vincent<br>Van Gogh</span>
-      </a>
-      <p class="collection-info">
-        986 drawings and paintings by Vincent van Gogh (1853–90) from <a href="https://www.vangoghmuseum.nl/">Van Gogh Museum</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="collection cover" style="--bg:#f6f7f9; --circle:#f53987; --caption:#000; background-image:url(assets/collections/artofthemarch.webp);">
-    <div class="container">
-      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/artofthemarch/" aria-label="Open Art of the March in VIKUS Viewer">
-        <span class="circle">Art of the March</span>
-      </a>
-      <p class="collection-info">
-        5949 protest signs collected after the Boston Women’s March on January 21, 2017<br> made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/">researchers from the Northeastern University</a>.
-      </p>
+  <section class="collections" id="collections" aria-labelledby="collections-title">
+    <p class="collections-title container" id="collections-title">Try out <em>VIKUS Viewer</em> with these cultural collections:</p>
+    <div class="slider">
+      <ul class="track" tabindex="0" role="list" aria-label="Collections, scroll sideways for more">
+        <li class="collection">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer">
+            <img src="assets/collections/fw4.webp" alt="Screenshot of Past Visions: drawings stacked in columns by year above a timeline" width="1600" height="1000" loading="lazy">
+            <span class="circle">Past<br>Visions</span>
+          </a>
+          <p class="collection-info">6905 drawings by Frederick William IV of Prussia (1795–1861) made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.</p>
+        </li>
+        <li class="collection" style="--bg:#9f6416; --circle:#f8e0bd; --circle-text:#422c0e; --caption:#000;">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/goethe/" aria-label="Open Goethe’s Library in VIKUS Viewer">
+            <img src="assets/collections/goethe.webp" alt="Screenshot of Goethe’s Library: book covers arranged by year with timeline notes" width="1426" height="951" loading="lazy">
+            <span class="circle">Goethe’s Library</span>
+          </a>
+          <p class="collection-info">3273 books contained in the library of Johann Wolfgang von Goethe (1749–1832) made available in collaboration with <a href="http://www.mww-forschung.de">Forschungsverbund Marbach Weimar Wolfenbüttel</a>.</p>
+        </li>
+        <li class="collection" style="--bg:#999989; --circle:#eeefe1; --caption:#000;">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/recs/" aria-label="Open Pamphlet leaflets in VIKUS Viewer">
+            <img src="assets/collections/recs.webp" alt="Screenshot of the pamphlet collection: title pages grouped by year" width="1500" height="1000" loading="lazy">
+            <span class="circle">Pamphlet leaflets</span>
+          </a>
+          <p class="collection-info">212 multi-page pamphlets from the time of the Seven Years’ War (1756–1763) made available in collaboration with the <a href="https://recs.hypotheses.org">Research Center Sanssouci</a>.</p>
+        </li>
+        <li class="collection" style="--bg:#f8f9fb; --circle:#c6c6cb; --caption:#000;">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/muenzen/" aria-label="Open Prussian Coins in VIKUS Viewer">
+            <img src="assets/collections/muenzen.webp" alt="Screenshot of Prussian Coins: coins stacked in columns by year" width="1500" height="1000" loading="lazy">
+            <span class="circle">Prussian Coins</span>
+          </a>
+          <p class="collection-info">1506 coins of Brandenburg-Prussian origin dating from 16th to 19th century made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.</p>
+        </li>
+        <li class="collection" style="--bg:#eee8d5; --circle:#326f86; --circle-text:#eae2cb; --caption:#000;">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/vangogh/" aria-label="Open Vincent Van Gogh in VIKUS Viewer">
+            <img src="assets/collections/vangogh.webp" alt="Screenshot of the Van Gogh collection: paintings and drawings grouped by year" width="1440" height="960" loading="lazy">
+            <span class="circle">Vincent<br>Van Gogh</span>
+          </a>
+          <p class="collection-info">986 drawings and paintings by Vincent van Gogh (1853–90) from <a href="https://www.vangoghmuseum.nl/">Van Gogh Museum</a>.</p>
+        </li>
+        <li class="collection" style="--bg:#f6f7f9; --circle:#f53987; --caption:#000;">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/artofthemarch/" aria-label="Open Art of the March in VIKUS Viewer">
+            <img src="assets/collections/artofthemarch.webp" alt="Screenshot of Art of the March: a dense grid of colourful protest signs" width="1500" height="1000" loading="lazy">
+            <span class="circle">Art of the March</span>
+          </a>
+          <p class="collection-info">5949 protest signs collected after the Boston Women’s March on January 21, 2017 made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/">researchers from the Northeastern University</a>.</p>
+        </li>
+      </ul>
+      <button class="slider-button prev" type="button" aria-label="Previous collection" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
+      <button class="slider-button next" type="button" aria-label="Next collection" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
     </div>
   </section>
 
@@ -190,10 +165,13 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="mailto:hello@vikusviewer.org">Contact</a>
         <a href="https://github.com/vikusviewer">GitHub</a>
+        <a href="imprint.html">Imprint</a>
+        <a href="privacy.html">Privacy policy</a>
       </nav>
     </div>
   </section>
 </footer>
 
+<script src="assets/slider.js" defer></script>
 </body>
 </html>
