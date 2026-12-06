@@ -178,13 +178,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .info { background: var(--light); color: #000; text-align: center; color-scheme: light; }
 .info :focus-visible { outline-color: #000; }
 .info .credit-main { max-width: 52rem; margin: 0 auto 3rem; font-size: clamp(1.3rem, 2.6vw, 1.75rem); text-wrap: pretty; }
-.info .credit { max-width: 46rem; margin: 0 auto; font-size: 1.25rem; text-wrap: pretty; }
+.info .credit { max-width: 46rem; margin: 0 auto 4rem; font-size: 1.25rem; text-wrap: pretty; }
 
-.logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 5rem; margin: 5rem 0; }
-.logos a { opacity: 0.6; transition: opacity 0.2s; }
-.logos a:hover { opacity: 1; }
-.logos .fhp { width: 16rem; }
-.logos .uclab { width: 10rem; }
 
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.5rem; font-size: 1rem; }
 .footer-links a { text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
