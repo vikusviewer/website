@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIKUS Viewer: Explore cultural collections along time, texture and themes</title>
+<meta name="description" content="VIKUS Viewer is an open-source, web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.">
+<link rel="canonical" href="https://vikusviewer.org/">
+<meta name="theme-color" content="#555555">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vikusviewer.org/">
+<meta property="og:title" content="VIKUS Viewer: Explore cultural collections along time, texture and themes">
+<meta property="og:description" content="VIKUS Viewer is an open-source, web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.">
+<meta property="og:image" content="https://vikusviewer.org/assets/teaser.jpg">
+<meta property="og:image:width" content="1250">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/lato-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#start">Get started</a>
+      <a href="#institutions">For institutions</a>
+      <a href="https://github.com/vikusviewer">GitHub</a>
+    </nav>
+    <h1 class="project-title">
+      <span class="project-title-main">VIKUS Viewer</span>
+      Explore cultural collections along time, texture and themes
+    </h1>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="teaser">
+    <picture>
+      <source srcset="assets/teaser.webp" type="image/webp">
+      <img src="assets/teaser.jpg" alt="Diagonal slices of six collections shown in VIKUS Viewer, each with its keywords, timeline and images" width="1250" height="500">
+    </picture>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <p class="lead"><em>VIKUS Viewer</em> is a web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.</p>
+
+      <div class="features">
+        <p>The keywords associated with collection items are visualized in an interactive list that indicates the frequency of themes in the collection and allows for flexible filtering. Keyword selections reveal the rich relationships among the themes of a collection.</p>
+        <img src="assets/motif-tags.svg" alt="" width="113" height="22">
+        <img class="time-figure" src="assets/motif-time.svg" alt="" width="103" height="47">
+        <p class="time-text">The items are positioned into columns above an event timeline that contextualizes the collection along major historic developments. Zooming into the canvas discloses more detailed information in the timeline and provides access to the intricate textures of the scanned or photographed cultural artifacts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collections">
+    <div class="container">
+      <p>Try out <em>VIKUS Viewer</em> with these cultural collections:</p>
+    </div>
+  </section>
+
+  <section class="collection">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer">
+        <img src="assets/collections/fw4.webp" alt="Screenshot of Past Visions: drawings stacked in columns by year above a timeline" width="1600" height="1000" loading="lazy">
+        <span class="circle">Past<br>Visions</span>
+      </a>
+      <p class="collection-info">
+        6905 drawings by Frederick William IV of Prussia (1795–1861)<br> made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="collection" style="--bg:#9f6416; --circle:#f8e0bd; --circle-text:#422c0e; --caption:#000;">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/goethe/" aria-label="Open Goethe’s Library in VIKUS Viewer">
+        <img src="assets/collections/goethe.webp" alt="Screenshot of Goethe’s Library: book covers arranged by year with timeline notes" width="1426" height="951" loading="lazy">
+        <span class="circle">Goethe’s Library</span>
+      </a>
+      <p class="collection-info">
+        3273 books contained in the library of Johann Wolfgang von Goethe (1749–1832)<br> made available in collaboration with <a href="http://www.mww-forschung.de">Forschungsverbund Marbach Weimar Wolfenbüttel</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="collection" style="--bg:#999989; --circle:#eeefe1; --caption:#000;">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/recs/" aria-label="Open Pamphlet leaflets in VIKUS Viewer">
+        <img src="assets/collections/recs.webp" alt="Screenshot of the pamphlet collection: title pages grouped by year" width="1500" height="1000" loading="lazy">
+        <span class="circle">Pamphlet leaflets</span>
+      </a>
+      <p class="collection-info">
+        212 multi-page pamphlets from the time of the Seven Years’ War (1756–1763)<br> made available in collaboration with the <a href="https://recs.hypotheses.org">Research Center Sanssouci</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="collection" style="--bg:#f8f9fb; --circle:#c6c6cb; --caption:#000;">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/muenzen/" aria-label="Open Prussian Coins in VIKUS Viewer">
+        <img src="assets/collections/muenzen.webp" alt="Screenshot of Prussian Coins: coins stacked in columns by year" width="1500" height="1000" loading="lazy">
+        <span class="circle">Prussian Coins</span>
+      </a>
+      <p class="collection-info">
+        1506 coins of Brandenburg-Prussian origin dating from 16th to 19th century<br> made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="collection" style="--bg:#eee8d5; --circle:#326f86; --circle-text:#eae2cb; --caption:#000;">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/vangogh/" aria-label="Open Vincent Van Gogh in VIKUS Viewer">
+        <img src="assets/collections/vangogh.webp" alt="Screenshot of the Van Gogh collection: paintings and drawings grouped by year" width="1440" height="960" loading="lazy">
+        <span class="circle">Vincent<br>Van Gogh</span>
+      </a>
+      <p class="collection-info">
+        986 drawings and paintings by Vincent van Gogh (1853–90) from <a href="https://www.vangoghmuseum.nl/">Van Gogh Museum</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="collection cover" style="--bg:#f6f7f9; --circle:#f53987; --caption:#000; background-image:url(assets/collections/artofthemarch.webp);">
+    <div class="container">
+      <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/artofthemarch/" aria-label="Open Art of the March in VIKUS Viewer">
+        <span class="circle">Art of the March</span>
+      </a>
+      <p class="collection-info">
+        5949 protest signs collected after the Boston Women’s March on January 21, 2017<br> made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/">researchers from the Northeastern University</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <div class="container">
+      <h2>Get started</h2>
+      <p class="intro"><em>VIKUS Viewer</em> is free and open source. It is a static web app with no server-side logic, so any ordinary web server keeps your collection online for years.</p>
+      <ol class="steps">
+        <li>
+          <h3>Prepare your images</h3>
+          <p><a href="https://github.com/vikusviewer/vikus-viewer-script">vikus-viewer-script</a> generates the sprites and textures for every zoom level. For IIIF collections there is the <a href="https://github.com/vikusviewer/vikus-IIIF-generator">IIIF generator</a>.</p>
+        </li>
+        <li>
+          <h3>Describe your collection</h3>
+          <p>List your objects in <code>data.csv</code> and configure the viewer in <code>config.json</code>. The <a href="https://github.com/vikusviewer/vikus-viewer-data">example data</a> shows how.</p>
+        </li>
+        <li>
+          <h3>Put it online</h3>
+          <p>Copy the <a href="https://github.com/vikusviewer/vikus-viewer">viewer</a> and your data to a web server. That is all it takes.</p>
+        </li>
+      </ol>
+      <p class="more"><a href="https://github.com/vikusviewer/vikus-viewer#readme">Read the documentation on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="institutions" id="institutions">
+    <div class="container">
+      <div>
+        <h2>For institutions</h2>
+        <p>Museums, archives and libraries use <em>VIKUS Viewer</em> to open up their digitized collections to the public and to researchers.</p>
+        <p>If you would like help with setting up, hosting or adapting the viewer for your collection, or want to support its development, write to <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>.</p>
+      </div>
+      <a class="circle static" href="mailto:hello@vikusviewer.org">Get in touch</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="info">
+  <section>
+    <div class="container">
+      <p class="credit-main"><em>VIKUS Viewer</em> was designed and developed by <a href="https://chrispie.com">Christopher Pietsch</a> and is available as <a href="https://github.com/vikusviewer">open source software on GitHub</a>.</p>
+
+      <p class="credit">The VIKUS Viewer software is based on the visualization code behind <a href="http://uclab.fh-potsdam.de/fw4/en/">Past Visions</a>, a&nbsp;collaborative effort by Katrin Glinka, Christopher Pietsch, and Marian Dörk carried out at the <a href="https://www.fh-potsdam.de">University of Applied Sciences Potsdam</a> in the context of the <a href="https://uclab.fh-potsdam.de">Urban Complexity Lab</a> during the research project <a href="https://uclab.fh-potsdam.de/vikus/">VIKUS</a> (2014–2017).</p>
+
+      <div class="logos">
+        <a href="https://www.fh-potsdam.de"><img class="fhp" src="assets/fhp.svg" alt="University of Applied Sciences Potsdam" width="498" height="89" loading="lazy"></a>
+        <a href="https://uclab.fh-potsdam.de"><img class="uclab" src="assets/uclab.svg" alt="Urban Complexity Lab" width="728" height="289" loading="lazy"></a>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:hello@vikusviewer.org">Contact</a>
+        <a href="https://github.com/vikusviewer">GitHub</a>
+      </nav>
+    </div>
+  </section>
+</footer>
+
+</body>
+</html>
