@@ -6,7 +6,7 @@
 <title>VIKUS Viewer: Explore cultural collections along time, texture and themes</title>
 <meta name="description" content="VIKUS Viewer is an open-source, web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.">
 <link rel="canonical" href="https://vikusviewer.org/">
-<meta name="theme-color" content="#555555">
+<meta name="theme-color" content="#131416">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vikusviewer.org/">
@@ -26,22 +26,30 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="header">
-  <div class="container">
-    <nav class="nav" aria-label="Main">
-      <a href="#collections">Collections</a>
-      <a href="#start">Get started</a>
-      <a href="#institutions">For institutions</a>
-      <a href="https://github.com/vikusviewer">GitHub</a>
-    </nav>
-    <h1 class="project-title">
-      <span class="project-title-main">VIKUS Viewer</span>
-      Explore cultural collections along time, texture and themes
-    </h1>
-  </div>
+<header class="container topbar">
+  <a class="brand" href="./" aria-label="VIKUS Viewer, home">
+    <img src="assets/motif-time.svg" alt="" width="103" height="47">
+    <span>VIKUS Viewer</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="./#collections">Collections</a>
+    <a href="./#features">Features</a>
+    <a href="./#start">Get started</a>
+    <a href="./#institutions">For institutions</a>
+    <a href="https://github.com/vikusviewer">GitHub</a>
+  </nav>
 </header>
 
 <main id="main">
+
+  <div class="container hero">
+    <h1>Explore cultural collections along <span>time</span>, <span>texture</span> and <span>themes</span></h1>
+    <p class="hero-sub"><em>VIKUS Viewer</em> is an open-source visualization system that puts a whole collection on one zoomable canvas.</p>
+    <div class="actions">
+      <a class="button primary" href="#collections">Explore the collections</a>
+      <a class="button" href="https://github.com/vikusviewer/vikus-viewer">Get the code</a>
+    </div>
+  </div>
 
   <section class="teaser">
     <picture>
@@ -52,20 +60,39 @@
 
   <section class="about">
     <div class="container">
-      <p class="lead"><em>VIKUS Viewer</em> is a web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.</p>
+      <p class="lead"><em>VIKUS Viewer</em> arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.</p>
 
-      <div class="features">
-        <p>The keywords associated with collection items are visualized in an interactive list that indicates the frequency of themes in the collection and allows for flexible filtering. Keyword selections reveal the rich relationships among the themes of a collection.</p>
-        <img src="assets/motif-tags.svg" alt="" width="113" height="22">
-        <img class="time-figure" src="assets/motif-time.svg" alt="" width="103" height="47">
-        <p class="time-text">The items are positioned into columns above an event timeline that contextualizes the collection along major historic developments. Zooming into the canvas discloses more detailed information in the timeline and provides access to the intricate textures of the scanned or photographed cultural artifacts.</p>
-      </div>
+      <ul class="triad" role="list">
+        <li>
+          <div class="motif"><img src="assets/motif-time.svg" alt="" width="103" height="47"></div>
+          <h3>Time</h3>
+          <p>The items are positioned into columns above an event timeline that contextualizes the collection along major historic developments.</p>
+        </li>
+        <li>
+          <div class="motif"><img src="assets/motif-texture.svg" alt="" width="103" height="47"></div>
+          <h3>Texture</h3>
+          <p>Zooming into the canvas discloses more detailed information and provides access to the intricate textures of the scanned or photographed cultural artifacts.</p>
+        </li>
+        <li>
+          <div class="motif"><img src="assets/motif-tags.svg" alt="" width="113" height="22"></div>
+          <h3>Themes</h3>
+          <p>The keywords of a collection are visualized in an interactive list that indicates the frequency of themes and allows for flexible filtering.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="collections" id="collections" aria-labelledby="collections-title">
-    <p class="collections-title container" id="collections-title">Try out <em>VIKUS Viewer</em> with these cultural collections:</p>
-    <div class="slider">
+    <div class="container collections-head">
+      <div>
+        <p class="label">Collections</p>
+        <h2 class="statement" id="collections-title">Try out VIKUS Viewer with these cultural collections</h2>
+      </div>
+      <div class="slider-buttons">
+        <button class="slider-button prev" type="button" aria-label="Previous collection" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
+        <button class="slider-button next" type="button" aria-label="Next collection" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+    </div>
       <ul class="track" tabindex="0" role="list" aria-label="Collections, scroll sideways for more">
         <li class="collection">
           <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer">
@@ -110,15 +137,45 @@
           <p class="collection-info">5949 protest signs collected after the Boston Women’s March on January 21, 2017 made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/">researchers from the Northeastern University</a>.</p>
         </li>
       </ul>
-      <button class="slider-button prev" type="button" aria-label="Previous collection" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
-      <button class="slider-button next" type="button" aria-label="Next collection" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <p class="label">Features</p>
+      <h2 class="statement">Made for large image collections, and built to stay online</h2>
+      <ul class="feature-grid" role="list">
+        <li>
+          <h3>Similarity layouts</h3>
+          <p>Besides the timeline, items can be arranged by visual similarity with t&#8209;SNE or UMAP, or by any layout you compute yourself.</p>
+        </li>
+        <li>
+          <h3>Flexible grouping</h3>
+          <p>Group the canvas by any metadata field, and let visitors switch between several layouts.</p>
+        </li>
+        <li>
+          <h3>Multi-page objects</h3>
+          <p>Books, pamphlets and albums can be flipped through page by page in the detail view.</p>
+        </li>
+        <li>
+          <h3>IIIF</h3>
+          <p>Build a viewer straight from IIIF collections with the IIIF generator.</p>
+        </li>
+        <li>
+          <h3>No server-side logic</h3>
+          <p>A static web app. Any ordinary web server keeps a collection online for years, without maintenance.</p>
+        </li>
+        <li>
+          <h3>Open source</h3>
+          <p>Free to use, adapt and host yourself under the MIT License.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="start" id="start">
     <div class="container">
-      <h2>Get started</h2>
-      <p class="intro"><em>VIKUS Viewer</em> is free and open source. It is a static web app with no server-side logic, so any ordinary web server keeps your collection online for years.</p>
+      <p class="label">Get started</p>
+      <h2 class="statement">Your images, a spreadsheet of metadata and a web server are all you need</h2>
       <ol class="steps">
         <li>
           <h3>Prepare your images</h3>
@@ -133,16 +190,16 @@
           <p>Copy the <a href="https://github.com/vikusviewer/vikus-viewer">viewer</a> and your data to a web server. That is all it takes.</p>
         </li>
       </ol>
-      <p class="more"><a href="https://github.com/vikusviewer/vikus-viewer#readme">Read the documentation on GitHub</a></p>
+      <p class="more"><a class="button" href="https://github.com/vikusviewer/vikus-viewer#readme">Read the documentation</a></p>
     </div>
   </section>
 
   <section class="institutions" id="institutions">
     <div class="container">
       <div>
-        <h2>For institutions</h2>
-        <p>Museums, archives and libraries use <em>VIKUS Viewer</em> to open up their digitized collections to the public and to researchers.</p>
-        <p>If you would like help with setting up, hosting or adapting the viewer for your collection, or want to support its development, write to <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>.</p>
+        <p class="label">For institutions</p>
+        <h2 class="statement">Museums, archives and libraries use VIKUS Viewer to open up their collections</h2>
+        <p class="text">If you would like help with setting up, hosting or adapting the viewer for your collection, or want to support its development, write to <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>.</p>
       </div>
       <a class="circle static" href="mailto:hello@vikusviewer.org">Get in touch</a>
     </div>
@@ -150,22 +207,19 @@
 
 </main>
 
-<footer class="info">
-  <section>
-    <div class="container">
-      <p class="credit-main"><em>VIKUS Viewer</em> is designed and developed by <a href="https://chrispie.com">Christopher Pietsch</a> and available as <a href="https://github.com/vikusviewer">open source software on GitHub</a>.</p>
-
-      <p class="credit">The VIKUS Viewer software is based on the visualization code behind <a href="http://uclab.fh-potsdam.de/fw4/en/">Past Visions</a>, a&nbsp;collaborative effort by Katrin Glinka, Christopher Pietsch, and Marian Dörk carried out at the <a href="https://www.fh-potsdam.de">University of Applied Sciences Potsdam</a> in the context of the <a href="https://uclab.fh-potsdam.de">Urban Complexity Lab</a> during the research project <a href="https://uclab.fh-potsdam.de/vikus/">VIKUS</a> (2014–2017).</p>
-
-
-      <nav class="footer-links" aria-label="Footer">
-        <a href="mailto:hello@vikusviewer.org">Contact</a>
-        <a href="https://github.com/vikusviewer">GitHub</a>
-        <a href="imprint.html">Imprint</a>
-        <a href="privacy.html">Privacy policy</a>
-      </nav>
+<footer class="footer">
+  <div class="container">
+    <div class="credits">
+      <p><em>VIKUS Viewer</em> is designed and developed by <a href="https://chrispie.com">Christopher Pietsch</a> and available as <a href="https://github.com/vikusviewer">open source software on GitHub</a>.</p>
+      <p>The VIKUS Viewer software is based on the visualization code behind <a href="http://uclab.fh-potsdam.de/fw4/en/">Past Visions</a>, a&nbsp;collaborative effort by Katrin Glinka, Christopher Pietsch, and Marian Dörk carried out at the <a href="https://www.fh-potsdam.de">University of Applied Sciences Potsdam</a> in the context of the <a href="https://uclab.fh-potsdam.de">Urban Complexity Lab</a> during the research project <a href="https://uclab.fh-potsdam.de/vikus/">VIKUS</a> (2014–2017).</p>
     </div>
-  </section>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:hello@vikusviewer.org">Contact</a>
+      <a href="https://github.com/vikusviewer">GitHub</a>
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </div>
 </footer>
 
 <script src="assets/slider.js" defer></script>

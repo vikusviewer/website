@@ -9,6 +9,7 @@ The design is based on the original VIKUS Viewer microsite from 2018. It is plai
 - `index.html`: the page
 - `imprint.html`, `privacy.html`: legal pages
 - `assets/style.css`: all styles
+- `assets/motif-*.svg`: the three motifs (time and tags are from the viewer, texture is new)
 - `assets/collections/`: screenshots of the showcased collections (WebP)
 - `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
 - `CNAME`: the custom domain for GitHub Pages
