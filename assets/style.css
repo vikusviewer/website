@@ -34,14 +34,14 @@
   --container: min(100% - 2.5rem, 1040px);
   --radius: 0.625rem;
 
-  /* Type scale: every font size on the site is one of these */
-  --fs-label: 0.6875rem;                       /* 11px, uppercase labels */
-  --fs-small: 0.8125rem;                       /* 13px, captions, footer, notes */
-  --fs-body: 0.9375rem;                        /* 15px, running text */
-  --fs-h3: 1rem;                               /* 16px, card titles, brand */
-  --fs-lead: clamp(1.0625rem, 1.5vw, 1.1875rem);  /* 17-19px, intro paragraphs */
-  --fs-h2: clamp(1.3125rem, 2.2vw, 1.625rem);     /* 21-26px, section statements */
-  --fs-h1: clamp(1.875rem, 4vw, 2.75rem);         /* 30-44px, page titles, figures */
+  /* Type scale: every font size on the site is one of these (1rem is 17 to 18px) */
+  --fs-label: 0.6875rem;  /* uppercase labels */
+  --fs-small: 0.8125rem;  /* captions, footer, notes */
+  --fs-body: 0.9375rem;  /* running text */
+  --fs-h3: 1rem;  /* card titles, brand */
+  --fs-lead: clamp(1.0625rem, 1.5vw, 1.1875rem);  /* intro paragraphs */
+  --fs-h2: clamp(1.3125rem, 2.2vw, 1.625rem);  /* section statements */
+  --fs-h1: clamp(1.875rem, 4vw, 2.75rem);  /* page titles, figures */
 
   /* Vertical rhythm */
   --band: clamp(2.5rem, 5vw, 3.75rem);         /* padding of a full-width band */
@@ -93,7 +93,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-size: 100%;
+  font-size: clamp(17px, 0.3vw + 14px, 18px);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 2rem;
@@ -333,13 +333,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .prose ul { padding-left: 1.25rem; }
 .prose li + li { margin-top: 0.375rem; }
 .prose address { font-style: normal; }
+.prose.large { max-width: 36em; font-size: var(--fs-lead); font-weight: 300; line-height: 1.45; text-align: center; text-wrap: pretty; }
 .prose .updated { margin-top: 2rem; }
 
 .feature-grid.two { grid-template-columns: repeat(2, 1fr); }
 
 /* Partnership levels */
+.levels > li { padding: 1.5rem 1.5rem 1.625rem; }
+.levels h3 { font-size: var(--fs-lead); }
 .levels li li { padding: 0; background: none; border-radius: 0; }
-.levels .level-price { display: inline-block; margin: 0.3rem 0 0.875rem; padding: 0.15rem 0.75rem; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 99rem; font-size: var(--fs-small); font-weight: 700; color: var(--text); }
+.levels .level-price { display: inline-block; margin: 0.4rem 0 1rem; padding: 0.2rem 0.875rem; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 99rem; font-size: var(--fs-body); font-weight: 700; color: var(--text); }
 .levels ul { padding-left: 1.1rem; color: var(--muted); }
 .levels ul li + li { margin-top: 0.375rem; }
 
