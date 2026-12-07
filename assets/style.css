@@ -307,7 +307,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .page-head .lead { margin-top: 1.5rem; color: var(--muted); }
 .page-sub { max-width: 34em; margin: 1.25rem auto 0; color: var(--muted); text-wrap: pretty; }
 .page-note { margin-top: 2.5rem; color: var(--muted); text-align: center; }
-.page-note + .page-note { margin-top: 0.75rem; }
+.page-note + .page-note, .actions + .page-note { margin-top: 1.5rem; }
+.page-note + .actions { margin-top: 1.25rem; }
 .updated { font-size: 0.9rem; }
 
 /* Blocks: full-width bands like on the start page */
@@ -325,7 +326,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 /* Partnership levels */
 .levels li li { padding: 0; background: none; border-radius: 0; }
-.levels .level-price { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--text); }
+.levels .level-price { display: inline-block; margin: 0.35rem 0 1.1rem; padding: 0.2rem 0.85rem; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 99rem; font-size: 0.92rem; font-weight: 700; color: var(--text); }
 .levels ul { padding-left: 1.1rem; color: var(--muted); font-size: 1rem; }
 .levels ul li + li { margin-top: 0.5rem; }
 
