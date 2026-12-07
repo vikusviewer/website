@@ -129,13 +129,13 @@ section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
 
 /* Top bar ----------------------------------------- */
 
-.topbar { display: flex; align-items: center; gap: 0.75rem 2rem; padding: 1.25rem 0; }
+.topbar { display: flex; align-items: center; gap: 0.75rem 1rem; padding: 1.25rem 0; }
 .brand { margin-right: auto; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; }
 .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.6rem; font-size: 0.95rem; }
 .nav a { font-weight: 400; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
 .nav a:hover { color: var(--text); }
 
-.theme-toggle {
+.theme-toggle, .icon-link {
   flex: none; width: 2.25rem; height: 2.25rem;
   display: grid; place-items: center; padding: 0;
   border: 1px solid var(--line); border-radius: 50%;
@@ -143,7 +143,7 @@ section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
   transition: color 0.2s, border-color 0.2s;
 }
 .theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { color: var(--text); border-color: var(--text); }
+.theme-toggle:hover, .icon-link:hover { color: var(--text); border-color: var(--text); }
 
 /* Hero ----------------------------------------- */
 
@@ -241,6 +241,8 @@ button.button { font: inherit; font-weight: 700; background: transparent; color:
 .stats dd { margin: 0.75rem 0 0; max-width: 17em; color: var(--muted); text-wrap: balance; }
 
 .index-wrap { position: relative; }
+.index-label { margin: 2.5rem 0 1rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); }
+.index-label:first-child { margin-top: 0; }
 .index-wrap.collapsed { max-height: 21rem; overflow: hidden; }
 .index-wrap.collapsed::after { content: ""; position: absolute; inset: auto 0 0 0; height: 8rem; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 
@@ -321,13 +323,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 @media (max-width: 940px) {
   .topbar { flex-wrap: wrap; }
-  .nav {
-    order: 3; flex: 0 0 100%;
-    flex-wrap: nowrap; justify-content: flex-start; gap: 1.5rem;
-    margin-inline: -1.5rem; padding: 0.25rem 1.5rem;
-    overflow-x: auto; scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
+  .nav { order: 3; flex: 0 0 100%; justify-content: flex-start; gap: 0.25rem 1.25rem; }
 }
 
 @media (max-width: 800px) {
@@ -343,6 +339,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 
 @media (max-width: 560px) {
+  .nav { gap: 0.25rem 1rem; font-size: 0.9rem; }
   .index { columns: 1; }
   .slider-button { display: none; }
 }

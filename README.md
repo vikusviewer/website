@@ -2,12 +2,13 @@
 
 The website of [VIKUS Viewer](https://vikusviewer.org).
 
-The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is `assets/site.js`, a small script for the arrow buttons of the collections band and the "Show all" button of the project list. GitHub Pages serves the repository root as it is.
+The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is `assets/site.js` (arrow buttons of the collections band, "Show all" button of the project list) and `assets/theme.js` (light and dark theme). GitHub Pages serves the repository root as it is.
 
 ## Edit
 
-- `index.html`: the page
-- `imprint.html`, `privacy.html`: legal pages
+- `index.html`: the start page
+- `about.html`, `roadmap.html`, `partnership.html`, `terms.html`, `imprint.html`, `privacy.html`: text pages
+- `sitemap.xml`: add new pages here
 - `assets/style.css`: all styles
 - `assets/motif-*.svg`: the three motifs (time and tags are from the viewer, texture is new)
 - `assets/collections/`: screenshots of the showcased collections (WebP)
@@ -23,3 +24,9 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+Pages link to each other without `.html` (`/about`), which GitHub Pages resolves. In the local preview, add `.html` by hand.
+
+## Links
+
+`.github/workflows/links.yml` checks all links once a week and can be started by hand under Actions.

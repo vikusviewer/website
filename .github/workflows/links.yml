@@ -1,0 +1,27 @@
+name: Check links
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --timeout 30
+            --accept 200..=299,403,429
+            --exclude '^mailto:'
+            --root-dir ${{ github.workspace }}
+            --fallback-extensions html
+            '*.html'
+          fail: true
