@@ -7,7 +7,7 @@ The design is based on the original VIKUS Viewer microsite from 2018. It is plai
 ## Edit
 
 - `index.html`: the start page
-- `about.html`, `roadmap.html`, `partnership.html`, `terms.html`, `imprint.html`, `privacy.html`: text pages
+- `about.html`, `roadmap.html`, `partnership.html`, `terms.html`, `imprint.html`, `privacy.html`: text pages. Each starts with a `.page-head`; text goes into `.row` blocks (heading left, text right)
 - `sitemap.xml`: add new pages here
 - `assets/style.css`: all styles
 - `assets/motif-*.svg`: the three motifs (time and tags are from the viewer, texture is new)
