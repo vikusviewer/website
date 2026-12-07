@@ -278,10 +278,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* Institutions: the cream band, in both themes ----------------------------------------- */
 
 .institutions { background: var(--cream); color: #000; color-scheme: light; --focus: #000; --primary-bg: var(--ink); --primary-text: #fff; --primary-hover: #000; }
-.institutions .section-head { margin-bottom: 0; }
+.institutions .container { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem clamp(3rem, 8vw, 8rem); }
 .institutions .label { color: rgba(0, 0, 0, 0.6); }
-.institutions .statement { font-weight: 400; }
-.institutions p.text { max-width: 36em; margin: 1.25rem auto 0; text-wrap: pretty; }
+.institutions .statement { max-width: 18em; margin-inline: 0; font-weight: 400; }
+.institutions p.text { max-width: 34em; margin-top: 1.25rem; text-wrap: pretty; }
+
+.circle.static { position: static; transform: none; width: min(13.5rem, 60vw); padding: 1rem; font-size: 1.25rem; text-decoration: none; background: var(--ink); color: var(--cream); }
+.circle.static:hover, .circle.static:focus-visible { background: #000; color: #fff; transform: scale(1.06); }
 
 /* Footer: dark in both themes ----------------------------------------- */
 
@@ -332,6 +335,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .index { columns: 2; }
   .triad li, .stats div { max-width: 26em; margin-inline: auto; }
   .feature-grid, .steps { gap: 1rem; }
+  .institutions .container { grid-template-columns: 1fr; text-align: center; }
+  .institutions .statement, .institutions p.text { margin-inline: auto; }
+  .circle.static { justify-self: center; }
   .footer .container { grid-template-columns: 1fr 1fr; }
   .credits { grid-column: 1 / -1; }
 }
