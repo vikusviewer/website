@@ -6,19 +6,18 @@
 <title>Roadmap · VIKUS Viewer</title>
 <meta name="description" content="What is planned for VIKUS Viewer.">
 <link rel="canonical" href="https://vikusviewer.org/roadmap.html">
-<meta name="theme-color" content="#131416">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 </head>
 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="container topbar">
-  <a class="brand" href="./" aria-label="VIKUS Viewer, home">
-    <img src="assets/motif-time.svg" alt="" width="103" height="47">
-    <span>VIKUS Viewer</span>
-  </a>
+  <a class="brand" href="./">VIKUS Viewer</a>
   <nav class="nav" aria-label="Main">
     <a href="./#collections">Collections</a>
     <a href="./#in-use">In use</a>
@@ -28,6 +27,7 @@
     <a href="about.html">About</a>
     <a href="https://github.com/vikusviewer">GitHub</a>
   </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch theme" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
 
 <main id="main">
@@ -71,12 +71,16 @@
       <p><em>VIKUS Viewer</em> is designed and developed by <a href="https://chrispie.com">Christopher Pietsch</a> and available as <a href="https://github.com/vikusviewer">open source software on GitHub</a>.</p>
       <p>The VIKUS Viewer software is based on the visualization code behind <a href="http://uclab.fh-potsdam.de/fw4/en/">Past Visions</a>, a&nbsp;collaborative effort by Katrin Glinka, Christopher Pietsch, and Marian Dörk carried out at the <a href="https://www.fh-potsdam.de">University of Applied Sciences Potsdam</a> in the context of the <a href="https://uclab.fh-potsdam.de">Urban Complexity Lab</a> during the research project <a href="https://uclab.fh-potsdam.de/vikus/">VIKUS</a> (2014–2017).</p>
     </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="mailto:hello@vikusviewer.org">Contact</a>
-      <a href="https://github.com/vikusviewer">GitHub</a>
+    <nav class="footer-links" aria-label="Project">
+      <h2>Project</h2>
       <a href="about.html">About</a>
-      <a href="partnership.html">Partnership</a>
       <a href="roadmap.html">Roadmap</a>
+      <a href="partnership.html">Partnership</a>
+      <a href="https://github.com/vikusviewer">GitHub</a>
+    </nav>
+    <nav class="footer-links" aria-label="Contact and legal">
+      <h2>Contact</h2>
+      <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>
       <a href="terms.html">Terms</a>
       <a href="imprint.html">Imprint</a>
       <a href="privacy.html">Privacy policy</a>
