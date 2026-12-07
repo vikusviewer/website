@@ -309,27 +309,25 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .page-note { margin-top: 2.5rem; color: var(--muted); text-align: center; }
 .page-note + .page-note { margin-top: 0.75rem; }
 .updated { font-size: 0.9rem; }
-main > :last-child:not(section) { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 
-/* A heading on the left, the text on the right */
-.rows { max-width: 60rem; }
-.row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.75rem 3rem; padding: 2rem 0; border-top: 1px solid var(--line); }
-.row h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; line-height: 1.6; color: var(--accent); padding-top: 0.2rem; }
-.row-body { max-width: 40rem; color: var(--muted); }
-.row-body > * + * { margin-top: 1.1rem; }
-.row-body strong { color: var(--text); }
-.row-body ul { padding-left: 1.25rem; }
-.row-body li + li { margin-top: 0.5rem; }
-.row-body address { font-style: normal; }
+/* Blocks: full-width bands like on the start page */
+.block { padding: clamp(3rem, 6vw, 4.75rem) 0; }
+.block .statement { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); text-align: center; }
+.prose { max-width: 40rem; margin-inline: auto; color: var(--muted); }
+.prose > * + * { margin-top: 1.1rem; }
+.prose strong { color: var(--text); }
+.prose ul { padding-left: 1.25rem; }
+.prose li + li { margin-top: 0.5rem; }
+.prose address { font-style: normal; }
+.prose .updated { margin-top: 2.5rem; }
 
-.page-band .section-head { margin-bottom: 2rem; }
-.page-band .label { margin-bottom: 0; }
 .feature-grid.two { grid-template-columns: repeat(2, 1fr); }
-.alt .feature-grid li { background: var(--card-alt); }
-.page-band + .rows { margin-top: clamp(2rem, 4vw, 3rem); }
 
 /* Partnership levels */
-.level h2 span { display: block; margin-top: 0.35rem; font-size: 1rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text); }
+.levels li li { padding: 0; background: none; border-radius: 0; }
+.levels .level-price { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--text); }
+.levels ul { padding-left: 1.1rem; color: var(--muted); font-size: 1rem; }
+.levels ul li + li { margin-top: 0.5rem; }
 
 /* Roadmap */
 .phases { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
@@ -364,8 +362,6 @@ main > :last-child:not(section) { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
   .institutions .statement, .institutions p.text { margin-inline: auto; }
   .circle.static { justify-self: center; }
   .footer .container { grid-template-columns: 1fr 1fr; }
-  .row { grid-template-columns: 1fr; padding: 1.75rem 0; }
-  .row > div:empty { display: none; }
   .phases, .feature-grid.two { grid-template-columns: 1fr; }
   .credits { grid-column: 1 / -1; }
 }
