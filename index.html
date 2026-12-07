@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="VIKUS Viewer">
 <meta property="og:url" content="https://vikusviewer.org/">
 <meta property="og:title" content="VIKUS Viewer: Explore cultural collections along time, texture and themes">
 <meta property="og:description" content="VIKUS Viewer is an open-source, web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.">
@@ -19,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/lato-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -36,7 +38,7 @@
     <a href="partnership">Partnership</a>
     <a href="about">About</a>
   </nav>
-  <a class="icon-link" href="https://github.com/vikusviewer" aria-label="VIKUS Viewer on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+  <a class="icon-link" href="https://github.com/vikusviewer" aria-label="VIKUS Viewer on GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
   <button class="theme-toggle" type="button" aria-label="Switch theme" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
 
@@ -47,7 +49,7 @@
     <p class="hero-sub"><em>VIKUS Viewer</em> is an open-source visualization system that puts a whole collection on one zoomable canvas.</p>
     <div class="actions">
       <a class="button primary" href="#collections">Explore the collections</a>
-      <a class="button" href="https://github.com/vikusviewer/vikus-viewer">Get the code</a>
+      <a class="button" href="https://github.com/vikusviewer/vikus-viewer" target="_blank" rel="noopener">Get the code</a>
     </div>
   </div>
 
@@ -65,17 +67,17 @@
       <ul class="triad" role="list">
         <li>
           <div class="motif"><img src="assets/motif-time.svg" alt="" width="103" height="47"></div>
-          <h3>Time</h3>
+          <h2>Time</h2>
           <p>The items are positioned into columns above an event timeline that contextualizes the collection along major historic developments.</p>
         </li>
         <li>
           <div class="motif"><img src="assets/motif-texture.svg" alt="" width="103" height="47"></div>
-          <h3>Texture</h3>
+          <h2>Texture</h2>
           <p>Zooming into the canvas discloses more detailed information and provides access to the intricate textures of the scanned or photographed cultural artifacts.</p>
         </li>
         <li>
           <div class="motif"><img src="assets/motif-tags.svg" alt="" width="113" height="22"></div>
-          <h3>Themes</h3>
+          <h2>Themes</h2>
           <p>The keywords of a collection are visualized in an interactive list that indicates the frequency of themes and allows for flexible filtering.</p>
         </li>
       </ul>
@@ -92,53 +94,53 @@
       <button class="slider-button next" type="button" aria-label="Next collection" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg></button>
       <ul class="track" tabindex="0" role="list" aria-label="Collections, scroll sideways for more">
         <li class="collection">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/fw4/" aria-label="Open Past Visions in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/fw4.webp" alt="Screenshot of Past Visions: drawings stacked in columns by year above a timeline" width="1600" height="1000" loading="lazy">
             <span class="circle">Past<br>Visions</span>
           </a>
-          <p class="collection-info">6905 drawings by Frederick William IV of Prussia (1795–1861) made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.</p>
+          <p class="collection-info">6905 drawings by Frederick William IV of Prussia (1795–1861) made available in collaboration with the <a href="https://www.spsg.de/" target="_blank" rel="noopener">Prussian Palaces and Gardens Foundation</a>.</p>
         </li>
         <li class="collection" style="--bg:#fff; --circle:#0000ff; --circle-text:#fff; --caption:#000;">
-          <a class="collection-link" href="https://cpietsch.github.io/kunsthaus-viewer/" aria-label="Open the Bührle Collection in VIKUS Viewer">
+          <a class="collection-link" href="https://cpietsch.github.io/kunsthaus-viewer/" aria-label="Open the Bührle Collection in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/buehrle.webp" alt="Screenshot of the Bührle Collection: artworks stacked in columns by year of acquisition from 1949 to 1955" width="1600" height="1067" loading="lazy">
             <span class="circle">Bührle<br>Collection</span>
           </a>
-          <p class="collection-info">633 works acquired by arms manufacturer Emil Bührle (1890–1956), shown with their provenance, made in collaboration with <a href="https://www.kunsthaus.ch/">Kunsthaus Zürich</a>.</p>
+          <p class="collection-info">633 works acquired by arms manufacturer Emil Bührle (1890–1956), shown with their provenance, made in collaboration with <a href="https://www.kunsthaus.ch/" target="_blank" rel="noopener">Kunsthaus Zürich</a>.</p>
         </li>
         <li class="collection" style="--bg:#9f6416; --circle:#f8e0bd; --circle-text:#422c0e; --caption:#000;">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/goethe/" aria-label="Open Goethe’s Library in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/goethe/" aria-label="Open Goethe’s Library in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/goethe.webp" alt="Screenshot of Goethe’s Library: book covers arranged by year with timeline notes" width="1426" height="951" loading="lazy">
             <span class="circle">Goethe’s Library</span>
           </a>
-          <p class="collection-info">3273 books contained in the library of Johann Wolfgang von Goethe (1749–1832) made available in collaboration with <a href="http://www.mww-forschung.de">Forschungsverbund Marbach Weimar Wolfenbüttel</a>.</p>
+          <p class="collection-info">3273 books contained in the library of Johann Wolfgang von Goethe (1749–1832) made available in collaboration with <a href="http://www.mww-forschung.de" target="_blank" rel="noopener">Forschungsverbund Marbach Weimar Wolfenbüttel</a>.</p>
         </li>
         <li class="collection" style="--bg:#999989; --circle:#eeefe1; --caption:#000;">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/recs/" aria-label="Open Pamphlet leaflets in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/recs/" aria-label="Open Pamphlet leaflets in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/recs.webp" alt="Screenshot of the pamphlet collection: title pages grouped by year" width="1500" height="1000" loading="lazy">
             <span class="circle">Pamphlet leaflets</span>
           </a>
-          <p class="collection-info">212 multi-page pamphlets from the time of the Seven Years’ War (1756–1763) made available in collaboration with the <a href="https://recs.hypotheses.org">Research Center Sanssouci</a>.</p>
+          <p class="collection-info">212 multi-page pamphlets from the time of the Seven Years’ War (1756–1763) made available in collaboration with the <a href="https://recs.hypotheses.org" target="_blank" rel="noopener">Research Center Sanssouci</a>.</p>
         </li>
         <li class="collection" style="--bg:#f8f9fb; --circle:#c6c6cb; --caption:#000;">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/muenzen/" aria-label="Open Prussian Coins in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/muenzen/" aria-label="Open Prussian Coins in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/muenzen.webp" alt="Screenshot of Prussian Coins: coins stacked in columns by year" width="1500" height="1000" loading="lazy">
             <span class="circle">Prussian Coins</span>
           </a>
-          <p class="collection-info">1506 coins of Brandenburg-Prussian origin dating from 16th to 19th century made available in collaboration with the <a href="https://www.spsg.de/">Prussian Palaces and Gardens Foundation</a>.</p>
+          <p class="collection-info">1506 coins of Brandenburg-Prussian origin dating from 16th to 19th century made available in collaboration with the <a href="https://www.spsg.de/" target="_blank" rel="noopener">Prussian Palaces and Gardens Foundation</a>.</p>
         </li>
         <li class="collection" style="--bg:#eee8d5; --circle:#326f86; --circle-text:#eae2cb; --caption:#000;">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/vangogh/" aria-label="Open Vincent Van Gogh in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/vangogh/" aria-label="Open Vincent van Gogh in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/vangogh.webp" alt="Screenshot of the Van Gogh collection: paintings and drawings grouped by year" width="1440" height="960" loading="lazy">
-            <span class="circle">Vincent<br>Van Gogh</span>
+            <span class="circle">Vincent<br>van Gogh</span>
           </a>
-          <p class="collection-info">986 drawings and paintings by Vincent van Gogh (1853–90) from <a href="https://www.vangoghmuseum.nl/">Van Gogh Museum</a>.</p>
+          <p class="collection-info">986 drawings and paintings by Vincent van Gogh (1853–90) from <a href="https://www.vangoghmuseum.nl/" target="_blank" rel="noopener">Van Gogh Museum</a>.</p>
         </li>
         <li class="collection" style="--bg:#f6f7f9; --circle:#f53987; --caption:#000;">
-          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/artofthemarch/" aria-label="Open Art of the March in VIKUS Viewer">
+          <a class="collection-link" href="https://vikusviewer.fh-potsdam.de/artofthemarch/" aria-label="Open Art of the March in VIKUS Viewer" target="_blank" rel="noopener">
             <img src="assets/collections/artofthemarch.webp" alt="Screenshot of Art of the March: a dense grid of colourful protest signs" width="1500" height="1000" loading="lazy">
             <span class="circle">Art of the March</span>
           </a>
-          <p class="collection-info">5949 protest signs collected after the Boston Women’s March on January 21, 2017 made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/">researchers from the Northeastern University</a>.</p>
+          <p class="collection-info">5949 protest signs collected after the Boston Women’s March on January 21, 2017 made available in collaboration with <a href="https://web.northeastern.edu/nulab/art-of-the-march/" target="_blank" rel="noopener">researchers from the Northeastern University</a>.</p>
         </li>
       </ul>
     </div>
@@ -160,100 +162,100 @@
       <div class="index-wrap" id="index">
         <h3 class="index-label">Institutions and research projects</h3>
         <ul class="index" role="list">
-          <li><a href="https://com-480-data-visualization.github.io/datavis-project-2022-vizards/src/chartview/"><strong>22 Years of Music</strong> <span>EPFL, team Vizards</span></a></li>
-          <li><a href="https://www.ifao.egnet.net/uploads/publications/enligne/BIGEN071_art_06.pdf#page=70"><strong>AKU: Altägyptische Kursivschriften</strong></a></li>
-          <li><a href="https://anci.fh-potsdam.de/research/anciviewer/"><strong>anci Viewer / Klimathek</strong> <span>FH Potsdam and University of Potsdam</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/artofthemarch/"><strong>Art of the March</strong> <span>UCLAB and Northeastern University</span></a></li>
-          <li><a href="https://dhbern.github.io/vikus-viewer/"><strong>Becher Digital</strong> <span>University of Bern, Digital Humanities</span></a></li>
-          <li><a href="https://github.com/dhlab-ub-fau-de/vikus-viewer-tutorial/blob/HEAD/content.md"><strong>Briefsammlung Trew, 1500–1549</strong> <span>University Library Erlangen-Nürnberg</span></a></li>
-          <li><a href="https://museologie.htw-berlin.de/studium/praxisprojekte/aktuelle-projekte-vermittlung"><strong>Campus Wilhelminenhof</strong> <span>HTW Berlin</span></a></li>
-          <li><a href="https://uclab.fh-potsdam.de/collagingworkshop/"><strong>Co-Design Collages</strong> <span>Viktoria Brüggemann, Mark-Jan Bludau and Marian Dörk</span></a></li>
-          <li><a href="https://artmuseum.williams.edu/wcma-digital-project/"><strong>Collection Explorer</strong> <span>Williams College Museum of Art</span></a></li>
-          <li><a href="https://www.dh-ch.ch/blog/posts/outliers-in-the-visualization-of-a-digital-collection-real-and-alleged-errors-in-data.html"><strong>Corona-Memory.ch</strong> <span>University of Bern</span></a></li>
-          <li><a href="https://uclab.fh-potsdam.de/inflect/artonwikidata/vv/"><strong>Data on Paintings: Wikidata, State of the Art</strong> <span>UCLAB, FH Potsdam</span></a></li>
-          <li><a href="https://desedicao.com.br/"><strong>Desedição: Um Sopro de Vida</strong></a></li>
-          <li><a href="https://dfk-paris.github.io/DFKV-illustrations/6_vikus_viewer/index.html"><strong>DFKV Illustrations</strong> <span>German Center for Art History Paris</span></a></li>
-          <li><a href="https://digitale-safari.com/"><strong>Digitale Safari</strong> <span>Coding da Vinci Süd</span></a></li>
-          <li><a href="https://faust.klassik-stiftung.de/de/forschen/faust-in-den-museen-visuell/"><strong>Faust in Bildern</strong> <span>Klassik Stiftung Weimar</span></a></li>
-          <li><a href="https://gh.calib.ro/fdtw-vikus/"><strong>From Data to Wisdom</strong> <span>Calibro</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/goethe/"><strong>Goethe’s Library</strong> <span>UCLAB and Forschungsverbund Marbach Weimar Wolfenbüttel</span></a></li>
-          <li><a href="https://africa-art-archive.ch/archive-viewer"><strong>Himmelheber Digital</strong> <span>Africa Art Archive</span></a></li>
-          <li><a href="https://library.hkust.edu.hk/ds-colab/p002"><strong>HKUST Digital Images</strong> <span>HKUST Library</span></a></li>
-          <li><a href="https://imaginerio.github.io/vikus-viewer/"><strong>imagineRio</strong> <span>Rice University and partners</span></a></li>
-          <li><a href="https://industriearchive.museen-brandenburg.de/"><strong>Industriearchive Brandenburg</strong> <span>Museumsverband Brandenburg and partners</span></a></li>
-          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/dolgan-1.0/"><strong>INEL Dolgan Corpus</strong> <span>University of Hamburg</span></a></li>
-          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/kamas-1.0/"><strong>INEL Kamas Corpus</strong> <span>University of Hamburg</span></a></li>
-          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/selkup-1.0/"><strong>INEL Selkup Corpus</strong> <span>University of Hamburg</span></a></li>
-          <li><a href="https://berlinopensource.de/projekt/kunst_pankow/"><strong>Kunst im öffentlichen Raum Pankow</strong> <span>Galerie Pankow, kulturBdigital and CityLAB Berlin</span></a></li>
-          <li><a href="https://digital.inha.fr/fabriques-vikus/"><strong>Les Fabriques</strong> <span>BnF and INHA, Paris</span></a></li>
-          <li><a href="https://arkdes.se/lewerentz-prototyp/"><strong>Lewerentz digitala samling</strong> <span>ArkDes</span></a></li>
-          <li><a href="https://slod.fiz-karlsruhe.de/vikus/"><strong>Linked Stage Graph</strong> <span>FIZ Karlsruhe and partners</span></a></li>
-          <li><a href="https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/d5758755-bea8-4312-bad3-7b3bb56d36c2/content#page=14"><strong>Materialität, Textsorten, Schreiberhände</strong> <span>Svenja A. Gülden, AKU Mainz</span></a></li>
-          <li><a href="https://mechlerc.github.io/vikus-viewer-midiateca/"><strong>Midiateca FAU-UFRJ</strong> <span>Universidade Federal do Rio de Janeiro</span></a></li>
-          <li><a href="https://museudaliteratura.com.br/"><strong>Museu da Literatura Brasileira</strong></a></li>
-          <li><a href="https://riksantikvarieambetet.github.io/VIKUS-Viewer-Nationalmuseum/"><strong>Nationalmuseum</strong> <span>Swedish National Heritage Board</span></a></li>
-          <li><a href="https://www.hamilton.edu/offices/lits/digital-scholarship-collaborative/projects-pages/new-world-nature"><strong>New World Nature</strong> <span>Hamilton College</span></a></li>
-          <li><a href="https://archiv.navigators.de/"><strong>Nico and the Navigators</strong></a></li>
-          <li><a href="https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Waltz"><strong>noBody: Produktionsgeschichte</strong> <span>Sasha Waltz &amp; Guests</span></a></li>
-          <li><a href="https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Mime"><strong>Nonverbales Theater in Ost-Berlin</strong> <span>Mime Centrum and partners</span></a></li>
-          <li><a href="https://peacerep.github.io/peacerep_vikus/"><strong>PA-X Peace Agreements</strong> <span>PeaceRep</span></a></li>
-          <li><a href="https://www.dfk-paris.org/de/department/digital-humanities-601.html"><strong>Palais Beauharnais</strong> <span>German Center for Art History Paris</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/recs/"><strong>Pamphlets of the Seven Years’ War</strong> <span>UCLAB, SPSG and Research Center Sanssouci</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/fw4/"><strong>Past Visions</strong> <span>UCLAB and Prussian Palaces and Gardens Foundation</span></a></li>
-          <li><a href="https://www.raramagnetica.de/peregrinus/vikus/"><strong>Petrus Peregrinus: Epistola de magnete</strong> <span>Christoph Sander</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/muenzen/"><strong>Prussian Coins</strong> <span>UCLAB and Prussian Palaces and Gardens Foundation</span></a></li>
-          <li><a href="https://www.raramagnetica.de/vikus/vismag/"><strong>Rara Magnetica</strong> <span>Christoph Sander</span></a></li>
-          <li><a href="https://github.com/Riksarkivet/ra-sokprototyper#readme"><strong>Riksarkivet search prototype</strong> <span>Swedish National Archives</span></a></li>
-          <li><a href="https://csmc.demo.hcds.uni-hamburg.de/"><strong>Signatures of Friendship</strong> <span>University of Hamburg, CSMC</span></a></li>
-          <li><a href="https://imoreirasalles.github.io/vikus-viewer/"><strong>Situated Views</strong> <span>Instituto Moreira Salles</span></a></li>
-          <li><a href="https://amh.de/jetzt-gehts-los-smartsquare-wird-am-hamburger-domplatz-sichtbar/"><strong>SmartSquare</strong> <span>HafenCity University and Archäologisches Museum Hamburg</span></a></li>
-          <li><a href="https://sphaera.mpiwg-berlin.mpg.de/vikusTables/"><strong>The Sphere: Numerical Tables</strong> <span>Max Planck Institute for the History of Science</span></a></li>
-          <li><a href="https://sphaera.mpiwg-berlin.mpg.de/visualizations.html#scientific-illustrations"><strong>The Sphere: Scientific Illustrations</strong> <span>Max Planck Institute for the History of Science</span></a></li>
-          <li><a href="https://www.unige.ch/visualcontagions/expositions/jeu-de-paume-the-project/ivblockbusters/bagnoles"><strong>Visual Contagions: Cars</strong> <span>Nicola Carboni, University of Geneva</span></a></li>
-          <li><a href="https://cpietsch.github.io/kunsthaus-viewer/"><strong>Visualizing the Bührle Collection</strong> <span>Kunsthaus Zürich</span></a></li>
-          <li><a href="https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/32b945c9-a346-4575-9d67-d4f3f696f7e7/content#page=14"><strong>Von Bildern und Bienen</strong> <span>Simone Gerhards and Tobias Konrad, AKU Mainz</span></a></li>
-          <li><a href="https://birte-nbr.github.io/vikus-viewer/"><strong>Working Women</strong> <span>Birte Neubauer, FAU and Museum für Kommunikation Bern</span></a></li>
+          <li><a href="https://com-480-data-visualization.github.io/datavis-project-2022-vizards/src/chartview/" target="_blank" rel="noopener"><strong>22 Years of Music</strong> <span>EPFL, team Vizards</span></a></li>
+          <li><a href="https://www.ifao.egnet.net/uploads/publications/enligne/BIGEN071_art_06.pdf#page=70" target="_blank" rel="noopener"><strong>AKU: Altägyptische Kursivschriften</strong></a></li>
+          <li><a href="https://anci.fh-potsdam.de/research/anciviewer/" target="_blank" rel="noopener"><strong>anci Viewer / Klimathek</strong> <span>FH Potsdam and University of Potsdam</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/artofthemarch/" target="_blank" rel="noopener"><strong>Art of the March</strong> <span>UCLAB and Northeastern University</span></a></li>
+          <li><a href="https://dhbern.github.io/vikus-viewer/" target="_blank" rel="noopener"><strong>Becher Digital</strong> <span>University of Bern, Digital Humanities</span></a></li>
+          <li><a href="https://github.com/dhlab-ub-fau-de/vikus-viewer-tutorial/blob/HEAD/content.md" target="_blank" rel="noopener"><strong>Briefsammlung Trew, 1500–1549</strong> <span>University Library Erlangen-Nürnberg</span></a></li>
+          <li><a href="https://museologie.htw-berlin.de/studium/praxisprojekte/aktuelle-projekte-vermittlung" target="_blank" rel="noopener"><strong>Campus Wilhelminenhof</strong> <span>HTW Berlin</span></a></li>
+          <li><a href="https://uclab.fh-potsdam.de/collagingworkshop/" target="_blank" rel="noopener"><strong>Co-Design Collages</strong> <span>Viktoria Brüggemann, Mark-Jan Bludau and Marian Dörk</span></a></li>
+          <li><a href="https://artmuseum.williams.edu/wcma-digital-project/" target="_blank" rel="noopener"><strong>Collection Explorer</strong> <span>Williams College Museum of Art</span></a></li>
+          <li><a href="https://www.dh-ch.ch/blog/posts/outliers-in-the-visualization-of-a-digital-collection-real-and-alleged-errors-in-data.html" target="_blank" rel="noopener"><strong>Corona-Memory.ch</strong> <span>University of Bern</span></a></li>
+          <li><a href="https://uclab.fh-potsdam.de/inflect/artonwikidata/vv/" target="_blank" rel="noopener"><strong>Data on Paintings: Wikidata, State of the Art</strong> <span>UCLAB, FH Potsdam</span></a></li>
+          <li><a href="https://desedicao.com.br/" target="_blank" rel="noopener"><strong>Desedição: Um Sopro de Vida</strong></a></li>
+          <li><a href="https://dfk-paris.github.io/DFKV-illustrations/6_vikus_viewer/index.html" target="_blank" rel="noopener"><strong>DFKV Illustrations</strong> <span>German Center for Art History Paris</span></a></li>
+          <li><a href="https://digitale-safari.com/" target="_blank" rel="noopener"><strong>Digitale Safari</strong> <span>Coding da Vinci Süd</span></a></li>
+          <li><a href="https://faust.klassik-stiftung.de/de/forschen/faust-in-den-museen-visuell/" target="_blank" rel="noopener"><strong>Faust in Bildern</strong> <span>Klassik Stiftung Weimar</span></a></li>
+          <li><a href="https://gh.calib.ro/fdtw-vikus/" target="_blank" rel="noopener"><strong>From Data to Wisdom</strong> <span>Calibro</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/goethe/" target="_blank" rel="noopener"><strong>Goethe’s Library</strong> <span>UCLAB and Forschungsverbund Marbach Weimar Wolfenbüttel</span></a></li>
+          <li><a href="https://africa-art-archive.ch/archive-viewer" target="_blank" rel="noopener"><strong>Himmelheber Digital</strong> <span>Africa Art Archive</span></a></li>
+          <li><a href="https://library.hkust.edu.hk/ds-colab/p002" target="_blank" rel="noopener"><strong>HKUST Digital Images</strong> <span>HKUST Library</span></a></li>
+          <li><a href="https://imaginerio.github.io/vikus-viewer/" target="_blank" rel="noopener"><strong>imagineRio</strong> <span>Rice University and partners</span></a></li>
+          <li><a href="https://industriearchive.museen-brandenburg.de/" target="_blank" rel="noopener"><strong>Industriearchive Brandenburg</strong> <span>Museumsverband Brandenburg and partners</span></a></li>
+          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/dolgan-1.0/" target="_blank" rel="noopener"><strong>INEL Dolgan Corpus</strong> <span>University of Hamburg</span></a></li>
+          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/kamas-1.0/" target="_blank" rel="noopener"><strong>INEL Kamas Corpus</strong> <span>University of Hamburg</span></a></li>
+          <li><a href="https://inel.corpora.uni-hamburg.de/vikus_viewer/selkup-1.0/" target="_blank" rel="noopener"><strong>INEL Selkup Corpus</strong> <span>University of Hamburg</span></a></li>
+          <li><a href="https://berlinopensource.de/projekt/kunst_pankow/" target="_blank" rel="noopener"><strong>Kunst im öffentlichen Raum Pankow</strong> <span>Galerie Pankow, kulturBdigital and CityLAB Berlin</span></a></li>
+          <li><a href="https://digital.inha.fr/fabriques-vikus/" target="_blank" rel="noopener"><strong>Les Fabriques</strong> <span>BnF and INHA, Paris</span></a></li>
+          <li><a href="https://arkdes.se/lewerentz-prototyp/" target="_blank" rel="noopener"><strong>Lewerentz digitala samling</strong> <span>ArkDes</span></a></li>
+          <li><a href="https://slod.fiz-karlsruhe.de/vikus/" target="_blank" rel="noopener"><strong>Linked Stage Graph</strong> <span>FIZ Karlsruhe and partners</span></a></li>
+          <li><a href="https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/d5758755-bea8-4312-bad3-7b3bb56d36c2/content#page=14" target="_blank" rel="noopener"><strong>Materialität, Textsorten, Schreiberhände</strong> <span>Svenja A. Gülden, AKU Mainz</span></a></li>
+          <li><a href="https://mechlerc.github.io/vikus-viewer-midiateca/" target="_blank" rel="noopener"><strong>Midiateca FAU-UFRJ</strong> <span>Universidade Federal do Rio de Janeiro</span></a></li>
+          <li><a href="https://museudaliteratura.com.br/" target="_blank" rel="noopener"><strong>Museu da Literatura Brasileira</strong></a></li>
+          <li><a href="https://riksantikvarieambetet.github.io/VIKUS-Viewer-Nationalmuseum/" target="_blank" rel="noopener"><strong>Nationalmuseum</strong> <span>Swedish National Heritage Board</span></a></li>
+          <li><a href="https://www.hamilton.edu/offices/lits/digital-scholarship-collaborative/projects-pages/new-world-nature" target="_blank" rel="noopener"><strong>New World Nature</strong> <span>Hamilton College</span></a></li>
+          <li><a href="https://archiv.navigators.de/" target="_blank" rel="noopener"><strong>Nico and the Navigators</strong></a></li>
+          <li><a href="https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Waltz" target="_blank" rel="noopener"><strong>noBody: Produktionsgeschichte</strong> <span>Sasha Waltz &amp; Guests</span></a></li>
+          <li><a href="https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Mime" target="_blank" rel="noopener"><strong>Nonverbales Theater in Ost-Berlin</strong> <span>Mime Centrum and partners</span></a></li>
+          <li><a href="https://peacerep.github.io/peacerep_vikus/" target="_blank" rel="noopener"><strong>PA-X Peace Agreements</strong> <span>PeaceRep</span></a></li>
+          <li><a href="https://www.dfk-paris.org/de/department/digital-humanities-601.html" target="_blank" rel="noopener"><strong>Palais Beauharnais</strong> <span>German Center for Art History Paris</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/recs/" target="_blank" rel="noopener"><strong>Pamphlets of the Seven Years’ War</strong> <span>UCLAB, SPSG and Research Center Sanssouci</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/fw4/" target="_blank" rel="noopener"><strong>Past Visions</strong> <span>UCLAB and Prussian Palaces and Gardens Foundation</span></a></li>
+          <li><a href="https://www.raramagnetica.de/peregrinus/vikus/" target="_blank" rel="noopener"><strong>Petrus Peregrinus: Epistola de magnete</strong> <span>Christoph Sander</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/muenzen/" target="_blank" rel="noopener"><strong>Prussian Coins</strong> <span>UCLAB and Prussian Palaces and Gardens Foundation</span></a></li>
+          <li><a href="https://www.raramagnetica.de/vikus/vismag/" target="_blank" rel="noopener"><strong>Rara Magnetica</strong> <span>Christoph Sander</span></a></li>
+          <li><a href="https://github.com/Riksarkivet/ra-sokprototyper#readme" target="_blank" rel="noopener"><strong>Riksarkivet search prototype</strong> <span>Swedish National Archives</span></a></li>
+          <li><a href="https://csmc.demo.hcds.uni-hamburg.de/" target="_blank" rel="noopener"><strong>Signatures of Friendship</strong> <span>University of Hamburg, CSMC</span></a></li>
+          <li><a href="https://imoreirasalles.github.io/vikus-viewer/" target="_blank" rel="noopener"><strong>Situated Views</strong> <span>Instituto Moreira Salles</span></a></li>
+          <li><a href="https://amh.de/jetzt-gehts-los-smartsquare-wird-am-hamburger-domplatz-sichtbar/" target="_blank" rel="noopener"><strong>SmartSquare</strong> <span>HafenCity University and Archäologisches Museum Hamburg</span></a></li>
+          <li><a href="https://sphaera.mpiwg-berlin.mpg.de/vikusTables/" target="_blank" rel="noopener"><strong>The Sphere: Numerical Tables</strong> <span>Max Planck Institute for the History of Science</span></a></li>
+          <li><a href="https://sphaera.mpiwg-berlin.mpg.de/visualizations.html#scientific-illustrations" target="_blank" rel="noopener"><strong>The Sphere: Scientific Illustrations</strong> <span>Max Planck Institute for the History of Science</span></a></li>
+          <li><a href="https://www.unige.ch/visualcontagions/expositions/jeu-de-paume-the-project/ivblockbusters/bagnoles" target="_blank" rel="noopener"><strong>Visual Contagions: Cars</strong> <span>Nicola Carboni, University of Geneva</span></a></li>
+          <li><a href="https://cpietsch.github.io/kunsthaus-viewer/" target="_blank" rel="noopener"><strong>Visualizing the Bührle Collection</strong> <span>Kunsthaus Zürich</span></a></li>
+          <li><a href="https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/32b945c9-a346-4575-9d67-d4f3f696f7e7/content#page=14" target="_blank" rel="noopener"><strong>Von Bildern und Bienen</strong> <span>Simone Gerhards and Tobias Konrad, AKU Mainz</span></a></li>
+          <li><a href="https://birte-nbr.github.io/vikus-viewer/" target="_blank" rel="noopener"><strong>Working Women</strong> <span>Birte Neubauer, FAU and Museum für Kommunikation Bern</span></a></li>
         </ul>
         <h3 class="index-label">Experiments and individual projects</h3>
         <ul class="index" role="list">
-          <li><a href="https://felixnam.github.io/acai-vikus/"><strong>ACAI</strong> <span>FelixNam</span></a></li>
-          <li><a href="https://www.harald-klinke.de/projects"><strong>ARTigo Viewer</strong> <span>Harald Klinke</span></a></li>
-          <li><a href="https://benlo-explorer.github.io/"><strong>BenLo Explorer</strong></a></li>
-          <li><a href="https://information-design-lab.github.io/gruppi/visual-contagions"><strong>CAR-E</strong> <span>Margherita Zotti</span></a></li>
-          <li><a href="https://swae-way.github.io/CNQueerStory/"><strong>CN Queer Story</strong></a></li>
-          <li><a href="https://ricardovv.github.io/ricardov_web_2026/vikus-viewer/"><strong>Cybersyn Boxes / Stafford Beer Archive</strong> <span>Ricardo Vega Mora</span></a></li>
-          <li><a href="https://orbi.uliege.be/handle/2268/326344"><strong>Digitizing Seth</strong> <span>Jorke Grotenhuis</span></a></li>
-          <li><a href="https://github.com/adalen04/dura-vikus"><strong>Dura-Europos Field Photographs</strong></a></li>
-          <li><a href="https://robertcornelisschuppe.github.io/Erinnerungen-an-die-SLB/"><strong>Erinnerungen an die SLB Dresden</strong></a></li>
-          <li><a href="https://github.com/EvoInt-Tracker/EvoInt-Tracker.github.io"><strong>EvoInt Tracker v2</strong> <span>Marten-Ka</span></a></li>
-          <li><a href="https://github.com/Kazzu00/flir-leakage-pipeline/blob/9c951f150af30063012d00f93e2551dc20b7ab2e/docs/vikus_explorer.md"><strong>FLIR Scene/Cluster Explorer</strong> <span>Kazzu00</span></a></li>
-          <li><a href="https://laura-kaiser.github.io/mfn-selexk-vikusviewer/"><strong>Friedrich Sellows Exkursionsberichte</strong> <span>Laura Kaiser</span></a></li>
-          <li><a href="https://github.com/tihenning/HAIT_vikusviewer"><strong>HAIT VikusViewer</strong></a></li>
-          <li><a href="https://byabbe.se/handritade-kartor/"><strong>Handritade Kartverk</strong> <span>Abbe98</span></a></li>
-          <li><a href="https://kovox.co.kr/viewer/"><strong>KoVox / Recital Museum</strong> <span>Minji Kim</span></a></li>
-          <li><a href="https://github.com/vikusviewer/vikus-viewer/blob/7c42d3c52bffd55d57a0e1c84f931dbcb40d45d5/README.md#gallery"><strong>Lego Sets 1955–2019</strong> <span>Pin0</span></a></li>
-          <li><a href="https://k3lson.github.io/Leonie-Gesiendorf-Visualization/"><strong>Léonie Geisendorf</strong> <span>K3lson</span></a></li>
-          <li><a href="https://github.com/Abbe98/vikus-lewerentz"><strong>Lewerentz without a time axis</strong> <span>Abbe98</span></a></li>
-          <li><a href="https://github.com/funkosaur/makingvisible2/blob/HEAD/public/data/long-hospital/config.json"><strong>Making Visible</strong> <span>funkosaur</span></a></li>
-          <li><a href="https://github.com/funkosaur/makingvisible/tree/HEAD/data/long-hospital"><strong>Making Visible: Design Council Photographic Collection</strong> <span>funkosaur</span></a></li>
-          <li><a href="https://gitvfd.github.io/oecdforum-vikus-view/"><strong>OECD Forum Viewer</strong> <span>gitvfd</span></a></li>
-          <li><a href="https://alltheakhlaq.github.io/pmc-vikus-viewer/"><strong>Paul Mellon Centre</strong> <span>alltheakhlaq</span></a></li>
-          <li><a href="https://mnoichl.github.io/apicturehelduscaptive/"><strong>Picturing the Mind</strong> <span>Maximilian Noichl</span></a></li>
-          <li><a href="https://ari01f.github.io/Prompted-Identities/"><strong>Prompted Identities</strong> <span>ari01f</span></a></li>
-          <li><a href="https://graceartstudio.github.io/qingshantang-stone-network/"><strong>Qingshan Hall Stone Network</strong></a></li>
-          <li><a href="https://bzweig633.github.io/vikus-nga/"><strong>Recent Acquisitions</strong> <span>bzweig633, with NGA open data</span></a></li>
-          <li><a href="https://byabbe.se/smk-vikus-viewer/"><strong>SMK Oil Paintings</strong> <span>Abbe98</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/staedel/"><strong>Städel Collection</strong> <span>Demo</span></a></li>
-          <li><a href="https://cpietsch.github.io/vikus-viewer-stadtmuseum/"><strong>Stadtmuseum prototype</strong></a></li>
-          <li><a href="https://sebastianruffberlin.github.io/stadtmuseum-viewer/"><strong>Stadtmuseum X AI</strong> <span>Sebastian Ruff</span></a></li>
-          <li><a href="https://veronika-szuecs.com/vis/"><strong>Veros geheime Bibliothek</strong> <span>Veronika Szücs</span></a></li>
-          <li><a href="https://vikusviewer.fh-potsdam.de/vangogh/"><strong>Vincent van Gogh</strong> <span>Demo with data from the Van Gogh Museum</span></a></li>
-          <li><a href="https://github.com/cpietsch/amu-test/tree/HEAD/data"><strong>Wadi Abu Subeira rock art prototype</strong></a></li>
-          <li><a href="https://m-k-schumacher.github.io/VikusViewerWiM/"><strong>WiM: Wissenschaftler*innen in den Medien</strong></a></li>
+          <li><a href="https://felixnam.github.io/acai-vikus/" target="_blank" rel="noopener"><strong>ACAI</strong> <span>FelixNam</span></a></li>
+          <li><a href="https://www.harald-klinke.de/projects" target="_blank" rel="noopener"><strong>ARTigo Viewer</strong> <span>Harald Klinke</span></a></li>
+          <li><a href="https://benlo-explorer.github.io/" target="_blank" rel="noopener"><strong>BenLo Explorer</strong></a></li>
+          <li><a href="https://information-design-lab.github.io/gruppi/visual-contagions" target="_blank" rel="noopener"><strong>CAR-E</strong> <span>Margherita Zotti</span></a></li>
+          <li><a href="https://swae-way.github.io/CNQueerStory/" target="_blank" rel="noopener"><strong>CN Queer Story</strong></a></li>
+          <li><a href="https://ricardovv.github.io/ricardov_web_2026/vikus-viewer/" target="_blank" rel="noopener"><strong>Cybersyn Boxes / Stafford Beer Archive</strong> <span>Ricardo Vega Mora</span></a></li>
+          <li><a href="https://orbi.uliege.be/handle/2268/326344" target="_blank" rel="noopener"><strong>Digitizing Seth</strong> <span>Jorke Grotenhuis</span></a></li>
+          <li><a href="https://github.com/adalen04/dura-vikus" target="_blank" rel="noopener"><strong>Dura-Europos Field Photographs</strong></a></li>
+          <li><a href="https://robertcornelisschuppe.github.io/Erinnerungen-an-die-SLB/" target="_blank" rel="noopener"><strong>Erinnerungen an die SLB Dresden</strong></a></li>
+          <li><a href="https://github.com/EvoInt-Tracker/EvoInt-Tracker.github.io" target="_blank" rel="noopener"><strong>EvoInt Tracker v2</strong> <span>Marten-Ka</span></a></li>
+          <li><a href="https://github.com/Kazzu00/flir-leakage-pipeline/blob/9c951f150af30063012d00f93e2551dc20b7ab2e/docs/vikus_explorer.md" target="_blank" rel="noopener"><strong>FLIR Scene/Cluster Explorer</strong> <span>Kazzu00</span></a></li>
+          <li><a href="https://laura-kaiser.github.io/mfn-selexk-vikusviewer/" target="_blank" rel="noopener"><strong>Friedrich Sellows Exkursionsberichte</strong> <span>Laura Kaiser</span></a></li>
+          <li><a href="https://github.com/tihenning/HAIT_vikusviewer" target="_blank" rel="noopener"><strong>HAIT VikusViewer</strong></a></li>
+          <li><a href="https://byabbe.se/handritade-kartor/" target="_blank" rel="noopener"><strong>Handritade Kartverk</strong> <span>Abbe98</span></a></li>
+          <li><a href="https://kovox.co.kr/viewer/" target="_blank" rel="noopener"><strong>KoVox / Recital Museum</strong> <span>Minji Kim</span></a></li>
+          <li><a href="https://github.com/vikusviewer/vikus-viewer/blob/7c42d3c52bffd55d57a0e1c84f931dbcb40d45d5/README.md#gallery" target="_blank" rel="noopener"><strong>Lego Sets 1955–2019</strong> <span>Pin0</span></a></li>
+          <li><a href="https://k3lson.github.io/Leonie-Gesiendorf-Visualization/" target="_blank" rel="noopener"><strong>Léonie Geisendorf</strong> <span>K3lson</span></a></li>
+          <li><a href="https://github.com/Abbe98/vikus-lewerentz" target="_blank" rel="noopener"><strong>Lewerentz without a time axis</strong> <span>Abbe98</span></a></li>
+          <li><a href="https://github.com/funkosaur/makingvisible2/blob/HEAD/public/data/long-hospital/config.json" target="_blank" rel="noopener"><strong>Making Visible</strong> <span>funkosaur</span></a></li>
+          <li><a href="https://github.com/funkosaur/makingvisible/tree/HEAD/data/long-hospital" target="_blank" rel="noopener"><strong>Making Visible: Design Council Photographic Collection</strong> <span>funkosaur</span></a></li>
+          <li><a href="https://gitvfd.github.io/oecdforum-vikus-view/" target="_blank" rel="noopener"><strong>OECD Forum Viewer</strong> <span>gitvfd</span></a></li>
+          <li><a href="https://alltheakhlaq.github.io/pmc-vikus-viewer/" target="_blank" rel="noopener"><strong>Paul Mellon Centre</strong> <span>alltheakhlaq</span></a></li>
+          <li><a href="https://mnoichl.github.io/apicturehelduscaptive/" target="_blank" rel="noopener"><strong>Picturing the Mind</strong> <span>Maximilian Noichl</span></a></li>
+          <li><a href="https://ari01f.github.io/Prompted-Identities/" target="_blank" rel="noopener"><strong>Prompted Identities</strong> <span>ari01f</span></a></li>
+          <li><a href="https://graceartstudio.github.io/qingshantang-stone-network/" target="_blank" rel="noopener"><strong>Qingshan Hall Stone Network</strong></a></li>
+          <li><a href="https://bzweig633.github.io/vikus-nga/" target="_blank" rel="noopener"><strong>Recent Acquisitions</strong> <span>bzweig633, with NGA open data</span></a></li>
+          <li><a href="https://byabbe.se/smk-vikus-viewer/" target="_blank" rel="noopener"><strong>SMK Oil Paintings</strong> <span>Abbe98</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/staedel/" target="_blank" rel="noopener"><strong>Städel Collection</strong> <span>Demo</span></a></li>
+          <li><a href="https://cpietsch.github.io/vikus-viewer-stadtmuseum/" target="_blank" rel="noopener"><strong>Stadtmuseum prototype</strong></a></li>
+          <li><a href="https://sebastianruffberlin.github.io/stadtmuseum-viewer/" target="_blank" rel="noopener"><strong>Stadtmuseum X AI</strong> <span>Sebastian Ruff</span></a></li>
+          <li><a href="https://veronika-szuecs.com/vis/" target="_blank" rel="noopener"><strong>Veros geheime Bibliothek</strong> <span>Veronika Szücs</span></a></li>
+          <li><a href="https://vikusviewer.fh-potsdam.de/vangogh/" target="_blank" rel="noopener"><strong>Vincent van Gogh</strong> <span>Demo with data from the Van Gogh Museum</span></a></li>
+          <li><a href="https://github.com/cpietsch/amu-test/tree/HEAD/data" target="_blank" rel="noopener"><strong>Wadi Abu Subeira rock art prototype</strong></a></li>
+          <li><a href="https://m-k-schumacher.github.io/VikusViewerWiM/" target="_blank" rel="noopener"><strong>WiM: Wissenschaftler*innen in den Medien</strong></a></li>
         </ul>
       </div>
       <p class="index-more"><button class="button" type="button" id="index-toggle" aria-controls="index" aria-expanded="false" hidden>Show all 87 projects</button></p>
-      <p class="index-note">Built with VIKUS Viewer, from A to Z. There are also integrations and pipelines for <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus">Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed">WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface">WordPress export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator">IIIF</a> and <a href="https://github.com/digitalhumanists/corpus-services">language corpora</a>. Is yours missing? <a href="mailto:hello@vikusviewer.org">Tell us</a>.</p>
+      <p class="index-note">Built with VIKUS Viewer, from A to Z. There are also integrations and pipelines for <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus" target="_blank" rel="noopener">Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed" target="_blank" rel="noopener">WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface" target="_blank" rel="noopener">WordPress export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator" target="_blank" rel="noopener">IIIF</a> and <a href="https://github.com/digitalhumanists/corpus-services" target="_blank" rel="noopener">language corpora</a>. Is yours missing? <a href="mailto:hello@vikusviewer.org">Tell us</a>.</p>
     </div>
   </section>
 
@@ -301,18 +303,18 @@
       <ol class="steps">
         <li>
           <h3>Prepare your images</h3>
-          <p><a href="https://github.com/vikusviewer/vikus-viewer-script">vikus-viewer-script</a> generates the sprites and textures for every zoom level. For IIIF collections there is the <a href="https://github.com/vikusviewer/vikus-IIIF-generator">IIIF generator</a>.</p>
+          <p><a href="https://github.com/vikusviewer/vikus-viewer-script" target="_blank" rel="noopener">vikus-viewer-script</a> generates the sprites and textures for every zoom level. For IIIF collections there is the <a href="https://github.com/vikusviewer/vikus-IIIF-generator" target="_blank" rel="noopener">IIIF generator</a>.</p>
         </li>
         <li>
           <h3>Describe your collection</h3>
-          <p>List your objects in <code>data.csv</code> and configure the viewer in <code>config.json</code>. The <a href="https://github.com/vikusviewer/vikus-viewer-data">example data</a> shows how.</p>
+          <p>List your objects in <code>data.csv</code> and configure the viewer in <code>config.json</code>. The <a href="https://github.com/vikusviewer/vikus-viewer-data" target="_blank" rel="noopener">example data</a> shows how.</p>
         </li>
         <li>
           <h3>Put it online</h3>
-          <p>Copy the <a href="https://github.com/vikusviewer/vikus-viewer">viewer</a> and your data to a web server. Or put only your data online and open it in the <a href="https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json">hosted viewer</a>.</p>
+          <p>Copy the <a href="https://github.com/vikusviewer/vikus-viewer" target="_blank" rel="noopener">viewer</a> and your data to a web server. Or put only your data online and open it in the <a href="https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json" target="_blank" rel="noopener">hosted viewer</a>.</p>
         </li>
       </ol>
-      <p class="more"><a class="button" href="https://github.com/vikusviewer/vikus-viewer#readme">Read the documentation</a></p>
+      <p class="more"><a class="button" href="https://github.com/vikusviewer/vikus-viewer#readme" target="_blank" rel="noopener">Read the documentation</a></p>
     </div>
   </section>
 
@@ -332,14 +334,14 @@
 <footer class="footer">
   <div class="container">
     <div class="credits">
-      <p><em>VIKUS Viewer</em> is <a href="https://github.com/vikusviewer">open source software</a>. It grew out of the research project <a href="https://uclab.fh-potsdam.de/vikus/">VIKUS</a> (2014–2017) at the <a href="https://uclab.fh-potsdam.de">Urban Complexity Lab</a> of the <a href="https://www.fh-potsdam.de">University of Applied Sciences Potsdam</a>.</p>
+      <p><em>VIKUS Viewer</em> is <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">open source software</a>. It grew out of the research project <a href="https://uclab.fh-potsdam.de/vikus/" target="_blank" rel="noopener">VIKUS</a> (2014–2017) at the <a href="https://uclab.fh-potsdam.de" target="_blank" rel="noopener">Urban Complexity Lab</a> of the <a href="https://www.fh-potsdam.de" target="_blank" rel="noopener">University of Applied Sciences Potsdam</a>.</p>
     </div>
     <nav class="footer-links" aria-label="Project">
       <h2>Project</h2>
       <a href="about">About</a>
       <a href="roadmap">Roadmap</a>
       <a href="partnership">Partnership</a>
-      <a href="https://github.com/vikusviewer">GitHub</a>
+      <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <nav class="footer-links" aria-label="Contact and legal">
       <h2>Contact</h2>

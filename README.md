@@ -15,6 +15,8 @@ The design is based on the original VIKUS Viewer microsite from 2018. It is plai
 - `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
 - `CNAME`: the custom domain for GitHub Pages
 
+Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Links within vikusviewer.org and `mailto:` links stay as they are.
+
 To add a collection, copy one of the `<li class="collection">` blocks in `index.html` and set its colours in the `style` attribute.
 
 ## Preview locally

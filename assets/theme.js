@@ -6,6 +6,15 @@
   try { saved = localStorage.getItem("theme"); } catch (e) {}
   if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
 
+  // Keep the browser's toolbar colour in step with a theme picked by hand.
+  function toolbar(theme) {
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      metas[i].setAttribute("content", theme === "dark" ? "#131416" : "#ffffff");
+    }
+  }
+  if (saved === "light" || saved === "dark") toolbar(saved);
+
   function current() {
     return root.getAttribute("data-theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -24,6 +33,7 @@
     button.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
+      toolbar(next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       label();
     });

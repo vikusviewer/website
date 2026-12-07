@@ -133,7 +133,7 @@ section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
 .brand { margin-right: auto; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; }
 .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.6rem; font-size: 0.95rem; }
 .nav a { font-weight: 400; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
-.nav a:hover { color: var(--text); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
 
 .theme-toggle, .icon-link {
   flex: none; width: 2.25rem; height: 2.25rem;
@@ -171,7 +171,7 @@ button.button { font: inherit; font-weight: 700; background: transparent; color:
 .triad .motif { height: 4.5rem; display: grid; place-items: center; margin-bottom: 1.5rem; }
 .triad .motif img { width: 9rem; }
 .motif img, .motif-img { filter: var(--motif-filter); }
-.triad h3 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 0.75rem; }
+.triad h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 0.75rem; }
 .triad p { color: var(--muted); text-wrap: pretty; }
 
 /* Collections ----------------------------------------- */
