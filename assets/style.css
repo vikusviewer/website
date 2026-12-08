@@ -270,23 +270,13 @@ button.button { font-family: inherit; line-height: inherit; background: transpar
 .index-more:has([hidden]) { display: none; }
 .index-note { margin: 1.5rem auto 0; max-width: 44em; color: var(--muted); font-size: var(--fs-small); text-align: center; text-wrap: pretty; }
 
-/* Features and steps: cards ----------------------------------------- */
+/* Cards ----------------------------------------- */
 
-.feature-grid, .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.feature-grid li, .steps li { padding: 1.125rem 1.25rem 1.25rem; border-radius: var(--radius); background: var(--card); }
-.feature-grid h3, .steps h3 { font-size: var(--fs-h3); font-weight: 900; margin-bottom: 0.3rem; }
-.feature-grid p, .steps p { color: var(--muted); text-wrap: pretty; }
+.feature-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.feature-grid li { padding: 1.125rem 1.25rem 1.25rem; border-radius: var(--radius); background: var(--card); }
+.feature-grid h3 { font-size: var(--fs-h3); font-weight: 900; margin-bottom: 0.3rem; }
+.feature-grid p { color: var(--muted); text-wrap: pretty; }
 
-.steps { counter-reset: step; }
-.steps li { counter-increment: step; }
-.steps li::before {
-  content: counter(step);
-  display: grid; place-items: center;
-  width: 2rem; aspect-ratio: 1; margin-bottom: 0.875rem;
-  border-radius: 50%; background: var(--cream); color: #000;
-  font-size: var(--fs-h3); font-weight: 900; line-height: 1;
-}
-.more { margin-top: var(--head-gap); text-align: center; }
 
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: color-mix(in srgb, currentColor 10%, transparent); color: var(--text); padding: 0.1em 0.35em; border-radius: 3px; }
 
@@ -371,10 +361,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 
 @media (max-width: 800px) {
-  .triad, .feature-grid, .steps, .stats { grid-template-columns: 1fr; }
+  .triad, .feature-grid, .stats { grid-template-columns: 1fr; }
   .index { columns: 2; }
   .triad li, .stats div { max-width: 26em; margin-inline: auto; }
-  .feature-grid, .steps { gap: 0.75rem; }
+  .feature-grid { gap: 0.75rem; }
   .institutions .container { grid-template-columns: 1fr; text-align: center; }
   .institutions .statement, .institutions p.text { margin-inline: auto; }
   .circle.static { justify-self: center; }
