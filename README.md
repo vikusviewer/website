@@ -14,6 +14,7 @@ The design is based on the original VIKUS Viewer microsite from 2018. It is plai
 - `assets/collections/`: screenshots of the showcased collections (WebP)
 - `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
 - `CNAME`: the custom domain for GitHub Pages
+- `favicon.svg`: the same icon as SVG, black in light mode and white in dark mode (browsers that support SVG favicons use it)
 - `favicon.ico`: the original VIKUS Viewer favicon (also as `assets/icon.png` and `assets/apple-touch-icon.png`)
 
 Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Links within vikusviewer.org and `mailto:` links stay as they are.
