@@ -287,6 +287,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .institutions .label { color: rgba(0, 0, 0, 0.6); }
 .institutions .statement { max-width: 18em; margin-inline: 0; font-weight: 400; }
 .institutions .actions { justify-content: flex-start; margin-top: 1.75rem; }
+.paths { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem clamp(2rem, 6vw, 4.5rem); margin-top: 1.75rem; }
+.paths li { display: flex; flex-direction: column; padding-top: 1rem; border-top: 1px solid rgba(0, 0, 0, 0.25); }
+.paths h3 { font-size: var(--fs-lead); font-weight: 900; margin-bottom: 0.3rem; }
+.paths p { max-width: 30em; text-wrap: pretty; }
+.paths .actions { margin-top: auto; padding-top: 1.125rem; }
 .institutions p.text { max-width: 34em; margin-top: 0.875rem; text-wrap: pretty; }
 
 .circle.static { position: static; transform: none; width: min(10.5rem, 55vw); padding: 1rem; font-size: var(--fs-h3); text-decoration: none; background: var(--ink); color: var(--cream); }
@@ -367,6 +372,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .institutions .container { grid-template-columns: 1fr; text-align: center; }
   .institutions .statement, .institutions p.text { margin-inline: auto; }
   .institutions .actions { justify-content: center; }
+  .paths { grid-template-columns: 1fr; }
+  .paths p { margin-inline: auto; }
   .circle.static { justify-self: center; }
   .footer .container { grid-template-columns: 1fr 1fr; }
   .phases, .feature-grid.two { grid-template-columns: 1fr; }
