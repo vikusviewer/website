@@ -65,7 +65,7 @@ export const ui = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     newsletter: "Newsletter",
-    newsletterText: "Neuigkeiten zum VIKUS Viewer, ein paar Mal im Jahr.",
+    newsletterText: "Neuigkeiten zum VIKUS Viewer, mehrmals im Jahr.",
     newsletterEmail: "E-Mail-Adresse",
     newsletterPlaceholder: "name@beispiel.org",
     newsletterSubmit: "Anmelden",

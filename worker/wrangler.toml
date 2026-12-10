@@ -1,0 +1,20 @@
+# Newsletter sign-up for vikusviewer.org. Deploy with `npx wrangler deploy`.
+name = "vikusviewer-newsletter"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# The Worker answers at https://newsletter.vikusviewer.org
+routes = [{ pattern = "newsletter.vikusviewer.org", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[vars]
+SITE = "https://vikusviewer.org"
+FROM = "VIKUS Viewer <newsletter@vikusviewer.org>"
+REPLY_TO = "hello@vikusviewer.org"
+
+# Secrets, set once with `npx wrangler secret put NAME`:
+#   RESEND_API_KEY   API key from resend.com
+#   RESEND_SEGMENT   ID of the Resend segment the subscribers go to
+#   SIGNING_SECRET   any long random string, signs the confirmation links
