@@ -12,9 +12,11 @@ interface Props {
   current?: "partnership" | "about";
   /** The start page preloads fonts and loads assets/site.js. */
   home?: boolean;
+  /** Keeps a page out of search engines, for pages that are not linked yet. */
+  noindex?: boolean;
 }
 
-const { lang, path, title, description, current, home = false } = Astro.props;
+const { lang, path, title, description, current, home = false, noindex = false } = Astro.props;
 const t = ui[lang];
 const site = "https://vikusviewer.org";
 const url = (l: Lang) => site + href(l, path);
@@ -27,6 +29,7 @@ const link = (p: string) => href(lang, p);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
 <link rel="canonical" href={url(lang)}>
 {Object.keys(languages).map((l) => <link rel="alternate" hreflang={l} href={url(l as Lang)}>)}
 <link rel="alternate" hreflang="x-default" href={url("en")}>

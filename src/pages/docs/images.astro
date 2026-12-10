@@ -1,0 +1,87 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Code from "../../components/Code.astro";
+import { code } from "../../data/docs";
+---
+<Docs lang="en" chapter="images" lead="vikus-viewer-script turns your original images into the sprites and textures the viewer loads.">
+  <h2>What the script creates</h2>
+  <p>The viewer shows each object in three sizes, depending on how far you have zoomed in.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Folder</th><th>Content</th><th>Used</th></tr></thead>
+    <tbody>
+      <tr><td><code>sprites/</code></td><td>Previews of all objects, 128 pixels on the long side, packed into large images of 2048 pixels. The file <code>spritesheet.json</code> lists where each preview is.</td><td>In the overview. All sprites are loaded when the collection opens.</td></tr>
+      <tr><td><code>1024/</code></td><td>One image per object, 1024 pixels on the long side.</td><td>When few images are visible.</td></tr>
+      <tr><td><code>4096/</code></td><td>One image per object, 4096 pixels on the long side.</td><td>When a single object is opened.</td></tr>
+      <tr><td><code>tmp/</code></td><td>The single previews before they are packed.</td><td>Not by the viewer. You can delete it.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The proportions of the images are kept, and so are the names of the files. Name your originals after the ids in <code>data.csv</code> before you start.</p>
+
+  <h2 id="run">Running the script</h2>
+  <p>You need <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js</a> 20.3 or newer. The quickest way is <code>npx</code>, which downloads the script and runs it without installing anything permanently:</p>
+  <Code code={code.runScript} />
+  <p>If you use it often, install it as a command:</p>
+  <Code code={code.install} />
+  <p>Or work with a copy of the repository:</p>
+  <Code code={code.clone} />
+  <h3>Choosing the images</h3>
+  <p>The script takes one pattern that describes which files to read. Put it in quotation marks so that the script and not your terminal resolves it.</p>
+  <Code code={code.globs} />
+  <p>Without <code>--output</code>, the result is written to a folder named <code>data</code> in the directory you are in.</p>
+
+  <h2 id="options">Options</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>--output</code></td><td><code>./data</code></td><td>Folder the result is written to.</td></tr>
+      <tr><td><code>--skip</code></td><td><code>true</code></td><td>Images that already exist in the output folder are not created again. Use <code>--no-skip</code> to create everything anew, for example after replacing originals.</td></tr>
+      <tr><td><code>--spriteSize</code></td><td><code>128</code></td><td>Size of the previews in the sprites, in pixels.</td></tr>
+      <tr><td><code>--spriteQuality</code></td><td><code>70</code></td><td>Compression quality of the sprites, 0 to 100.</td></tr>
+      <tr><td><code>--spriteFormat</code></td><td><code>jpg</code></td><td>Format of the sprites: <code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>webp</code>, <code>gif</code> or <code>avif</code>.</td></tr>
+      <tr><td><code>--mediumSize</code></td><td><code>1024</code></td><td>Size of the medium images. The folder is named after it.</td></tr>
+      <tr><td><code>--largeSize</code></td><td><code>4096</code></td><td>Size of the large images. The folder is named after it.</td></tr>
+      <tr><td><code>--textureQuality</code></td><td><code>60</code></td><td>Compression quality of the medium and large images, 0 to 100.</td></tr>
+      <tr><td><code>--textureFormat</code></td><td><code>jpg</code></td><td>Format of the medium and large images, same choices as for the sprites.</td></tr>
+      <tr><td><code>--skipTextures</code></td><td><code>false</code></td><td>Create only the sprites.</td></tr>
+      <tr><td><code>--multiple</code></td><td><code>false</code></td><td>Leave files with an underscore in their name out of the sprites. For objects with several pages, see below.</td></tr>
+      <tr><td><code>--verbose</code></td><td></td><td>Show detailed output. This is what the script does unless you pass <code>--quiet</code>.</td></tr>
+      <tr><td><code>--quiet</code>, <code>-q</code></td><td><code>false</code></td><td>Show as little output as possible.</td></tr>
+      <tr><td><code>--help</code>, <code>-h</code></td><td></td><td>Show the options.</td></tr>
+      <tr><td><code>--version</code></td><td></td><td>Show the version of the script.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>What to keep in mind</h3>
+  <ul>
+    <li><strong>Sizes belong in the configuration too.</strong> If you change <code>--spriteSize</code>, <code>--mediumSize</code> or <code>--largeSize</code>, enter the same numbers as <code>size</code> under <a href="/docs/config#textures">textures</a>.</li>
+    <li><strong>Large collections.</strong> From about 5,000 objects on, smaller previews make the collection load faster, for example <code>--spriteSize 90</code>.</li>
+    <li><strong>Keep JPEG for the medium and large images.</strong> The viewer asks for files ending in <code>.jpg</code> in these two folders. Other formats only work if you load the images through addresses in <code>data.csv</code>.</li>
+    <li><strong>Small originals are enlarged.</strong> Every image is scaled to the given size, also when the original is smaller. That adds no detail and costs storage and loading time. If your originals are smaller than 4096 pixels, set <code>--largeSize</code> to about their size.</li>
+  </ul>
+
+  <h2 id="pages">Objects with several pages</h2>
+  <p>An object such as a letter or a sketchbook can have several pages that you turn in the detail view. Enter the number of pages in the column <code>imagenum</code> of <code>data.csv</code>. The first page is the image named after the id. The following pages are numbered from 1 and only needed in the folder of the large images:</p>
+  <ul>
+    <li><code>4096/123.jpg</code> is the first page of the object 123,</li>
+    <li><code>4096/123_1.jpg</code> the second,</li>
+    <li><code>4096/123_2.jpg</code> the third.</li>
+  </ul>
+  <p>Name your originals like this and run the script with <code>--multiple</code>. The further pages then get large images but no preview of their own in the overview. This only works if your ids themselves contain no underscore.</p>
+  <p>Instead of files in a folder, the pages can also be addresses in a column of <code>data.csv</code>. See <a href="/docs/config#textures">textures</a>.</p>
+
+  <h2 id="similarity">Layouts by visual similarity</h2>
+  <p>Besides the timeline, the viewer can arrange the objects so that images which look alike are close to each other. The positions come from a <a href="/docs/data#layout-csv">layout file</a>. The repository of the script contains two ways to compute one. Both are separate from the image script and need a copy of the repository.</p>
+  <h3>In JavaScript, for smaller collections</h3>
+  <p>The folder <code>similarity-js</code> holds two scripts. They describe each image with a neural network (MobileNet), reduce the result to two dimensions with t-SNE or UMAP, and then move the images apart until none overlap.</p>
+  <Code code={code.similarity} />
+  <p>Point <code>-i</code> to the folder with the 1024 pixel images, not to your originals. <code>-f png</code> reads another format than JPEG, and <code>-t</code> uses the faster <code>tfjs-node</code>. The result, <code>tsne.csv</code> or <code>umap.csv</code>, is written to the folder you run the script in. Copy it into your <code>data</code> folder.</p>
+  <h3>In Python, for larger collections</h3>
+  <p>The folder <code>similarity-python</code> holds notebooks that compute the layout with UMAP. You can run them on your computer or on a service such as Google Colab.</p>
+  <p>How to add the result as a layout is described under <a href="/docs/viewer#layouts">Layouts</a>.</p>
+
+  <h2 id="iiif">Images from IIIF</h2>
+  <p>If your collection is available as a IIIF collection, the <a href="https://github.com/vikusviewer/vikus-IIIF-generator" target="_blank" rel="noopener">vikus-IIIF-generator</a> can build the data for the viewer from it.</p>
+</Docs>

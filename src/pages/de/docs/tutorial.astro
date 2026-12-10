@@ -1,0 +1,115 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Code from "../../../components/Code.astro";
+import { code } from "../../../data/docs";
+---
+<Docs lang="de" chapter="tutorial" lead="Von einer Tabelle und einem Ordner mit Bildern zum laufenden Viewer, in sieben Schritten.">
+  <h2>Was am Ende steht</h2>
+  <p>Am Ende haben Sie einen Ordner, der den Viewer und Ihre Sammlung enthält. Sie können ihn auf Ihrem Rechner öffnen und so, wie er ist, auf einen Webserver kopieren.</p>
+  <Code code={code.folder} />
+  <p>Das Beispiel in diesem Tutorial ist eine kleine Sammlung von Zeichnungen und Gemälden. Ersetzen Sie die Spalten und Werte durch Ihre eigenen.</p>
+
+  <h2 id="viewer">1. Den Viewer holen</h2>
+  <p>Laden Sie den Viewer von GitHub herunter, entweder als <a href="https://github.com/vikusviewer/vikus-viewer/archive/refs/heads/main.zip">ZIP-Datei</a>, die Sie entpacken, oder mit git. Legen Sie darin einen leeren Ordner namens <code>data</code> an.</p>
+  <Code code={code.getViewer} />
+  <p>Alles, was zu Ihrer Sammlung gehört, kommt in <code>data</code>. An den übrigen Dateien des Viewers müssen Sie nichts ändern.</p>
+
+  <h2 id="table">2. Aus Ihrer Tabelle die data.csv machen</h2>
+  <p>Der Viewer liest die Metadaten aus einer CSV-Datei mit einer Zeile pro Objekt. Die meisten Sammlungsdatenbanken können eine solche Tabelle exportieren, und eine Tabellenkalkulation kann sie so speichern. Ein Export sieht oft so aus:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Inventarnr.</th><th>Titel</th><th>Künstler:in</th><th>Datierung</th><th>Technik</th><th>Schlagworte</th></tr></thead>
+    <tbody>
+      <tr><td>A-001</td><td>Field near Potsdam</td><td>Anna Example</td><td>1885</td><td>Oil on canvas</td><td>Landscape; Painting</td></tr>
+      <tr><td>A-002</td><td>Head of a woman</td><td>Ben Sample</td><td>um 1885</td><td>Pencil on paper</td><td>Portrait; Drawing</td></tr>
+      <tr><td>A-003</td><td>Trees by the river</td><td>Anna Example</td><td>1887</td><td>Chalk on paper</td><td>Landscape; Drawing</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Der Viewer braucht drei Spalten mit festen Namen. Alles andere bestimmen Sie.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Spalte</th><th>Wofür sie da ist</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Ein eindeutiger Name für jedes Objekt. Das Bild des Objekts muss genauso heißen: Die Zeile mit der id <code>A-001</code> gehört zum Bild <code>A-001.jpg</code>.</td></tr>
+      <tr><td><code>year</code></td><td>Wo das Objekt auf der Zeitleiste steht.</td></tr>
+      <tr><td><code>keywords</code></td><td>Die Schlagworte, die oben im Viewer erscheinen, durch Kommas getrennt.</td></tr>
+      <tr><td><code>_beliebig</code></td><td>Ihre eigenen Spalten. Ihre Namen beginnen mit einem Unterstrich, zum Beispiel <code>_title</code> oder <code>_artist</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Ändern Sie die Tabelle in Ihrer Tabellenkalkulation so:</p>
+  <ol>
+    <li><strong>Spaltenköpfe umbenennen.</strong> Im Beispiel wird aus <em>Inventarnr.</em> die Spalte <code>id</code> und aus <em>Schlagworte</em> die Spalte <code>keywords</code>. Die übrigen Spalten bekommen einen Unterstrich und einen kurzen Namen ohne Leerzeichen: <code>_title</code>, <code>_artist</code>, <code>_technique</code>. Schreiben Sie die drei festen Namen klein.</li>
+    <li><strong>Eine Jahresspalte anlegen.</strong> Ergänzen Sie eine Spalte <code>year</code>, die pro Zeile eine einfache Zahl enthält. Aus „um 1885“ wird <code>1885</code>. Wenn Sie die ursprüngliche Angabe behalten möchten, lassen Sie sie in einer eigenen Spalte wie <code>_date</code> stehen und zeigen Sie diese in der Detailansicht.</li>
+    <li><strong>Schlagworte durch Kommas trennen.</strong> Aus „Landscape; Painting“ wird <code>Landscape,Painting</code>. Mit Suchen und Ersetzen geht das für die ganze Spalte. Wenn Ihre Schlagworte selbst Kommas enthalten, behalten Sie ein anderes Trennzeichen und nennen Sie es in der Konfiguration (siehe <a href="/de/docs/config#general">delimiter</a>).</li>
+    <li><strong>Die ids prüfen.</strong> Jede id kommt einmal vor, und zu jeder id gibt es ein Bild mit genau diesem Namen. Verwenden Sie nur Buchstaben, Ziffern, Bindestriche und Punkte, denn die id wird Teil eines Dateinamens und von Webadressen.</li>
+    <li><strong>Als CSV speichern.</strong> Wählen Sie das Komma als Trennzeichen und UTF-8 als Kodierung und nennen Sie die Datei <code>data.csv</code>. Legen Sie sie in den Ordner <code>data</code>.</li>
+  </ol>
+  <p>In einem Texteditor geöffnet sieht das Ergebnis so aus:</p>
+  <Code code={code.dataCsv} label="data/data.csv" />
+  <p class="note"><strong>Kommas, keine Semikolons.</strong> Auf Rechnern mit deutscher Spracheinstellung trennt Excel die Spalten mit Semikolons, und das kann der Viewer nicht lesen. Öffnen Sie die gespeicherte Datei zur Kontrolle in einem Texteditor. Stehen zwischen den Spalten Semikolons, exportieren Sie die Tabelle aus LibreOffice Calc, wo Sie das Trennzeichen beim Speichern wählen können, oder aus Google Sheets.</p>
+  <p>Alle Spalten und Regeln stehen im Kapitel <a href="/de/docs/data">Daten</a>.</p>
+
+  <h2 id="images">3. Die Bilder vorbereiten</h2>
+  <p>Der Viewer zeigt Tausende Bilder gleichzeitig. Dafür lädt er kleine Vorschaubilder, die in wenige große Dateien gepackt sind, die Sprites, und holt größere Fassungen nur für die Bilder, in die Sie hineinzoomen. Das <a href="https://github.com/vikusviewer/vikus-viewer-script" target="_blank" rel="noopener">vikus-viewer-script</a> erzeugt all das aus Ihren Originalen.</p>
+  <ol>
+    <li>Legen Sie Ihre Bilder in einen Ordner und benennen Sie jede Datei nach ihrer id: <code>A-001.jpg</code>, <code>A-002.jpg</code> und so weiter.</li>
+    <li>Installieren Sie <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js</a>, falls es noch fehlt.</li>
+    <li>Öffnen Sie ein Terminal im Ordner des Viewers und starten Sie das Skript mit dem Pfad zu Ihren Bildern. Die Anführungszeichen gehören dazu.</li>
+  </ol>
+  <Code code={code.runScript} />
+  <p>Das Skript schreibt sein Ergebnis in den Ordner <code>data</code> des Verzeichnisses, in dem Sie sich befinden:</p>
+  <Code code={code.scriptOutput} />
+  <p>In <code>1024</code> und <code>4096</code> liegt je ein Bild pro Objekt mit 1024 und 4096 Pixeln an der langen Seite, in <code>sprites</code> die Datei <code>spritesheet.json</code> mit den Sprite-Bildern. Den Ordner <code>tmp</code> können Sie löschen.</p>
+  <p>Große Sammlungen brauchen eine Weile. Wird das Skript unterbrochen, starten Sie es noch einmal. Es überspringt die Bilder, die schon fertig sind.</p>
+  <p>Alle Optionen stehen im Kapitel <a href="/de/docs/images">Bilder</a>.</p>
+
+  <h2 id="config">4. Die Konfiguration schreiben</h2>
+  <p>Die Datei <code>config.json</code> sagt dem Viewer, wo die Dateien liegen, wie die Sammlung heißt, welche Farben gelten und welche Spalten die Detailansicht zeigt. Legen Sie sie mit diesem Inhalt im Ordner <code>data</code> an und passen Sie den Namen, die Farben und die Einträge unter <code>detail</code> an Ihre Spalten an.</p>
+  <Code code={code.config} label="data/config.json" />
+  <p>Auf drei Dinge kommt es an:</p>
+  <ul>
+    <li>Die Pfade unter <code>loader</code> zeigen auf die Dateien und Ordner in <code>data</code>. Der Schrägstrich am Ende der beiden Bildordner muss bleiben.</li>
+    <li>Die Werte von <code>size</code> passen zum Skript. Haben Sie es ohne Optionen gestartet, sind es 128, 1024 und 4096.</li>
+    <li>Jeder Eintrag unter <code>detail.structure</code> zeigt eine Spalte der <code>data.csv</code>. <code>source</code> ist der Spaltenname, <code>name</code> die Beschriftung darüber.</li>
+  </ul>
+  <p>JSON ist streng. Ein fehlendes Komma oder Anführungszeichen genügt, damit der Viewer nichts zeigt. Prüfen Sie die Datei mit einem JSON-Validator, wenn die Seite leer bleibt. Jede Einstellung ist im Kapitel <a href="/de/docs/config">Konfiguration</a> erklärt.</p>
+
+  <h2 id="texts">5. Infotext und Zeitleiste ergänzen</h2>
+  <p>Zwei kleine Dateien vervollständigen die Sammlung. <code>info.md</code> ist der Text in der Leiste links, die beim Öffnen der Sammlung aufgeklappt ist. Er wird in <a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener">Markdown</a> geschrieben.</p>
+  <Code code={code.infoMd} label="data/info.md" />
+  <p><code>timeline.csv</code> enthält kurze Texte zu einzelnen Jahren. Sie erscheinen unter dem Jahr und entfalten sich beim Hineinzoomen. Wenn Sie noch keine haben, legen Sie die Datei nur mit der ersten Zeile an.</p>
+  <Code code={code.timelineCsv} label="data/timeline.csv" />
+
+  <h2 id="local">6. Auf dem eigenen Rechner ansehen</h2>
+  <p>Der Viewer lädt seine Dateien über HTTP. Ein Doppelklick auf <code>index.html</code> funktioniert deshalb nicht. Starten Sie stattdessen einen kleinen Webserver im Ordner des Viewers. Python ist auf den meisten Systemen installiert:</p>
+  <Code code={code.serve} />
+  <p>Öffnen Sie dann <code>http://localhost:8000</code> im Browser. Mit Node.js leistet <code>npx serve</code> dasselbe und nennt die Adresse, die Sie öffnen.</p>
+  <p>Sie sollten Ihre Bilder über ihren Jahren gestapelt sehen, oben die Schlagworte und links den Infotext. Ein Klick auf ein Bild zoomt hinein und öffnet die Detailansicht.</p>
+  <h3>Wenn etwas fehlt</h3>
+  <ul>
+    <li><strong>Die Seite meldet „No collection to show“.</strong> Der Viewer hat <code>data/config.json</code> nicht gefunden, oder die Datei ist kein gültiges JSON.</li>
+    <li><strong>Die Seite ist leer.</strong> Öffnen Sie die Entwicklerwerkzeuge des Browsers und sehen Sie in die Konsole und in den Netzwerk-Tab. Eine Datei, die nicht gefunden wurde, steht dort mit ihrer Adresse. Meist stimmt ein Pfad in der <code>config.json</code> nicht.</li>
+    <li><strong>Jahre und Schlagworte erscheinen, aber keine Bilder.</strong> Die ids in der <code>data.csv</code> passen nicht zu den Dateinamen der Bilder, oder der Pfad zur <code>spritesheet.json</code> ist falsch.</li>
+    <li><strong>Alles steht in einer Spalte, oder es gibt keine Schlagworte.</strong> Die CSV-Datei verwendet Semikolons statt Kommas.</li>
+    <li><strong>Umlaute und Akzente sind kaputt.</strong> Die CSV-Datei ist nicht als UTF-8 gespeichert.</li>
+    <li><strong>Auf dem Handy erscheint nichts.</strong> Der Viewer braucht WebGL und ein Fenster, das mindestens 500 Pixel breit ist.</li>
+  </ul>
+
+  <h2 id="publish">7. Veröffentlichen</h2>
+  <p>Kopieren Sie den ganzen Ordner des Viewers auf Ihren Webspace. Den Ordner <code>tmp</code> in <code>data</code> brauchen Sie nicht. Jeder Server, der statische Dateien ausliefert, ist geeignet, auch GitHub Pages. Die Sammlung ist dann unter der Adresse dieses Ordners erreichbar.</p>
+  <p>Zwei Einstellungen des Servers lassen große Sammlungen spürbar schneller laden: GZIP-Kompression für JavaScript- und CSV-Dateien und HTTP/2.</p>
+  <h3>Ohne eigene Kopie des Viewers</h3>
+  <p>Sie können auch nur den Ordner <code>data</code> veröffentlichen und ihn mit dem Viewer öffnen, den wir hosten. Hängen Sie die Adresse Ihrer <code>config.json</code> an die Adresse des gehosteten Viewers:</p>
+  <Code code={code.hosted} />
+  <p>Relative Pfade in der <code>config.json</code> wie <code>data/data.csv</code> werden dann von dem Ordner aus gelesen, der Ihren Ordner <code>data</code> enthält. Ihr Server muss anderen Websites erlauben, die Dateien zu laden, also CORS-Header senden. Der gehostete Viewer läuft immer in der neuesten Version. Hosten Sie eine eigene Kopie, wenn eine Sammlung unverändert online bleiben soll. Es gelten die <a href="/de/terms">Nutzungsbedingungen</a>.</p>
+
+  <h2 id="next">Wie es weitergeht</h2>
+  <ul>
+    <li>Ein zweites Layout ergänzen, das nach Technik gruppiert oder die Bilder nach visueller Ähnlichkeit anordnet: <a href="/de/docs/viewer#layouts">Layouts</a>.</li>
+    <li>Die Schlagwortwolke durch hierarchische Schlagworte oder mehrere Filter nebeneinander ersetzen: <a href="/de/docs/viewer#filters">Filter</a>.</li>
+    <li>Objekte mit mehreren Seiten zeigen oder die großen Bilder von einem anderen Server laden: <a href="/de/docs/config#textures">Texturen</a>.</li>
+    <li>Auf eine Ansicht verlinken oder die Sammlung in eine andere Seite einbetten: <a href="/de/docs/viewer#links">Links und Einbetten</a>.</li>
+  </ul>
+</Docs>

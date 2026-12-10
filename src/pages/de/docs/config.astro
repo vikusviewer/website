@@ -1,0 +1,157 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Code from "../../../components/Code.astro";
+import { code } from "../../../data/docs";
+---
+<Docs lang="de" chapter="config" lead="Die config.json benennt die Sammlung, zeigt auf ihre Dateien und legt Layouts, Filter, Farben und die Detailansicht fest.">
+  <h2>Eine vollständige Datei</h2>
+  <p>Diese Konfiguration passt zum Ergebnis des Bildskripts, wenn es ohne Optionen gestartet wurde. Die Abschnitte darunter erklären jeden Teil.</p>
+  <Code code={code.config} label="data/config.json" />
+  <p>Der Viewer sucht die Datei unter <code>data/config.json</code> neben seiner <code>index.html</code>. Eine andere Datei lässt sich in der Adresse mit <code>?config=</code> angeben, siehe <a href="/de/docs/viewer#links">Links und Einbetten</a>.</p>
+  <h3>Pfade</h3>
+  <p>Ein Pfad in der Konfiguration ist entweder eine vollständige Adresse, die mit <code>http</code> beginnt, oder ein Pfad relativ zum Ordner des Viewers, etwa <code>data/data.csv</code>. Wurde die Konfiguration über <code>?config=</code> geladen, beginnen relative Pfade bei dem Ordner zwei Ebenen über der Datei: Bei <code>https://example.org/collection/data/config.json</code> meint der Pfad <code>data/data.csv</code> die Adresse <code>https://example.org/collection/data/data.csv</code>.</p>
+  <p>Dateien auf einem anderen Server werden nur geladen, wenn dieser Server es mit CORS-Headern erlaubt.</p>
+
+  <h2 id="project">project</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>Name der Sammlung. Er wird zum Titel des Browserfensters.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="loader">loader</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>items</code></td><td>Pfad zur <a href="/de/docs/data#data-csv">data.csv</a>.</td></tr>
+      <tr><td><code>timeline</code></td><td>Pfad zur <a href="/de/docs/data#timeline-csv">timeline.csv</a>.</td></tr>
+      <tr><td><code>info</code></td><td>Pfad zur <a href="/de/docs/data#info-md">info.md</a>.</td></tr>
+      <tr><td><code>layouts</code></td><td>Liste der Layouts. Ohne sie zeigt der Viewer ein Layout nach Jahren.</td></tr>
+      <tr><td><code>textures</code></td><td>Wo die Bilder liegen, in drei Größen.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="layouts">layouts</h3>
+  <p>Jeder Eintrag ist ein Layout. Bei mehr als einem zeigt der Viewer links für jedes eine Schaltfläche mit seinem <code>title</code>. Mit dem ersten Eintrag öffnet sich die Sammlung.</p>
+  <Code code={code.layouts} />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td>Beschriftung der Schaltfläche. Unter diesem Namen steht das Layout auch in Links (<code>mode</code>).</td></tr>
+      <tr><td><code>type</code></td><td><code>"group"</code> für ein Layout, das die Objekte in Gruppen stapelt. Bei einem Layout aus einer Datei entfällt die Angabe.</td></tr>
+      <tr><td><code>groupKey</code></td><td>Bei Gruppen-Layouts: die Spalte der <code>data.csv</code>, nach der gruppiert wird, zum Beispiel <code>year</code> oder <code>_technique</code>.</td></tr>
+      <tr><td><code>columns</code></td><td>Bei Gruppen-Layouts: Zahl der Bilder nebeneinander in jeder Gruppe. Ohne Angabe gilt <code>projection.columns</code>.</td></tr>
+      <tr><td><code>url</code></td><td>Bei Layouts aus einer Datei: Pfad zur <a href="/de/docs/data#layout-csv">Layout-Datei</a>.</td></tr>
+      <tr><td><code>scale</code></td><td>Bei Layouts aus einer Datei: ein Faktor, der das Layout auseinanderzieht (über 1) oder zusammenschiebt (unter 1).</td></tr>
+      <tr><td><code>space</code></td><td><code>{"{"} "space": true {"}"}</code> als eigener Eintrag setzt einen Abstand zwischen zwei Schaltflächen.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Ein Eintrag, der nur einen <code>title</code> hat, gilt als Gruppen-Layout nach Jahren.</p>
+
+  <h3 id="textures">textures</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>medium</code></td><td>Die Sprites. <code>url</code> ist der Pfad zur <code>spritesheet.json</code>, <code>size</code> die Größe der Vorschaubilder (<code>--spriteSize</code>, im Standard 128).</td></tr>
+      <tr><td><code>detail</code></td><td>Die mittleren Bilder. <code>url</code> ist der Pfad zu ihrem Ordner mit Schrägstrich am Ende, <code>size</code> ihre Größe (im Standard 1024). Der Viewer lädt daraus <code>{"{"}id{"}"}.jpg</code>.</td></tr>
+      <tr><td><code>big</code></td><td>Die großen Bilder, auf dieselbe Weise (im Standard 4096). Dieser Eintrag kann fehlen. Der Viewer zeigt dann das mittlere Bild, wenn ein Objekt geöffnet wird.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Bei <code>detail</code> und <code>big</code> können die Bilder auch von Adressen in der <code>data.csv</code> kommen, zum Beispiel von einem Bildserver. Geben Sie statt einer <code>url</code> den Namen der Spalte als <code>csv</code> an:</p>
+  <Code code={code.textures} />
+  <p>Bei Objekten mit mehreren Seiten enthält die Zelle eine Adresse pro Seite, getrennt durch <code>|</code>. Wie viele Seiten es gibt, sagt weiterhin die Spalte <code>imagenum</code>. Fehlt für eine Seite die Adresse, wird die erste verwendet.</p>
+  <Code code={code.bigCsv} label="data.csv" />
+
+  <h2 id="projection">projection</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>columns</code></td><td>Zahl der Bilder nebeneinander in jeder Gruppe eines Gruppen-Layouts, zum Beispiel in jedem Jahr. Weniger Spalten ergeben größere Bilder und höhere Stapel.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="detail">detail</h2>
+  <p><code>detail.structure</code> listet die Felder der Detailansicht auf, der Leiste rechts, die sich mit einem Objekt öffnet. Sie erscheinen in der angegebenen Reihenfolge. Ein Feld ohne Inhalt für das aktuelle Objekt wird weggelassen.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>Beschriftung über dem Inhalt. Sie kann fehlen.</td></tr>
+      <tr><td><code>source</code></td><td>Spalte der <code>data.csv</code>, die gezeigt wird, oder eines der erzeugten Felder <code>_id</code>, <code>_year</code>, <code>_keywords</code> und <code>_imagenum</code>.</td></tr>
+      <tr><td><code>type</code></td><td>Wie der Inhalt dargestellt wird, siehe unten.</td></tr>
+      <tr><td><code>display</code></td><td><code>"column"</code> setzt die Beschriftung links neben den Inhalt, was zu kurzen Werten passt. <code>"wide"</code> setzt sie über den Inhalt und gibt ihm die volle Breite, was zu längeren Texten passt.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Typ</th><th>Zeigt</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td>Den Inhalt als einfachen Text.</td></tr>
+      <tr><td><code>markdown</code></td><td>Den Inhalt als Markdown, also mit Links, Hervorhebungen und Zeilenumbrüchen.</td></tr>
+      <tr><td><code>link</code></td><td>Einen Link mit dem Text „Link“ auf die Adresse in der Spalte.</td></tr>
+      <tr><td><code>keywords</code></td><td>Eine Liste als einzelne Schlagworte. Gedacht für das Feld <code>_keywords</code>.</td></tr>
+      <tr><td><code>array</code></td><td>Eine Liste als Text, durch Kommas getrennt. Ebenfalls für <code>_keywords</code> gedacht.</td></tr>
+      <tr><td><code>function</code></td><td>Das Ergebnis eines JavaScript-Ausdrucks in <code>source</code>. Die Felder des Objekts stehen als <code>column</code> bereit. Das Ergebnis wird als HTML eingesetzt.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Eine Funktion kann mehrere Spalten verbinden. Eine Spalte braucht keinen eigenen Eintrag, um in einer Funktion vorzukommen:</p>
+  <Code code={code.detailFunction} />
+
+  <h2 id="style">style</h2>
+  <p>Die Farben der Oberfläche. Setzen Sie alle. <code>canvasBackground</code> muss eine Hex-Farbe mit sechs Stellen sein, etwa <code>#f4f1ea</code>. Die anderen nehmen jede CSS-Farbe an.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>canvasBackground</code></td><td>Hintergrund hinter den Bildern.</td></tr>
+      <tr><td><code>fontColor</code></td><td>Schrift der Schlagworte und der Jahre.</td></tr>
+      <tr><td><code>fontColorActive</code></td><td>Schrift eines ausgewählten Schlagworts oder Filterwerts.</td></tr>
+      <tr><td><code>fontBackground</code></td><td>Hintergrund eines ausgewählten Schlagworts oder Filterwerts.</td></tr>
+      <tr><td><code>textShadow</code></td><td>Schatten der Schlagworte als CSS-<code>text-shadow</code>. Er hält sie über Bildern lesbar. <code>"none"</code> schaltet ihn ab.</td></tr>
+      <tr><td><code>timelineBackground</code></td><td>Hintergrund der Texte der Zeitleiste.</td></tr>
+      <tr><td><code>timelineFontColor</code></td><td>Schriftfarbe der Texte der Zeitleiste.</td></tr>
+      <tr><td><code>detailBackground</code></td><td>Hintergrund der Detailansicht.</td></tr>
+      <tr><td><code>infoBackground</code></td><td>Hintergrund der Infoleiste.</td></tr>
+      <tr><td><code>infoFontColor</code></td><td>Schrift und Links der Infoleiste.</td></tr>
+      <tr><td><code>searchbarBackground</code></td><td>Hintergrund des Suchfelds.</td></tr>
+      <tr><td><code>annotationBorderColor</code></td><td>Rahmen hervorgehobener Objekte. Optional, ohne Angabe rot (<code>#ff0000</code>). Hex-Farbe mit sechs Stellen.</td></tr>
+      <tr><td><code>annotationLineColor</code></td><td>Farbe gezeichneter Linien. Optional, ohne Angabe grün (<code>#00ff00</code>). Hex-Farbe mit sechs Stellen.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Für Änderungen über die Farben hinaus bearbeiten Sie die CSS-Dateien im Ordner <code>css</code> Ihrer Kopie des Viewers.</p>
+
+  <h2 id="general">Weitere Einstellungen</h2>
+  <p>Sie stehen auf der obersten Ebene der Datei, neben <code>project</code> und <code>loader</code>. Alle sind optional.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Einstellung</th><th>Standard</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>searchEnabled</code></td><td><code>true</code></td><td><code>false</code> blendet die Suche aus.</td></tr>
+      <tr><td><code>delimiter</code></td><td><code>","</code></td><td>Das Zeichen, das die Schlagworte in der Spalte <code>keywords</code> trennt.</td></tr>
+      <tr><td><code>sortKeywords</code></td><td><code>"alphabetical"</code></td><td>Reihenfolge der Schlagwortwolke: <code>"alphabetical"</code>, <code>"count"</code> (häufigste zuerst), <code>"count-reverse"</code> (seltenste zuerst) oder eine Liste von Schlagworten in der gewünschten Reihenfolge.</td></tr>
+      <tr><td><code>filter</code></td><td></td><td>Ersetzt die Schlagwortwolke durch eine andere Art von Filter, siehe unten.</td></tr>
+      <tr><td><code>sortArrays</code></td><td></td><td>Für den Crossfilter: eine feste Reihenfolge der Werte einer Spalte, zum Beispiel <code>{"{"} "_size": ["small", "medium", "large"] {"}"}</code>. Ohne Angabe werden die Werte alphabetisch sortiert.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 id="filter">filter</h3>
+  <p>Ohne diese Einstellung zeigt der Viewer die Schlagwortwolke. Für Schlagworte mit Ebenen, in der <code>data.csv</code> als <code>Animals:Mammals:Dog</code> geschrieben:</p>
+  <Code code={code.hierarchical} />
+  <p>Für mehrere Filter nebeneinander, jeder auf einer Spalte der <code>data.csv</code>:</p>
+  <Code code={code.crossfilter} />
+  <p><code>label</code> ist die Überschrift eines Filters, <code>source</code> seine Spalte. Wie sich die Filter verhalten, steht unter <a href="/de/docs/viewer#filters">Filter</a>.</p>
+</Docs>

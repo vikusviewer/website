@@ -1,0 +1,87 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Code from "../../../components/Code.astro";
+import { code } from "../../../data/docs";
+---
+<Docs lang="de" chapter="images" lead="Das vikus-viewer-script macht aus Ihren Originalbildern die Sprites und Texturen, die der Viewer lädt.">
+  <h2>Was das Skript erzeugt</h2>
+  <p>Der Viewer zeigt jedes Objekt in drei Größen, je nachdem, wie weit Sie hineingezoomt haben.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Ordner</th><th>Inhalt</th><th>Verwendung</th></tr></thead>
+    <tbody>
+      <tr><td><code>sprites/</code></td><td>Vorschaubilder aller Objekte, 128 Pixel an der langen Seite, gepackt in große Bilder mit 2048 Pixeln. Die Datei <code>spritesheet.json</code> verzeichnet, wo jedes Vorschaubild liegt.</td><td>In der Übersicht. Alle Sprites werden beim Öffnen der Sammlung geladen.</td></tr>
+      <tr><td><code>1024/</code></td><td>Ein Bild pro Objekt, 1024 Pixel an der langen Seite.</td><td>Wenn nur wenige Bilder sichtbar sind.</td></tr>
+      <tr><td><code>4096/</code></td><td>Ein Bild pro Objekt, 4096 Pixel an der langen Seite.</td><td>Wenn ein einzelnes Objekt geöffnet ist.</td></tr>
+      <tr><td><code>tmp/</code></td><td>Die einzelnen Vorschaubilder vor dem Packen.</td><td>Nicht vom Viewer. Sie können den Ordner löschen.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Proportionen der Bilder bleiben erhalten, die Dateinamen ebenfalls. Benennen Sie Ihre Originale nach den ids der <code>data.csv</code>, bevor Sie anfangen.</p>
+
+  <h2 id="run">Das Skript starten</h2>
+  <p>Sie brauchen <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js</a> 20.3 oder neuer. Am schnellsten geht es mit <code>npx</code>. Das lädt das Skript und führt es aus, ohne etwas dauerhaft zu installieren:</p>
+  <Code code={code.runScript} />
+  <p>Wenn Sie es öfter brauchen, installieren Sie es als Befehl:</p>
+  <Code code={code.install} />
+  <p>Oder Sie arbeiten mit einer Kopie des Repositorys:</p>
+  <Code code={code.clone} />
+  <h3>Die Bilder auswählen</h3>
+  <p>Das Skript bekommt ein Muster, das beschreibt, welche Dateien es lesen soll. Setzen Sie es in Anführungszeichen, damit das Skript es auflöst und nicht Ihr Terminal.</p>
+  <Code code={code.globs} />
+  <p>Die vier Zeilen lesen alle JPEGs eines Ordners, mehrere Formate, auch die Unterordner, und schreiben im letzten Fall in einen anderen Ordner. Ohne <code>--output</code> landet das Ergebnis in einem Ordner namens <code>data</code> im Verzeichnis, in dem Sie sich befinden.</p>
+
+  <h2 id="options">Optionen</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Option</th><th>Standard</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>--output</code></td><td><code>./data</code></td><td>Ordner, in den das Ergebnis geschrieben wird.</td></tr>
+      <tr><td><code>--skip</code></td><td><code>true</code></td><td>Bilder, die im Ausgabeordner schon vorhanden sind, werden nicht neu erzeugt. Mit <code>--no-skip</code> wird alles neu erzeugt, zum Beispiel nachdem Sie Originale ausgetauscht haben.</td></tr>
+      <tr><td><code>--spriteSize</code></td><td><code>128</code></td><td>Größe der Vorschaubilder in den Sprites, in Pixeln.</td></tr>
+      <tr><td><code>--spriteQuality</code></td><td><code>70</code></td><td>Kompressionsqualität der Sprites, 0 bis 100.</td></tr>
+      <tr><td><code>--spriteFormat</code></td><td><code>jpg</code></td><td>Format der Sprites: <code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>webp</code>, <code>gif</code> oder <code>avif</code>.</td></tr>
+      <tr><td><code>--mediumSize</code></td><td><code>1024</code></td><td>Größe der mittleren Bilder. Der Ordner heißt wie dieser Wert.</td></tr>
+      <tr><td><code>--largeSize</code></td><td><code>4096</code></td><td>Größe der großen Bilder. Der Ordner heißt wie dieser Wert.</td></tr>
+      <tr><td><code>--textureQuality</code></td><td><code>60</code></td><td>Kompressionsqualität der mittleren und großen Bilder, 0 bis 100.</td></tr>
+      <tr><td><code>--textureFormat</code></td><td><code>jpg</code></td><td>Format der mittleren und großen Bilder, dieselbe Auswahl wie bei den Sprites.</td></tr>
+      <tr><td><code>--skipTextures</code></td><td><code>false</code></td><td>Nur die Sprites erzeugen.</td></tr>
+      <tr><td><code>--multiple</code></td><td><code>false</code></td><td>Dateien mit einem Unterstrich im Namen nicht in die Sprites aufnehmen. Für Objekte mit mehreren Seiten, siehe unten.</td></tr>
+      <tr><td><code>--verbose</code></td><td></td><td>Ausführliche Ausgabe. So verhält sich das Skript ohnehin, solange Sie nicht <code>--quiet</code> angeben.</td></tr>
+      <tr><td><code>--quiet</code>, <code>-q</code></td><td><code>false</code></td><td>So wenig Ausgabe wie möglich.</td></tr>
+      <tr><td><code>--help</code>, <code>-h</code></td><td></td><td>Die Optionen anzeigen.</td></tr>
+      <tr><td><code>--version</code></td><td></td><td>Die Version des Skripts anzeigen.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Worauf Sie achten sollten</h3>
+  <ul>
+    <li><strong>Größen gehören auch in die Konfiguration.</strong> Wenn Sie <code>--spriteSize</code>, <code>--mediumSize</code> oder <code>--largeSize</code> ändern, tragen Sie dieselben Zahlen als <code>size</code> unter <a href="/de/docs/config#textures">textures</a> ein.</li>
+    <li><strong>Große Sammlungen.</strong> Ab etwa 5.000 Objekten lädt die Sammlung mit kleineren Vorschaubildern schneller, zum Beispiel mit <code>--spriteSize 90</code>.</li>
+    <li><strong>Bei den mittleren und großen Bildern bei JPEG bleiben.</strong> Der Viewer fragt in diesen beiden Ordnern nach Dateien mit der Endung <code>.jpg</code>. Andere Formate funktionieren nur, wenn Sie die Bilder über Adressen in der <code>data.csv</code> laden.</li>
+    <li><strong>Kleine Originale werden vergrößert.</strong> Jedes Bild wird auf die angegebene Größe gebracht, auch wenn das Original kleiner ist. Das bringt keine Details und kostet Speicherplatz und Ladezeit. Sind Ihre Originale kleiner als 4096 Pixel, setzen Sie <code>--largeSize</code> etwa auf ihre Größe.</li>
+  </ul>
+
+  <h2 id="pages">Objekte mit mehreren Seiten</h2>
+  <p>Ein Objekt wie ein Brief oder ein Skizzenbuch kann mehrere Seiten haben, durch die Sie in der Detailansicht blättern. Tragen Sie die Zahl der Seiten in die Spalte <code>imagenum</code> der <code>data.csv</code> ein. Die erste Seite ist das Bild, das wie die id heißt. Die folgenden Seiten werden ab 1 gezählt und nur im Ordner der großen Bilder gebraucht:</p>
+  <ul>
+    <li><code>4096/123.jpg</code> ist die erste Seite des Objekts 123,</li>
+    <li><code>4096/123_1.jpg</code> die zweite,</li>
+    <li><code>4096/123_2.jpg</code> die dritte.</li>
+  </ul>
+  <p>Benennen Sie Ihre Originale so und starten Sie das Skript mit <code>--multiple</code>. Die weiteren Seiten bekommen dann große Bilder, aber kein eigenes Vorschaubild in der Übersicht. Das funktioniert nur, wenn Ihre ids selbst keinen Unterstrich enthalten.</p>
+  <p>Statt Dateien in einem Ordner können die Seiten auch Adressen in einer Spalte der <code>data.csv</code> sein. Siehe <a href="/de/docs/config#textures">textures</a>.</p>
+
+  <h2 id="similarity">Layouts nach visueller Ähnlichkeit</h2>
+  <p>Neben der Zeitleiste kann der Viewer die Objekte so anordnen, dass Bilder, die sich ähnlich sehen, nah beieinander liegen. Die Positionen kommen aus einer <a href="/de/docs/data#layout-csv">Layout-Datei</a>. Das Repository des Skripts enthält zwei Wege, eine zu berechnen. Beide sind vom Bildskript getrennt und brauchen eine Kopie des Repositorys.</p>
+  <h3>In JavaScript, für kleinere Sammlungen</h3>
+  <p>Im Ordner <code>similarity-js</code> liegen zwei Skripte. Sie beschreiben jedes Bild mit einem neuronalen Netz (MobileNet), reduzieren das Ergebnis mit t-SNE oder UMAP auf zwei Dimensionen und schieben die Bilder dann auseinander, bis sich keine mehr überlappen.</p>
+  <Code code={code.similarity} />
+  <p>Zeigen Sie mit <code>-i</code> auf den Ordner mit den 1024-Pixel-Bildern, nicht auf Ihre Originale. <code>-f png</code> liest ein anderes Format als JPEG, und <code>-t</code> verwendet das schnellere <code>tfjs-node</code>. Das Ergebnis, <code>tsne.csv</code> oder <code>umap.csv</code>, wird in den Ordner geschrieben, in dem Sie das Skript starten. Kopieren Sie es in Ihren Ordner <code>data</code>.</p>
+  <h3>In Python, für größere Sammlungen</h3>
+  <p>Im Ordner <code>similarity-python</code> liegen Notebooks, die das Layout mit UMAP berechnen. Sie können sie auf Ihrem Rechner oder bei einem Dienst wie Google Colab ausführen.</p>
+  <p>Wie Sie das Ergebnis als Layout einbinden, steht unter <a href="/de/docs/viewer#layouts">Layouts</a>.</p>
+
+  <h2 id="iiif">Bilder aus IIIF</h2>
+  <p>Wenn Ihre Sammlung als IIIF-Collection vorliegt, kann der <a href="https://github.com/vikusviewer/vikus-IIIF-generator" target="_blank" rel="noopener">vikus-IIIF-generator</a> daraus die Daten für den Viewer bauen.</p>
+</Docs>

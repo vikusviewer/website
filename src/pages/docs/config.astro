@@ -1,0 +1,157 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Code from "../../components/Code.astro";
+import { code } from "../../data/docs";
+---
+<Docs lang="en" chapter="config" lead="config.json names the collection, points to its files and sets layouts, filters, colors and the detail view.">
+  <h2>A complete file</h2>
+  <p>This configuration works with the result of the image script when it is run without options. The sections below explain each part.</p>
+  <Code code={code.config} label="data/config.json" />
+  <p>The viewer looks for the file at <code>data/config.json</code> next to its <code>index.html</code>. Another file can be given in the address with <code>?config=</code>, see <a href="/docs/viewer#links">Links and embedding</a>.</p>
+  <h3>Paths</h3>
+  <p>A path in the configuration is either a full address starting with <code>http</code> or a path relative to the viewer folder, such as <code>data/data.csv</code>. If the configuration was loaded through <code>?config=</code>, relative paths start at the folder two levels above the file: for <code>https://example.org/collection/data/config.json</code>, the path <code>data/data.csv</code> means <code>https://example.org/collection/data/data.csv</code>.</p>
+  <p>Files on another server are only loaded if that server allows it with CORS headers.</p>
+
+  <h2 id="project">project</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>Name of the collection. It becomes the title of the browser window.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="loader">loader</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>items</code></td><td>Path to <a href="/docs/data#data-csv">data.csv</a>.</td></tr>
+      <tr><td><code>timeline</code></td><td>Path to <a href="/docs/data#timeline-csv">timeline.csv</a>.</td></tr>
+      <tr><td><code>info</code></td><td>Path to <a href="/docs/data#info-md">info.md</a>.</td></tr>
+      <tr><td><code>layouts</code></td><td>List of layouts. Without it, the viewer shows one layout by year.</td></tr>
+      <tr><td><code>textures</code></td><td>Where the images are, in three sizes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="layouts">layouts</h3>
+  <p>Each entry is one layout. With more than one, the viewer shows a button for each on the left, labelled with its <code>title</code>. The first entry is the layout the collection opens with.</p>
+  <Code code={code.layouts} />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td>Label of the button. It also names the layout in links (<code>mode</code>).</td></tr>
+      <tr><td><code>type</code></td><td><code>"group"</code> for a layout that stacks the objects in groups. Leave it out for a layout from a file.</td></tr>
+      <tr><td><code>groupKey</code></td><td>For group layouts: the column of <code>data.csv</code> to group by, for example <code>year</code> or <code>_technique</code>.</td></tr>
+      <tr><td><code>columns</code></td><td>For group layouts: number of images side by side in each group. Without it, <code>projection.columns</code> applies.</td></tr>
+      <tr><td><code>url</code></td><td>For layouts from a file: path to the <a href="/docs/data#layout-csv">layout file</a>.</td></tr>
+      <tr><td><code>scale</code></td><td>For layouts from a file: a factor that spreads the layout out (above 1) or pulls it together (below 1).</td></tr>
+      <tr><td><code>space</code></td><td><code>{"{"} "space": true {"}"}</code> as an entry of its own adds a gap between two buttons.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>An entry that has only a <code>title</code> is treated as a group layout by year.</p>
+
+  <h3 id="textures">textures</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>medium</code></td><td>The sprites. <code>url</code> is the path to <code>spritesheet.json</code>, <code>size</code> the size of the previews (<code>--spriteSize</code>, 128 by default).</td></tr>
+      <tr><td><code>detail</code></td><td>The medium images. <code>url</code> is the path to their folder with a slash at the end, <code>size</code> their size (1024 by default). The viewer loads <code>{"{"}id{"}"}.jpg</code> from it.</td></tr>
+      <tr><td><code>big</code></td><td>The large images, in the same way (4096 by default). This entry can be left out. The viewer then shows the medium image when an object is opened.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>For <code>detail</code> and <code>big</code>, the images can also come from addresses in <code>data.csv</code>, for example from an image server. Give the name of the column as <code>csv</code> instead of a <code>url</code>:</p>
+  <Code code={code.textures} />
+  <p>For objects with several pages, the cell holds one address per page, separated by <code>|</code>. The column <code>imagenum</code> still says how many pages there are. If a page has no address, the first one is used.</p>
+  <Code code={code.bigCsv} label="data.csv" />
+
+  <h2 id="projection">projection</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>columns</code></td><td>Number of images side by side in each group of a group layout, for example in each year. Fewer columns make larger images and higher stacks.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="detail">detail</h2>
+  <p><code>detail.structure</code> lists the fields of the detail view, the panel on the right that opens with an object. They are shown in the given order. A field without content for the current object is left out.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>Label above the content. It can be left out.</td></tr>
+      <tr><td><code>source</code></td><td>Column of <code>data.csv</code> to show, or one of the generated fields <code>_id</code>, <code>_year</code>, <code>_keywords</code> and <code>_imagenum</code>.</td></tr>
+      <tr><td><code>type</code></td><td>How the content is shown, see below.</td></tr>
+      <tr><td><code>display</code></td><td><code>"column"</code> puts the label to the left of the content, which suits short values. <code>"wide"</code> puts the label above the content and gives it the full width, which suits longer texts.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Shows</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td>The content as plain text.</td></tr>
+      <tr><td><code>markdown</code></td><td>The content as Markdown, so with links, emphasis and line breaks.</td></tr>
+      <tr><td><code>link</code></td><td>A link with the text “Link” to the address in the column.</td></tr>
+      <tr><td><code>keywords</code></td><td>A list as single tags. Meant for the field <code>_keywords</code>.</td></tr>
+      <tr><td><code>array</code></td><td>A list as text, separated by commas. Also meant for <code>_keywords</code>.</td></tr>
+      <tr><td><code>function</code></td><td>The result of a JavaScript expression in <code>source</code>. The fields of the object are available as <code>column</code>. The result is inserted as HTML.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A function can combine several columns. To use a column in a function, it does not need an entry of its own:</p>
+  <Code code={code.detailFunction} />
+
+  <h2 id="style">style</h2>
+  <p>The colors of the interface. Set all of them. <code>canvasBackground</code> has to be a hex color with six digits such as <code>#f4f1ea</code>. The others accept any CSS color.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>canvasBackground</code></td><td>Background behind the images.</td></tr>
+      <tr><td><code>fontColor</code></td><td>Text of the keywords and of the years.</td></tr>
+      <tr><td><code>fontColorActive</code></td><td>Text of a selected keyword or filter value.</td></tr>
+      <tr><td><code>fontBackground</code></td><td>Background of a selected keyword or filter value.</td></tr>
+      <tr><td><code>textShadow</code></td><td>Shadow of the keywords as a CSS <code>text-shadow</code>, which keeps them readable above images. <code>"none"</code> turns it off.</td></tr>
+      <tr><td><code>timelineBackground</code></td><td>Background of the timeline texts.</td></tr>
+      <tr><td><code>timelineFontColor</code></td><td>Text color of the timeline texts.</td></tr>
+      <tr><td><code>detailBackground</code></td><td>Background of the detail view.</td></tr>
+      <tr><td><code>infoBackground</code></td><td>Background of the info panel.</td></tr>
+      <tr><td><code>infoFontColor</code></td><td>Text and links of the info panel.</td></tr>
+      <tr><td><code>searchbarBackground</code></td><td>Background of the search field.</td></tr>
+      <tr><td><code>annotationBorderColor</code></td><td>Frame of highlighted objects. Optional, red (<code>#ff0000</code>) if left out. Six-digit hex color.</td></tr>
+      <tr><td><code>annotationLineColor</code></td><td>Color of drawn lines. Optional, green (<code>#00ff00</code>) if left out. Six-digit hex color.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>For changes beyond colors, edit the CSS files in the <code>css</code> folder of your copy of the viewer.</p>
+
+  <h2 id="general">Further settings</h2>
+  <p>These stand at the top level of the file, next to <code>project</code> and <code>loader</code>. All of them are optional.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>searchEnabled</code></td><td><code>true</code></td><td><code>false</code> hides the search.</td></tr>
+      <tr><td><code>delimiter</code></td><td><code>","</code></td><td>The character that separates the keywords in the column <code>keywords</code>.</td></tr>
+      <tr><td><code>sortKeywords</code></td><td><code>"alphabetical"</code></td><td>Order of the tag cloud: <code>"alphabetical"</code>, <code>"count"</code> (most frequent first), <code>"count-reverse"</code> (rarest first) or a list of keywords in the order you want.</td></tr>
+      <tr><td><code>filter</code></td><td></td><td>Replaces the tag cloud with another kind of filter, see below.</td></tr>
+      <tr><td><code>sortArrays</code></td><td></td><td>For the crossfilter: a fixed order of the values of a column, for example <code>{"{"} "_size": ["small", "medium", "large"] {"}"}</code>. Without it, values are sorted alphabetically.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 id="filter">filter</h3>
+  <p>Without this setting, the viewer shows the tag cloud. For keywords with levels, written as <code>Animals:Mammals:Dog</code> in <code>data.csv</code>:</p>
+  <Code code={code.hierarchical} />
+  <p>For several filters side by side, each on one column of <code>data.csv</code>:</p>
+  <Code code={code.crossfilter} />
+  <p><code>label</code> is the heading of a filter, <code>source</code> its column. How the filters behave is described under <a href="/docs/viewer#filters">Filters</a>.</p>
+</Docs>

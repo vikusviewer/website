@@ -1,0 +1,74 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Code from "../../components/Code.astro";
+import { code } from "../../data/docs";
+---
+<Docs lang="en" chapter="data" lead="The files that describe a collection: the table of objects, the timeline, the info text and layouts with fixed positions.">
+  <h2>Overview</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>File</th><th>Content</th><th>Needed</th></tr></thead>
+    <tbody>
+      <tr><td><code>data.csv</code></td><td>One row per object with its id, year, keywords and your own fields.</td><td>Yes</td></tr>
+      <tr><td><code>timeline.csv</code></td><td>Texts about single years, shown below the timeline.</td><td>No</td></tr>
+      <tr><td><code>info.md</code></td><td>The text of the info panel on the left.</td><td>No</td></tr>
+      <tr><td>Layout files</td><td>Positions of the objects for a layout such as visual similarity.</td><td>No</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The file names are a convention. The viewer finds the files through the paths in <a href="/docs/config#loader">config.json</a>. The example collections in <a href="https://github.com/vikusviewer/vikus-viewer-data" target="_blank" rel="noopener">vikus-viewer-data</a> show complete sets of these files.</p>
+
+  <h2 id="data-csv">data.csv</h2>
+  <Code code={code.dataCsv} label="data.csv" />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Column</th><th>Needed</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Yes</td><td>Unique name of the object. It connects the row with its images: the id <code>123</code> belongs to the preview named <code>123</code> in the sprites and to <code>123.jpg</code> in the image folders.</td></tr>
+      <tr><td><code>year</code></td><td>Yes</td><td>The group of the object in the time layout. Use plain numbers such as <code>1885</code>. They are sorted in ascending order. Other values, for example <code>1880s</code>, are possible, but they are not sorted reliably.</td></tr>
+      <tr><td><code>keywords</code></td><td>Yes</td><td>List of keywords, separated by commas. They form the tag cloud. Because the list contains commas, the cell has to be enclosed in quotation marks in the CSV file. Spreadsheet programs do this on their own. Objects without keywords get the keyword “None”.</td></tr>
+      <tr><td><code>imagenum</code></td><td>No</td><td>Number of pages of an object, 1 if left out. With a larger number, the detail view lets you turn the pages. See <a href="/docs/images#pages">objects with several pages</a>.</td></tr>
+      <tr><td><code>_…</code></td><td>No</td><td>Your own fields, as many as you like. Their names start with an underscore, such as <code>_title</code>. You can show them in the detail view, group a layout by them or use them as filters.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Rules for the file</h3>
+  <ul>
+    <li>The first line holds the column names. <code>id</code>, <code>year</code>, <code>keywords</code> and <code>imagenum</code> are written in lower case. The order of the columns does not matter.</li>
+    <li>Columns are separated by commas, the encoding is UTF-8.</li>
+    <li>Give every row a year. Objects without one have no place in the time layout.</li>
+    <li>Keywords are trimmed, duplicates within a row are removed, and the first letter is turned into a capital, so <code>landscape</code> and <code>Landscape</code> are the same keyword.</li>
+    <li>The search looks through all columns of a row, including those you do not show in the detail view. Leave out columns that should not be found, and keep in mind that the file can be downloaded by anyone who can open the collection.</li>
+  </ul>
+  <h3>Generated fields</h3>
+  <p>The viewer adds four fields to every object that you can use in the detail view like your own: <code>_id</code>, <code>_year</code>, <code>_keywords</code> (as a list) and <code>_imagenum</code>.</p>
+  <h3>Other separators for keywords</h3>
+  <p>If your keywords contain commas, separate them with another character, for example <code>|</code>, and set <code>"delimiter": "|"</code> in <a href="/docs/config#general">config.json</a>.</p>
+  <h3>Hierarchical keywords</h3>
+  <p>For the <a href="/docs/viewer#filters">hierarchical filter</a>, write each keyword as a path with colons: <code>Animals:Mammals:Dog</code>. The viewer shows the top level first and opens the levels below when one is selected.</p>
+
+  <h2 id="timeline-csv">timeline.csv</h2>
+  <p>Each row is a text about one year. It appears below that year in the time layout and shows more as you zoom in.</p>
+  <Code code={code.timelineCsv} label="timeline.csv" />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Column</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>year</code></td><td>The year the text belongs to, written as in <code>data.csv</code>. A year that has no objects gets a column of its own on the timeline.</td></tr>
+      <tr><td><code>titel</code></td><td>The headline. Note the German spelling of the column name.</td></tr>
+      <tr><td><code>text</code></td><td>The text shown at a medium zoom level.</td></tr>
+      <tr><td><code>extra</code></td><td>Further text shown at the highest zoom level. It may contain HTML.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The timeline only appears in layouts of the type <code>group</code>. If you have no texts, use a file that contains only the line with the column names.</p>
+
+  <h2 id="info-md">info.md</h2>
+  <p>The text of the panel on the left, which is open when the collection loads. It is written in Markdown, so headings, links, lists and images work. A line “Powered by VIKUS Viewer” is added below it.</p>
+  <Code code={code.infoMd} label="info.md" />
+
+  <h2 id="layout-csv">Layout files</h2>
+  <p>A layout file places every object at a fixed position. It is a CSV file with the columns <code>id</code>, <code>x</code> and <code>y</code>.</p>
+  <Code code={code.layoutCsv} label="tsne.csv" />
+  <p>The range of the coordinates is up to you. The viewer scales them to the available space. Objects that are missing from the file are hidden in that layout. The scripts for layouts by visual similarity are described under <a href="/docs/images#similarity">Images</a>, and how to add the file to the viewer under <a href="/docs/viewer#layouts">Layouts</a>. Any other method that produces two coordinates per object works as well, for example a map projection.</p>
+</Docs>

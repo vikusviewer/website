@@ -1,0 +1,114 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Code from "../../components/Code.astro";
+import { code } from "../../data/docs";
+---
+<Docs lang="en" chapter="tutorial" lead="From a spreadsheet and a folder of images to a running viewer, in seven steps.">
+  <h2>What you will build</h2>
+  <p>At the end you have one folder that contains the viewer and your collection. You can open it on your computer and copy it to a web server as it is.</p>
+  <Code code={code.folder} />
+  <p>The example in this tutorial is a small collection of drawings and paintings. Replace its columns and values with your own.</p>
+
+  <h2 id="viewer">1. Get the viewer</h2>
+  <p>Download the viewer from GitHub, either as a <a href="https://github.com/vikusviewer/vikus-viewer/archive/refs/heads/main.zip">ZIP file</a> that you unpack, or with git. Then create an empty folder named <code>data</code> inside it.</p>
+  <Code code={code.getViewer} />
+  <p>Everything that belongs to your collection goes into <code>data</code>. You do not need to change any other file of the viewer.</p>
+
+  <h2 id="table">2. Turn your table into data.csv</h2>
+  <p>The viewer reads the metadata from a CSV file with one row per object. Most collection databases can export such a table, and a spreadsheet can be saved as one. An export often looks like this:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Inventory no.</th><th>Title</th><th>Artist</th><th>Date</th><th>Technique</th><th>Subjects</th></tr></thead>
+    <tbody>
+      <tr><td>A-001</td><td>Field near Potsdam</td><td>Anna Example</td><td>1885</td><td>Oil on canvas</td><td>Landscape; Painting</td></tr>
+      <tr><td>A-002</td><td>Head of a woman</td><td>Ben Sample</td><td>around 1885</td><td>Pencil on paper</td><td>Portrait; Drawing</td></tr>
+      <tr><td>A-003</td><td>Trees by the river</td><td>Anna Example</td><td>1887</td><td>Chalk on paper</td><td>Landscape; Drawing</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The viewer needs three columns with fixed names. Everything else is up to you.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Column</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>A unique name for each object. The image of the object must have the same name: the row with the id <code>A-001</code> belongs to the image <code>A-001.jpg</code>.</td></tr>
+      <tr><td><code>year</code></td><td>Where the object stands on the timeline.</td></tr>
+      <tr><td><code>keywords</code></td><td>The tags shown at the top of the viewer, separated by commas.</td></tr>
+      <tr><td><code>_anything</code></td><td>Your own columns. Their names start with an underscore, for example <code>_title</code> or <code>_artist</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Change the table in your spreadsheet program like this:</p>
+  <ol>
+    <li><strong>Rename the column headers.</strong> In the example, <em>Inventory no.</em> becomes <code>id</code> and <em>Subjects</em> becomes <code>keywords</code>. The other columns get an underscore and a short name without spaces: <code>_title</code>, <code>_artist</code>, <code>_technique</code>. Write the three fixed names in lower case.</li>
+    <li><strong>Make a year column.</strong> Add a column <code>year</code> that holds one plain number per row. “around 1885” becomes <code>1885</code>. If you want to keep the original wording, leave it in a column of its own such as <code>_date</code> and show that one in the detail view.</li>
+    <li><strong>Separate keywords with commas.</strong> “Landscape; Painting” becomes <code>Landscape,Painting</code>. Find and replace does this for the whole column. If your keywords contain commas themselves, keep another separator and name it in the configuration (see <a href="/docs/config#general">delimiter</a>).</li>
+    <li><strong>Check the ids.</strong> Every id appears once, and for every id there is an image with exactly that name. Use only letters, digits, hyphens and dots, because the id becomes part of a file name and of web addresses.</li>
+    <li><strong>Save as CSV.</strong> Choose comma as the separator and UTF-8 as the encoding, and name the file <code>data.csv</code>. Put it into the <code>data</code> folder.</li>
+  </ol>
+  <p>Opened in a text editor, the result looks like this:</p>
+  <Code code={code.dataCsv} label="data/data.csv" />
+  <p class="note"><strong>Commas, not semicolons.</strong> Excel separates the columns with semicolons on computers set to German and several other languages, and the viewer cannot read that. Open the saved file in a text editor to check. If you see semicolons between the columns, export the table from LibreOffice Calc, where you can choose the separator when saving, or from Google Sheets.</p>
+  <p>All columns and rules are listed in the chapter <a href="/docs/data">Data</a>.</p>
+
+  <h2 id="images">3. Prepare the images</h2>
+  <p>The viewer shows thousands of images at once. To do that it loads small previews packed into a few large files, the sprites, and fetches larger versions only for the images you zoom into. The <a href="https://github.com/vikusviewer/vikus-viewer-script" target="_blank" rel="noopener">vikus-viewer-script</a> creates all of these from your originals.</p>
+  <ol>
+    <li>Put your images into one folder and name each file after its id: <code>A-001.jpg</code>, <code>A-002.jpg</code> and so on.</li>
+    <li>Install <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js</a> if you do not have it yet.</li>
+    <li>Open a terminal in the viewer folder and run the script with the path to your images. Keep the quotation marks.</li>
+  </ol>
+  <Code code={code.runScript} />
+  <p>The script writes its result into the <code>data</code> folder of the directory you are in:</p>
+  <Code code={code.scriptOutput} />
+  <p>Large collections take a while. If the script is interrupted, run it again. It skips the images that are already done.</p>
+  <p>All options are described in the chapter <a href="/docs/images">Images</a>.</p>
+
+  <h2 id="config">4. Write the configuration</h2>
+  <p>The file <code>config.json</code> tells the viewer where the files are, what the collection is called, which colors to use and which columns to show in the detail view. Create it in the <code>data</code> folder with this content and adapt the name, the colors and the entries under <code>detail</code> to your columns.</p>
+  <Code code={code.config} label="data/config.json" />
+  <p>Three things matter here:</p>
+  <ul>
+    <li>The paths under <code>loader</code> point to the files and folders in <code>data</code>. Keep the slash at the end of the two image folders.</li>
+    <li>The <code>size</code> values match the script. If you ran it without options, they are 128, 1024 and 4096.</li>
+    <li>Each entry under <code>detail.structure</code> shows one column of <code>data.csv</code>. <code>source</code> is the column name, <code>name</code> the label above it.</li>
+  </ul>
+  <p>JSON is strict. A missing comma or quotation mark is enough for the viewer to show nothing, so check the file with a JSON validator if the page stays empty. Every setting is explained in the chapter <a href="/docs/config">Configuration</a>.</p>
+
+  <h2 id="texts">5. Add the info text and the timeline</h2>
+  <p>Two small files complete the collection. <code>info.md</code> is the text in the panel on the left that opens when someone visits the collection. It is written in <a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener">Markdown</a>.</p>
+  <Code code={code.infoMd} label="data/info.md" />
+  <p><code>timeline.csv</code> holds short texts about single years. They appear below the year and unfold as you zoom in. If you have none yet, create the file with only the first line.</p>
+  <Code code={code.timelineCsv} label="data/timeline.csv" />
+
+  <h2 id="local">6. Look at it on your computer</h2>
+  <p>The viewer loads its files over HTTP, so opening <code>index.html</code> with a double click does not work. Start a small web server in the viewer folder instead. Python is installed on most systems:</p>
+  <Code code={code.serve} />
+  <p>Then open <code>http://localhost:8000</code> in your browser. With Node.js, <code>npx serve</code> does the same and prints the address to open.</p>
+  <p>You should see your images stacked above their years, the keywords at the top and the info text on the left. Click an image to zoom in and to open the detail view.</p>
+  <h3>If something is missing</h3>
+  <ul>
+    <li><strong>The page says “No collection to show”.</strong> The viewer did not find <code>data/config.json</code>, or the file is not valid JSON.</li>
+    <li><strong>The page is empty.</strong> Open the developer tools of your browser and look at the console and the network tab. A file that was not found appears there with its address. Usually a path in <code>config.json</code> is wrong.</li>
+    <li><strong>Years and keywords appear, but no images.</strong> The ids in <code>data.csv</code> do not match the file names of the images, or the path to <code>spritesheet.json</code> is wrong.</li>
+    <li><strong>Everything is in one column, or there are no keywords.</strong> The CSV file uses semicolons instead of commas.</li>
+    <li><strong>Umlauts and accents are broken.</strong> The CSV file is not saved as UTF-8.</li>
+    <li><strong>Nothing appears on a phone.</strong> The viewer needs WebGL and a window at least 500 pixels wide.</li>
+  </ul>
+
+  <h2 id="publish">7. Publish</h2>
+  <p>Copy the whole viewer folder to your web space. The <code>tmp</code> folder inside <code>data</code> is not needed. Any server that delivers static files works, including GitHub Pages. The collection is then available under the address of that folder.</p>
+  <p>Two server settings make large collections load noticeably faster: GZIP compression for JavaScript and CSV files, and HTTP/2.</p>
+  <h3>Without your own copy of the viewer</h3>
+  <p>You can also publish only the <code>data</code> folder and open it with the viewer we host. Add the address of your <code>config.json</code> to the address of the hosted viewer:</p>
+  <Code code={code.hosted} />
+  <p>Relative paths in <code>config.json</code> such as <code>data/data.csv</code> are then read from the folder that contains your <code>data</code> folder. Your server has to allow other websites to load the files, which means sending CORS headers. The hosted viewer always runs the latest version. Host your own copy if a collection has to stay online unchanged. The <a href="/terms">terms</a> apply.</p>
+
+  <h2 id="next">Where to go from here</h2>
+  <ul>
+    <li>Add a second layout that groups by technique or sorts the images by visual similarity: <a href="/docs/viewer#layouts">Layouts</a>.</li>
+    <li>Replace the tag cloud with hierarchical keywords or several filters side by side: <a href="/docs/viewer#filters">Filters</a>.</li>
+    <li>Show objects with several pages, or load the large images from another server: <a href="/docs/config#textures">Textures</a>.</li>
+    <li>Link to a view or embed the collection in another page: <a href="/docs/viewer#links">Links and embedding</a>.</li>
+  </ul>
+</Docs>

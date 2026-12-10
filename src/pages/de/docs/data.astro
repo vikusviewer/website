@@ -1,0 +1,74 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Code from "../../../components/Code.astro";
+import { code } from "../../../data/docs";
+---
+<Docs lang="de" chapter="data" lead="Die Dateien, die eine Sammlung beschreiben: die Tabelle der Objekte, die Zeitleiste, der Infotext und Layouts mit festen Positionen.">
+  <h2>Überblick</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Datei</th><th>Inhalt</th><th>Nötig</th></tr></thead>
+    <tbody>
+      <tr><td><code>data.csv</code></td><td>Eine Zeile pro Objekt mit id, Jahr, Schlagworten und Ihren eigenen Feldern.</td><td>Ja</td></tr>
+      <tr><td><code>timeline.csv</code></td><td>Texte zu einzelnen Jahren, die unter der Zeitleiste erscheinen.</td><td>Nein</td></tr>
+      <tr><td><code>info.md</code></td><td>Der Text der Infoleiste links.</td><td>Nein</td></tr>
+      <tr><td>Layout-Dateien</td><td>Positionen der Objekte für ein Layout, etwa nach visueller Ähnlichkeit.</td><td>Nein</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Dateinamen sind eine Konvention. Der Viewer findet die Dateien über die Pfade in der <a href="/de/docs/config#loader">config.json</a>. Die Beispielsammlungen in <a href="https://github.com/vikusviewer/vikus-viewer-data" target="_blank" rel="noopener">vikus-viewer-data</a> zeigen vollständige Sätze dieser Dateien.</p>
+
+  <h2 id="data-csv">data.csv</h2>
+  <Code code={code.dataCsv} label="data.csv" />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Spalte</th><th>Nötig</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>Ja</td><td>Eindeutiger Name des Objekts. Er verbindet die Zeile mit ihren Bildern: Die id <code>123</code> gehört zum Vorschaubild namens <code>123</code> in den Sprites und zu <code>123.jpg</code> in den Bildordnern.</td></tr>
+      <tr><td><code>year</code></td><td>Ja</td><td>Die Gruppe des Objekts im Zeit-Layout. Verwenden Sie einfache Zahlen wie <code>1885</code>. Sie werden aufsteigend sortiert. Andere Werte, zum Beispiel <code>1880er</code>, sind möglich, werden aber nicht zuverlässig sortiert.</td></tr>
+      <tr><td><code>keywords</code></td><td>Ja</td><td>Liste von Schlagworten, durch Kommas getrennt. Sie bilden die Schlagwortwolke. Weil die Liste Kommas enthält, muss die Zelle in der CSV-Datei in Anführungszeichen stehen. Tabellenkalkulationen machen das von selbst. Objekte ohne Schlagworte bekommen das Schlagwort „None“.</td></tr>
+      <tr><td><code>imagenum</code></td><td>Nein</td><td>Zahl der Seiten eines Objekts, ohne Angabe 1. Bei einer größeren Zahl lässt sich in der Detailansicht blättern. Siehe <a href="/de/docs/images#pages">Objekte mit mehreren Seiten</a>.</td></tr>
+      <tr><td><code>_…</code></td><td>Nein</td><td>Ihre eigenen Felder, so viele Sie möchten. Ihre Namen beginnen mit einem Unterstrich, etwa <code>_title</code>. Sie können sie in der Detailansicht zeigen, ein Layout danach gruppieren oder sie als Filter verwenden.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Regeln für die Datei</h3>
+  <ul>
+    <li>Die erste Zeile enthält die Spaltennamen. <code>id</code>, <code>year</code>, <code>keywords</code> und <code>imagenum</code> werden kleingeschrieben. Die Reihenfolge der Spalten ist egal.</li>
+    <li>Die Spalten sind durch Kommas getrennt, die Kodierung ist UTF-8.</li>
+    <li>Geben Sie jeder Zeile ein Jahr. Objekte ohne Jahr haben im Zeit-Layout keinen Platz.</li>
+    <li>Bei Schlagworten werden Leerzeichen am Rand entfernt, Doppelte innerhalb einer Zeile gestrichen und der erste Buchstabe großgeschrieben. <code>landscape</code> und <code>Landscape</code> sind also dasselbe Schlagwort.</li>
+    <li>Die Suche durchsucht alle Spalten einer Zeile, auch die, die Sie in der Detailansicht nicht zeigen. Lassen Sie Spalten weg, die nicht gefunden werden sollen, und bedenken Sie, dass jede Person die Datei herunterladen kann, die die Sammlung öffnen kann.</li>
+  </ul>
+  <h3>Erzeugte Felder</h3>
+  <p>Der Viewer ergänzt bei jedem Objekt vier Felder, die Sie in der Detailansicht wie Ihre eigenen verwenden können: <code>_id</code>, <code>_year</code>, <code>_keywords</code> (als Liste) und <code>_imagenum</code>.</p>
+  <h3>Andere Trennzeichen für Schlagworte</h3>
+  <p>Wenn Ihre Schlagworte Kommas enthalten, trennen Sie sie mit einem anderen Zeichen, zum Beispiel <code>|</code>, und setzen Sie <code>"delimiter": "|"</code> in der <a href="/de/docs/config#general">config.json</a>.</p>
+  <h3>Hierarchische Schlagworte</h3>
+  <p>Für den <a href="/de/docs/viewer#filters">hierarchischen Filter</a> schreiben Sie jedes Schlagwort als Pfad mit Doppelpunkten: <code>Animals:Mammals:Dog</code>. Der Viewer zeigt zuerst die oberste Ebene und öffnet die Ebenen darunter, wenn eine ausgewählt wird.</p>
+
+  <h2 id="timeline-csv">timeline.csv</h2>
+  <p>Jede Zeile ist ein Text zu einem Jahr. Er erscheint im Zeit-Layout unter diesem Jahr und zeigt beim Hineinzoomen mehr.</p>
+  <Code code={code.timelineCsv} label="timeline.csv" />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Spalte</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>year</code></td><td>Das Jahr, zu dem der Text gehört, geschrieben wie in der <code>data.csv</code>. Ein Jahr ohne Objekte bekommt eine eigene Spalte auf der Zeitleiste.</td></tr>
+      <tr><td><code>titel</code></td><td>Die Überschrift. Der Spaltenname ist deutsch geschrieben, mit <code>el</code> am Ende.</td></tr>
+      <tr><td><code>text</code></td><td>Der Text bei mittlerer Zoomstufe.</td></tr>
+      <tr><td><code>extra</code></td><td>Weiterer Text bei der höchsten Zoomstufe. Er darf HTML enthalten.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Zeitleiste erscheint nur in Layouts vom Typ <code>group</code>. Wenn Sie keine Texte haben, verwenden Sie eine Datei, die nur die Zeile mit den Spaltennamen enthält.</p>
+
+  <h2 id="info-md">info.md</h2>
+  <p>Der Text der Leiste links, die beim Laden der Sammlung aufgeklappt ist. Er wird in Markdown geschrieben, Überschriften, Links, Listen und Bilder funktionieren also. Darunter wird die Zeile „Powered by VIKUS Viewer“ ergänzt.</p>
+  <Code code={code.infoMd} label="info.md" />
+
+  <h2 id="layout-csv">Layout-Dateien</h2>
+  <p>Eine Layout-Datei setzt jedes Objekt an eine feste Position. Sie ist eine CSV-Datei mit den Spalten <code>id</code>, <code>x</code> und <code>y</code>.</p>
+  <Code code={code.layoutCsv} label="tsne.csv" />
+  <p>Den Wertebereich der Koordinaten bestimmen Sie. Der Viewer skaliert sie auf den verfügbaren Platz. Objekte, die in der Datei fehlen, sind in diesem Layout ausgeblendet. Die Skripte für Layouts nach visueller Ähnlichkeit sind unter <a href="/de/docs/images#similarity">Bilder</a> beschrieben, das Einbinden der Datei unter <a href="/de/docs/viewer#layouts">Layouts</a>. Jedes andere Verfahren, das zwei Koordinaten pro Objekt liefert, funktioniert ebenso, zum Beispiel eine Kartenprojektion.</p>
+</Docs>

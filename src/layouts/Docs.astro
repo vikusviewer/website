@@ -1,0 +1,48 @@
+---
+// The frame of a documentation page: page head, list of chapters, text.
+// The documentation is not linked from the rest of the site yet. It is kept
+// out of search engines and out of public/sitemap.xml until it is.
+import Base from "./Base.astro";
+import { href, type Lang } from "../i18n/ui";
+import { chapters, docsUi, type Chapter } from "../data/docs";
+
+interface Props {
+  lang: Lang;
+  chapter: Chapter;
+  lead: string;
+}
+
+const { lang, chapter, lead } = Astro.props;
+const t = docsUi[lang];
+const path = (c: Chapter) => (c === "index" ? "/docs/" : "/docs/" + c);
+const link = (c: Chapter) => href(lang, path(c));
+const title = t.chapters[chapter];
+const i = chapters.indexOf(chapter);
+const prev = chapters[i - 1];
+const next = chapters[i + 1];
+---
+<Base lang={lang} path={path(chapter)} title={(chapter === "index" ? t.docs : title + " · " + t.docs) + " · VIKUS Viewer"} description={lead} noindex>
+  <div class="container page-head">
+    <p class="label">{t.docs}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+  <section class="block alt">
+    <div class="container docs">
+      <nav class="docs-nav" aria-label={t.docs}>
+        <ol role="list">
+          {chapters.map((c) => (
+            <li><a href={link(c)} aria-current={c === chapter ? "page" : undefined}>{t.chapters[c]}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <article class="doc">
+        <slot />
+        <nav class="doc-pager" aria-label={t.pager}>
+          {prev ? <a class="button" href={link(prev)}>← {t.chapters[prev]}</a> : <span />}
+          {next && <a class="button primary" href={link(next)}>{t.chapters[next]} →</a>}
+        </nav>
+      </article>
+    </div>
+  </section>
+</Base>

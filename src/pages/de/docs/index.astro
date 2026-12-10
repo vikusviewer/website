@@ -1,0 +1,32 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+---
+<Docs lang="de" chapter="index" lead="So zeigen Sie Ihre eigene Sammlung im VIKUS Viewer: von einer Tabelle und einem Ordner mit Bildern bis zur Website, die Sie veröffentlichen können.">
+  <h2>Der Einstieg</h2>
+  <p>VIKUS Viewer ist eine statische Webanwendung. Er besteht aus HTML-, CSS- und JavaScript-Dateien und braucht weder eine Datenbank noch Programme auf dem Server. Eine Sammlung ist ein Ordner mit Dateien daneben: eine Tabelle mit Metadaten, die Bilder in drei Größen und eine Konfigurationsdatei.</p>
+  <p>Das Tutorial führt einmal durch alle Schritte. Die anderen Kapitel beschreiben jeden Teil vollständig.</p>
+  <ol class="steps" role="list">
+    <li><a href="/de/docs/tutorial">Tutorial<span>Von einer Tabelle und einem Ordner mit Bildern zum laufenden Viewer, Schritt für Schritt.</span></a></li>
+    <li><a href="/de/docs/data">Daten<span>Die Spalten der <code>data.csv</code>, die Zeitleiste, der Infotext und Layout-Dateien.</span></a></li>
+    <li><a href="/de/docs/images">Bilder<span>Sprites und Texturen mit dem vikus-viewer-script erzeugen, mit allen Optionen.</span></a></li>
+    <li><a href="/de/docs/config">Konfiguration<span>Jede Einstellung der <code>config.json</code>.</span></a></li>
+    <li><a href="/de/docs/viewer">Der Viewer<span>Layouts, Filter, Suche, Detailansicht, Annotationen, teilbare Links und Einbetten.</span></a></li>
+  </ol>
+
+  <h2>Was Sie brauchen</h2>
+  <ul>
+    <li><strong>Bilder</strong>, eine Datei pro Objekt, zum Beispiel JPEG oder PNG.</li>
+    <li><strong>Metadaten</strong> als Tabelle mit einer Zeile pro Objekt, zum Beispiel eine Excel-Datei oder ein Export aus Ihrer Sammlungsdatenbank.</li>
+    <li><strong><a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js</a></strong> (Version 20.3 oder neuer) auf Ihrem Rechner, um die Bilder vorzubereiten.</li>
+    <li><strong>Webspace</strong>, um das Ergebnis zu veröffentlichen. Jeder Webserver, der Dateien ausliefert, genügt.</li>
+  </ul>
+
+  <h2>Die Software</h2>
+  <ul>
+    <li><a href="https://github.com/vikusviewer/vikus-viewer" target="_blank" rel="noopener">vikus-viewer</a> ist der Viewer selbst.</li>
+    <li><a href="https://github.com/vikusviewer/vikus-viewer-script" target="_blank" rel="noopener">vikus-viewer-script</a> bereitet die Bilder vor.</li>
+    <li><a href="https://github.com/vikusviewer/vikus-viewer-data" target="_blank" rel="noopener">vikus-viewer-data</a> enthält die Metadaten von Beispielsammlungen zum Vergleichen.</li>
+    <li><a href="https://github.com/vikusviewer/vikus-IIIF-generator" target="_blank" rel="noopener">vikus-IIIF-generator</a> baut eine Sammlung aus einer IIIF-Collection statt aus lokalen Dateien.</li>
+  </ul>
+  <p>Wenn Sie nicht weiterkommen, schreiben Sie an <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a> oder eröffnen Sie ein Issue auf GitHub.</p>
+</Docs>

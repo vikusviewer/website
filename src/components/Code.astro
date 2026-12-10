@@ -1,0 +1,14 @@
+---
+// A block of code or file content. The text comes in as a string so that
+// braces in JSON are not read as Astro expressions.
+interface Props {
+  code: string;
+  /** Shown above the block, usually a file name. */
+  label?: string;
+}
+const { code, label } = Astro.props;
+---
+<figure class="code">
+  {label && <figcaption>{label}</figcaption>}
+  <pre tabindex="0"><code>{code.trim()}</code></pre>
+</figure>

@@ -1,0 +1,84 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Code from "../../../components/Code.astro";
+import { code } from "../../../data/docs";
+---
+<Docs lang="de" chapter="viewer" lead="Was der Viewer kann und wie Sie es einrichten: Layouts, Filter, Suche, Detailansicht, Annotationen, teilbare Links und Einbetten.">
+  <h2>Sich bewegen</h2>
+  <p>Der Viewer zeigt alle Objekte einer Sammlung auf einer zoombaren Fläche. Scrollen oder mit zwei Fingern ziehen zoomt, Ziehen verschiebt. Beim Hineinzoomen werden die Vorschaubilder durch schärfere Bilder ersetzt. Ein Klick auf ein Bild zoomt zu diesem Objekt, lädt sein größtes Bild und öffnet die Detailansicht. Zoomen Sie heraus, um zur Übersicht zurückzukehren.</p>
+  <p>Um die Fläche herum liegen oben die Schlagworte, oben rechts die Suche, links die Infoleiste und die Schaltflächen der Layouts und rechts die Detailansicht.</p>
+  <p>Der Viewer braucht einen Browser mit WebGL und ein Fenster, das mindestens 500 Pixel breit ist. Auf schmaleren Bildschirmen startet er nicht.</p>
+
+  <h2 id="layouts">Layouts</h2>
+  <p>Ein Layout bestimmt, wo die Objekte liegen. Eine Sammlung kann mehrere anbieten. Der Viewer zeigt dann für jedes eine Schaltfläche, und die Bilder wandern beim Umschalten an ihre neuen Plätze. Layouts werden unter <a href="/de/docs/config#layouts">loader.layouts</a> in der <code>config.json</code> festgelegt.</p>
+  <Code code={code.layouts} />
+  <h3>Gruppen-Layouts</h3>
+  <p>Ein Gruppen-Layout sortiert die Objekte entlang einer waagerechten Achse in Gruppen und stapelt die Bilder jeder Gruppe darüber. Der Normalfall ist das <strong>Zeit-Layout</strong>, gruppiert nach <code>year</code>: Jedes Jahr ist eine Spalte, und die Höhe eines Stapels zeigt, wie viele Objekte er enthält. Unter den Jahren erscheinen die Texte der <a href="/de/docs/data#timeline-csv">timeline.csv</a> und zeigen beim Hineinzoomen mehr.</p>
+  <p>Jede andere Spalte der <code>data.csv</code> kann der <code>groupKey</code> sein, zum Beispiel <code>_technique</code> oder <code>_artist</code>. Sie sollte eine überschaubare Zahl verschiedener Werte enthalten, denn jeder Wert wird zu einer Gruppe. <code>columns</code> legt fest, wie viele Bilder in einer Gruppe nebeneinander stehen.</p>
+  <h3>Layouts aus einer Datei</h3>
+  <p>Ein Layout mit einer <code>url</code> setzt jedes Objekt an die Position, die in einer <a href="/de/docs/data#layout-csv">Layout-Datei</a> steht. So funktioniert das <strong>Ähnlichkeits-Layout</strong>, in dem Bilder, die sich ähnlich sehen, nah beieinander liegen. Die Positionen werden vorab berechnet, siehe <a href="/de/docs/images#similarity">Layouts nach visueller Ähnlichkeit</a>. <code>scale</code> zieht das Layout auseinander oder schiebt es zusammen. Die Zeitleiste ist in diesen Layouts ausgeblendet.</p>
+
+  <h2 id="filters">Filter</h2>
+  <p>Filter grenzen die Sammlung ein. In einem Gruppen-Layout bleiben die passenden Objekte über der Achse, alle anderen wandern darunter. So sehen Sie weiterhin, was beiseitegelegt wurde. Es gibt drei Arten von Filtern. Welche eine Sammlung verwendet, legt <a href="/de/docs/config#filter">filter</a> in der <code>config.json</code> fest.</p>
+  <h3>Schlagwortwolke</h3>
+  <p>Der Standardfilter. Er zeigt die häufigsten Werte der Spalte <code>keywords</code>, in der Größe nach ihrer Häufigkeit. Wie viele hineinpassen, hängt von der Breite des Fensters ab. Ein Klick wählt ein Schlagwort aus. Weitere Klicks grenzen die Auswahl auf die Objekte ein, die alle gewählten Schlagworte haben, und die Wolke zeigt dann, welche Schlagworte unter ihnen noch vorkommen. <code>sortKeywords</code> legt die Reihenfolge fest.</p>
+  <h3>Hierarchische Schlagworte</h3>
+  <p>Für Schlagworte mit Ebenen wie <code>Animals:Mammals:Dog</code>. Der Viewer zeigt zuerst die oberste Ebene und blendet die nächste ein, wenn ein Schlagwort ausgewählt wird.</p>
+  <Code code={code.hierarchical} />
+  <h3>Crossfilter</h3>
+  <p>Ersetzt die Schlagwortwolke durch mehrere Listen nebeneinander, jede für eine Spalte der <code>data.csv</code>. Eine Auswahl in einer Liste aktualisiert die anderen, sodass sie immer zeigen, welche Werte noch übrig sind. Ein Klick auf die Überschrift einer Liste hebt ihre Auswahl auf.</p>
+  <Code code={code.crossfilter} />
+
+  <h2 id="search">Suche</h2>
+  <p>Das Suchfeld öffnet sich mit der Lupe oben rechts. Es sucht den eingegebenen Text in allen Spalten der <code>data.csv</code>, nicht nur in den Schlagworten, und wirkt zusammen mit den Filtern. Die Esc-Taste löscht die Suche und alle Filter. <code>"searchEnabled": false</code> in der <code>config.json</code> blendet die Suche aus.</p>
+
+  <h2 id="detail">Detailansicht</h2>
+  <p>Die Leiste rechts zeigt die Metadaten des geöffneten Objekts. Welche Felder erscheinen, in welcher Reihenfolge und in welcher Form, legt <a href="/de/docs/config#detail">detail.structure</a> fest. Felder können einfacher Text, Markdown, Links oder Listen sein oder aus mehreren Spalten berechnet werden.</p>
+  <p>Bei Objekten mit <a href="/de/docs/images#pages">mehreren Seiten</a> stehen oben in der Leiste Seitenzahlen zum Blättern.</p>
+
+  <h2 id="annotations">Annotationen</h2>
+  <p>Für Vorträge und um anderen etwas zu zeigen, können Sie Objekte markieren und auf der Fläche zeichnen. Das funktioniert in Desktop-Browsern. Die Markierungen werden Teil der Adresse und lassen sich als Link teilen.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Aktion</th><th>Tasten</th></tr></thead>
+    <tbody>
+      <tr><td>Ein Objekt mit einem Rahmen hervorheben oder den Rahmen entfernen</td><td>Umschalt + Klick auf das Objekt</td></tr>
+      <tr><td>Der aktuellen Linie einen Punkt hinzufügen</td><td>Cmd + Klick (Mac), Strg + Klick (Windows)</td></tr>
+      <tr><td>Eine neue Linie beginnen</td><td>Cmd + Option + Klick (Mac), Strg + Alt + Klick (Windows)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Farben von Rahmen und Linien legen <code>annotationBorderColor</code> und <code>annotationLineColor</code> unter <a href="/de/docs/config#style">style</a> fest.</p>
+
+  <h2 id="links">Links und Einbetten</h2>
+  <p>Der Viewer schreibt seinen Zustand in den Teil der Adresse hinter dem <code>#</code>. Eine kopierte Adresse öffnet deshalb dieselbe Ansicht wieder, und die Zurück-Taste des Browsers funktioniert.</p>
+  <Code code={code.shareUrl} />
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>mode</code></td><td>Das Layout, mit seinem <code>title</code>.</td></tr>
+      <tr><td><code>filter</code></td><td>Die gewählten Schlagworte, durch Kommas getrennt. Beim Crossfilter: Paare aus Spalte und Wert, getrennt durch <code>|</code>, zum Beispiel <code>filter=_technique:Oil on canvas|_artist:Anna Example</code>.</td></tr>
+      <tr><td><code>search</code></td><td>Der Suchtext.</td></tr>
+      <tr><td><code>ids</code></td><td>Die ids der Objekte, auf die die Ansicht zoomt, durch Kommas getrennt. Eine einzelne id öffnet dieses Objekt.</td></tr>
+      <tr><td><code>borders</code></td><td>Die ids der hervorgehobenen Objekte.</td></tr>
+      <tr><td><code>vector</code></td><td>Die gezeichneten Linien.</td></tr>
+      <tr><td><code>ui</code></td><td><code>ui=0</code> blendet die Schaltflächen der Layouts, die Suche und die Infoleiste aus.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Ein weiterer Parameter steht vor dem <code>#</code>, im Query-Teil der Adresse:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>config</code></td><td>Adresse einer <code>config.json</code>, die statt <code>data/config.json</code> geladen wird, zum Beispiel <code>?config=https://example.org/collection/data/config.json</code>. Wie relative Pfade dann gelesen werden, steht unter <a href="/de/docs/config">Pfade</a>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Einbetten</h3>
+  <p>Eine Sammlung lässt sich mit einem <code>iframe</code> in eine andere Seite einbetten. <code>#ui=0</code> ergibt eine Ansicht ohne Bedienelemente, und die anderen Parameter bestimmen, was sie zeigt.</p>
+  <Code code={code.iframe} />
+  <p>In einem eingebetteten Viewer bleibt die Detailansicht geschlossen, bis sie geöffnet wird. Bleibt der Rahmen leer, verbietet der Server der Sammlung vermutlich das Einbetten. Sein <code>Content-Security-Policy</code>-Header (<code>frame-ancestors</code>) muss die einbettende Seite erlauben.</p>
+  <p>Weil jede Ansicht eine Adresse hat, lässt sich eine Sammlung auch von außen steuern, zum Beispiel von einer Scrollytelling-Seite, die die Adresse des Rahmens Schritt für Schritt ändert.</p>
+</Docs>
