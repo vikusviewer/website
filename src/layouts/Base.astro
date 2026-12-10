@@ -1,6 +1,6 @@
 ---
 // The frame of every page: head, top bar with language switch, footer.
-import { languages, ui, href, type Lang } from "../i18n/ui";
+import { languages, ui, href, newsletterEndpoint, type Lang } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -84,6 +84,21 @@ const link = (p: string) => href(lang, p);
   <div class="container">
     <div class="credits">
       <p set:html={t.credits} />
+      {newsletterEndpoint && (
+        <form class="newsletter" id="newsletter" action={newsletterEndpoint} method="post" data-sending={t.newsletterSending} data-done={t.newsletterDone} data-error={t.newsletterError}>
+          <h2>{t.newsletter}</h2>
+          <p>{t.newsletterText}</p>
+          <input type="hidden" name="lang" value={lang}>
+          <p class="newsletter-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <div class="newsletter-row">
+            <label class="visually-hidden" for="newsletter-email">{t.newsletterEmail}</label>
+            <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder={t.newsletterPlaceholder}>
+            <button class="button primary" type="submit">{t.newsletterSubmit}</button>
+          </div>
+          <p class="newsletter-note" set:html={t.newsletterNote} />
+          <p class="newsletter-status" role="status" hidden></p>
+        </form>
+      )}
     </div>
     <nav class="footer-links" aria-label={t.project}>
       <h2>{t.project}</h2>
@@ -103,5 +118,6 @@ const link = (p: string) => href(lang, p);
 </footer>
 
 {home && <script is:inline src="/assets/site.js" defer></script>}
+{newsletterEndpoint && <script is:inline src="/assets/newsletter.js" defer></script>}
 </body>
 </html>

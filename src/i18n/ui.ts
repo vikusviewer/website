@@ -5,6 +5,10 @@ export const languages = { en: "English", de: "Deutsch" } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = "en";
 
+// Address of the newsletter sign-up (a Cloudflare Worker). While it is empty,
+// the sign-up form in the footer is not shown.
+export const newsletterEndpoint = "";
+
 export const ui = {
   en: {
     skip: "Skip to content",
@@ -28,6 +32,15 @@ export const ui = {
     terms: "Terms",
     imprint: "Imprint",
     privacy: "Privacy policy",
+    newsletter: "Newsletter",
+    newsletterText: "News about VIKUS Viewer, a few times a year.",
+    newsletterEmail: "Email address",
+    newsletterPlaceholder: "you@example.org",
+    newsletterSubmit: "Subscribe",
+    newsletterNote: 'We send you an email to confirm. You can unsubscribe at any time. See the <a href="/privacy#newsletter">privacy policy</a>.',
+    newsletterSending: "Sending …",
+    newsletterDone: "Almost done. Please confirm with the link in the email we just sent you.",
+    newsletterError: "That did not work. Please try again later or write to hello@vikusviewer.org.",
   },
   de: {
     skip: "Zum Inhalt springen",
@@ -51,6 +64,15 @@ export const ui = {
     terms: "Nutzungsbedingungen",
     imprint: "Impressum",
     privacy: "Datenschutz",
+    newsletter: "Newsletter",
+    newsletterText: "Neuigkeiten zum VIKUS Viewer, ein paar Mal im Jahr.",
+    newsletterEmail: "E-Mail-Adresse",
+    newsletterPlaceholder: "name@beispiel.org",
+    newsletterSubmit: "Anmelden",
+    newsletterNote: 'Sie erhalten eine E-Mail zur Bestätigung. Abmelden können Sie sich jederzeit. Mehr in der <a href="/de/privacy#newsletter">Datenschutzerklärung</a>.',
+    newsletterSending: "Wird gesendet …",
+    newsletterDone: "Fast geschafft. Bitte bestätigen Sie die Anmeldung über den Link in der E-Mail, die wir Ihnen gerade geschickt haben.",
+    newsletterError: "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal oder schreiben Sie an hello@vikusviewer.org.",
   },
 } as const;
 

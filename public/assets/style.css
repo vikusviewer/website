@@ -315,6 +315,22 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .footer-links a { text-decoration: none; font-weight: 400; color: rgba(255, 255, 255, 0.72); }
 .footer-links a:hover { color: #fff; text-decoration: underline; }
 
+.newsletter { margin-top: 1.75rem; max-width: 26rem; }
+.newsletter h2 { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--cream); margin-bottom: 0.4rem; }
+.newsletter-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.newsletter input[type="email"] { flex: 1; min-width: 0; padding: 0.5rem 1rem; border-radius: 99rem; border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; color: #fff; font: inherit; }
+.newsletter input[type="email"]::placeholder { color: rgba(255, 255, 255, 0.45); }
+.newsletter input[type="email"]:hover, .newsletter input[type="email"]:focus { border-color: #fff; }
+.newsletter .button.primary { background: var(--cream); border-color: var(--cream); color: #000; }
+.newsletter .button.primary:hover { background: #fff; border-color: #fff; }
+.newsletter .button[disabled] { opacity: 0.6; cursor: default; }
+.newsletter-note, .newsletter-status { margin-top: 0.625rem; }
+.newsletter-note { color: rgba(255, 255, 255, 0.55); }
+.newsletter-status { color: #fff; font-weight: 700; }
+.newsletter-row[hidden] { display: none; }
+.newsletter-trap { position: absolute; left: -9999px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Text pages ----------------------------------------- */
 
 .page-head { max-width: 42rem; padding: clamp(2.25rem, 5vw, 3.75rem) 0 var(--band); text-align: center; }
