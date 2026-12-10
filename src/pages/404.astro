@@ -1,3 +1,7 @@
+---
+// GitHub Pages shows this page for every address that does not exist, in both
+// languages, so it carries both texts.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,13 +12,14 @@
 <link rel="icon" href="/favicon.ico" sizes="64x64">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/theme.js"></script>
+<script is:inline src="/assets/theme.js"></script>
 </head>
 <body>
 <main class="notfound">
   <img class="motif-img" src="/assets/motif-time.svg" alt="" width="206" height="94">
   <h1>Page not found</h1>
-  <p><a class="button" href="/">Back to VIKUS Viewer</a></p>
+  <p lang="de">Seite nicht gefunden</p>
+  <p><a class="button" href="/">Back to VIKUS Viewer</a> <a class="button" href="/de/" lang="de">Zurück zum VIKUS Viewer</a></p>
 </main>
 </body>
 </html>

@@ -25,7 +25,9 @@
     if (!button) return;
 
     function label() {
-      button.setAttribute("aria-label", "Switch to " + (current() === "dark" ? "light" : "dark") + " theme");
+      // The texts come from the page, so they are in its language.
+      var text = button.getAttribute(current() === "dark" ? "data-to-light" : "data-to-dark");
+      if (text) button.setAttribute("aria-label", text);
     }
 
     button.hidden = false;

@@ -1,0 +1,213 @@
+---
+// The start page, in both languages. The texts are in the two blocks below;
+// the collections and the project list come from src/data.
+import Base from "../layouts/Base.astro";
+import { href, type Lang } from "../i18n/ui";
+import { collections } from "../data/collections";
+import { institutions, experiments, note } from "../data/projects";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const count = institutions.length + experiments.length;
+const ext = 'target="_blank" rel="noopener"';
+const mail = "mailto:hello@vikusviewer.org";
+
+const texts = {
+  en: {
+    title: "VIKUS Viewer: Explore cultural collections along time, texture and themes",
+    description: "VIKUS Viewer is an open-source, web-based visualization system that arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.",
+    h1: "Explore cultural collections along <span>time</span>, <span>texture</span> and <span>themes</span>",
+    sub: "<em>VIKUS Viewer</em> is an open-source visualization system that puts a whole collection on one zoomable canvas.",
+    explore: "Explore the collections",
+    code: "Get the code",
+    teaserAlt: "Diagonal slices of six collections shown in VIKUS Viewer, each with its keywords, timeline and images",
+    lead: "<em>VIKUS Viewer</em> arranges thousands of cultural artifacts on a dynamic canvas and supports the exploration of thematic and temporal patterns of large collections, while providing rapid access to high-resolution imagery.",
+    time: ["Time", "The items are positioned into columns above an event timeline that contextualizes the collection along major historic developments."],
+    texture: ["Texture", "Zooming into the canvas discloses more detailed information and provides access to the intricate textures of the scanned or photographed cultural artifacts."],
+    themes: ["Themes", "The keywords of a collection are visualized in an interactive list that indicates the frequency of themes and allows for flexible filtering."],
+    collections: "Collections",
+    collectionsTitle: "Try out VIKUS Viewer with these cultural collections",
+    prev: "Previous collection",
+    next: "Next collection",
+    track: "Collections, scroll sideways for more",
+    inUse: "In use",
+    inUseTitle: "Used by museums, archives, libraries and researchers around the world",
+    stats: [
+      [String(count), "documented collections, research prototypes and experiments"],
+      ["120,000+", "objects on canvas in the viewers that are publicly readable"],
+      ["18,293", "objects in the largest collection we know of"],
+    ],
+    institutions: "Institutions and research projects",
+    experiments: "Experiments and individual projects",
+    showAll: `Show all ${count} projects`,
+    showFewer: "Show fewer",
+    indexNote: `Built with VIKUS Viewer, from A to Z. There are also integrations and pipelines for <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus" ${ext}>Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed" ${ext}>WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface" ${ext}>WordPress export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator" ${ext}>IIIF</a> and <a href="https://github.com/digitalhumanists/corpus-services" ${ext}>language corpora</a>. Is yours missing? <a href="${mail}">Tell us</a>.`,
+    forInstitutions: "For institutions",
+    institutionsTitle: "Bring your collection online with VIKUS Viewer",
+    fundTitle: "Fund open-source development",
+    fundText: `A yearly contribution from your institution pays for maintenance, documentation and new features. The <a href="${href(lang, "/partnership")}">partnership</a> page lists what you get in return.`,
+    fundButton: "Ask about funding",
+    fundSubject: "Funding open-source development",
+    customTitle: "Commission a customization",
+    customText: `We adapt the viewer to your collection, with its own design, views and data, as we did for the <a href="https://cpietsch.github.io/kunsthaus-viewer/" ${ext}>Bührle Collection</a> at Kunsthaus Zürich.`,
+    customButton: "Ask about a customization",
+    customSubject: "Customization",
+  },
+  de: {
+    title: "VIKUS Viewer: Kulturelle Sammlungen entlang von Zeit, Textur und Themen erkunden",
+    description: "VIKUS Viewer ist ein quelloffenes, webbasiertes Visualisierungssystem. Es ordnet Tausende kultureller Objekte auf einer dynamischen Fläche an, macht thematische und zeitliche Muster großer Sammlungen sichtbar und bietet schnellen Zugriff auf hochaufgelöste Bilder.",
+    h1: "Kulturelle Sammlungen entlang von <span>Zeit</span>, <span>Textur</span> und <span>Themen</span> erkunden",
+    sub: "<em>VIKUS Viewer</em> ist ein Open-Source-Visualisierungssystem, das eine ganze Sammlung auf einer zoombaren Fläche zeigt.",
+    explore: "Sammlungen erkunden",
+    code: "Zum Code",
+    teaserAlt: "Diagonale Ausschnitte von sechs Sammlungen im VIKUS Viewer, jeweils mit Schlagworten, Zeitleiste und Bildern",
+    lead: "<em>VIKUS Viewer</em> ordnet Tausende kultureller Objekte auf einer dynamischen Fläche an. So lassen sich thematische und zeitliche Muster großer Sammlungen erkunden, mit schnellem Zugriff auf hochaufgelöste Bilder.",
+    time: ["Zeit", "Die Objekte stehen in Spalten über einer Zeitleiste, die die Sammlung in den Zusammenhang wichtiger historischer Entwicklungen stellt."],
+    texture: ["Textur", "Wer in die Fläche hineinzoomt, erhält genauere Informationen und sieht die feinen Texturen der gescannten oder fotografierten Objekte."],
+    themes: ["Themen", "Die Schlagworte einer Sammlung erscheinen in einer interaktiven Liste, die die Häufigkeit der Themen zeigt und flexibles Filtern erlaubt."],
+    collections: "Sammlungen",
+    collectionsTitle: "VIKUS Viewer mit diesen Sammlungen ausprobieren",
+    prev: "Vorherige Sammlung",
+    next: "Nächste Sammlung",
+    track: "Sammlungen, seitwärts scrollen für mehr",
+    inUse: "Im Einsatz",
+    inUseTitle: "Genutzt von Museen, Archiven, Bibliotheken und Forschenden auf der ganzen Welt",
+    stats: [
+      [String(count), "dokumentierte Sammlungen, Forschungsprototypen und Experimente"],
+      ["120.000+", "Objekte in den Viewern, die öffentlich lesbar sind"],
+      ["18.293", "Objekte in der größten Sammlung, die wir kennen"],
+    ],
+    institutions: "Institutionen und Forschungsprojekte",
+    experiments: "Experimente und Einzelprojekte",
+    showAll: `Alle ${count} Projekte anzeigen`,
+    showFewer: "Weniger anzeigen",
+    indexNote: `Mit VIKUS Viewer gebaut, von A bis Z. Dazu kommen Integrationen und Pipelines für <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus" ${ext}>Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed" ${ext}>WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface" ${ext}>WordPress-Export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator" ${ext}>IIIF</a> und <a href="https://github.com/digitalhumanists/corpus-services" ${ext}>Sprachkorpora</a>. Fehlt Ihr Projekt? <a href="${mail}">Schreiben Sie uns</a>.`,
+    forInstitutions: "Für Institutionen",
+    institutionsTitle: "Bringen Sie Ihre Sammlung mit VIKUS Viewer ins Netz",
+    fundTitle: "Open-Source-Entwicklung fördern",
+    fundText: `Ein jährlicher Beitrag Ihrer Institution finanziert Wartung, Dokumentation und neue Funktionen. Was Sie dafür erhalten, steht auf der Seite <a href="${href(lang, "/partnership")}">Partnerschaft</a>.`,
+    fundButton: "Förderung anfragen",
+    fundSubject: "Förderung der Open-Source-Entwicklung",
+    customTitle: "Anpassung beauftragen",
+    customText: `Wir passen den Viewer an Ihre Sammlung an, mit eigenem Design, eigenen Ansichten und Daten, wie bei der <a href="https://cpietsch.github.io/kunsthaus-viewer/" ${ext}>Sammlung Bührle</a> am Kunsthaus Zürich.`,
+    customButton: "Anpassung anfragen",
+    customSubject: "Anpassung",
+  },
+};
+const t = texts[lang];
+const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg>';
+---
+<Base lang={lang} path="/" title={t.title} description={t.description} home>
+
+  <div class="container hero">
+    <h1 set:html={t.h1} />
+    <p class="hero-sub" set:html={t.sub} />
+    <div class="actions">
+      <a class="button primary" href="#collections">{t.explore}</a>
+      <a class="button" href="https://github.com/vikusviewer/vikus-viewer" target="_blank" rel="noopener">{t.code}</a>
+    </div>
+  </div>
+
+  <section class="teaser">
+    <picture>
+      <source srcset="/assets/teaser.webp" type="image/webp">
+      <img src="/assets/teaser.jpg" alt={t.teaserAlt} width="1250" height="500">
+    </picture>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <p class="lead" set:html={t.lead} />
+
+      <ul class="triad" role="list">
+        <li>
+          <div class="motif"><img src="/assets/motif-time.svg" alt="" width="103" height="47"></div>
+          <h2>{t.time[0]}</h2>
+          <p>{t.time[1]}</p>
+        </li>
+        <li>
+          <div class="motif"><img src="/assets/motif-texture.svg" alt="" width="103" height="47"></div>
+          <h2>{t.texture[0]}</h2>
+          <p>{t.texture[1]}</p>
+        </li>
+        <li>
+          <div class="motif"><img src="/assets/motif-tags.svg" alt="" width="113" height="22"></div>
+          <h2>{t.themes[0]}</h2>
+          <p>{t.themes[1]}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="collections alt" id="collections" aria-labelledby="collections-title">
+    <div class="container section-head">
+      <p class="label">{t.collections}</p>
+      <h2 class="statement" id="collections-title">{t.collectionsTitle}</h2>
+    </div>
+    <div class="track-wrap">
+      <button class="slider-button prev" type="button" aria-label={t.prev} hidden set:html={arrow} />
+      <button class="slider-button next" type="button" aria-label={t.next} hidden set:html={arrow} />
+      <ul class="track" tabindex="0" role="list" aria-label={t.track}>
+        {collections.map((c) => (
+          <li class="collection" style={c.style}>
+            <a class="collection-link" href={c.url} aria-label={c[lang].open} target="_blank" rel="noopener">
+              <img src={"/assets/collections/" + c.image} alt={c[lang].alt} width={c.width} height={c.height} loading="lazy">
+              <span class="circle" set:html={c[lang].circle} />
+            </a>
+            <p class="collection-info" set:html={c[lang].info} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="in-use" id="in-use">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">{t.inUse}</p>
+        <h2 class="statement">{t.inUseTitle}</h2>
+      </div>
+
+      <dl class="stats">
+        {t.stats.map(([figure, text]) => <div><dt>{figure}</dt><dd>{text}</dd></div>)}
+      </dl>
+
+      <div class="index-wrap" id="index">
+        {[[t.institutions, institutions], [t.experiments, experiments]].map(([label, list]) => (
+          <>
+            <h3 class="index-label">{label}</h3>
+            <ul class="index" role="list">
+              {list.map((p) => (
+                <li><a href={p.url} target="_blank" rel="noopener"><strong>{p.name}</strong>{note(p, lang) && <>{" "}<span>{note(p, lang)}</span></>}</a></li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </div>
+      <p class="index-more"><button class="button" type="button" id="index-toggle" aria-controls="index" aria-expanded="false" data-less={t.showFewer} hidden>{t.showAll}</button></p>
+      <p class="index-note" set:html={t.indexNote} />
+    </div>
+  </section>
+
+  <section class="institutions" id="institutions">
+    <div class="container">
+      <div>
+        <p class="label">{t.forInstitutions}</p>
+        <h2 class="statement">{t.institutionsTitle}</h2>
+        <ul class="paths" role="list">
+          <li>
+            <h3>{t.fundTitle}</h3>
+            <p set:html={t.fundText} />
+            <div class="actions"><a class="button primary" href={mail + "?subject=" + encodeURIComponent(t.fundSubject)}>{t.fundButton}</a></div>
+          </li>
+          <li>
+            <h3>{t.customTitle}</h3>
+            <p set:html={t.customText} />
+            <div class="actions"><a class="button primary" href={mail + "?subject=" + encodeURIComponent(t.customSubject)}>{t.customButton}</a></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</Base>

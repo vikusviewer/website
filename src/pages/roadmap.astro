@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base lang="en" path="/roadmap" title="Roadmap · VIKUS Viewer" description="What is planned for VIKUS Viewer.">
+  <div class="container page-head">
+    <p class="label">Project</p>
+    <h1>Roadmap</h1>
+    <p class="lead">What we are working on, and what comes after. There are no dates yet.</p>
+  </div>
+  <section class="block alt">
+    <div class="container">
+    <ol class="phases" role="list">
+      <li>
+        <h2>Now</h2>
+        <ul>
+        <li><a href="https://github.com/vikusviewer/vikus-viewer/releases/tag/v1.0.0" target="_blank" rel="noopener">Version 1</a> is the viewer as it is today.</li>
+        <li>The project has its own <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">organization on GitHub</a> and this website.</li>
+        <li>A <a href="https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json" target="_blank" rel="noopener">hosted viewer</a> opens any collection from the address of its <code>config.json</code>.</li>
+        <li><a href="/partnership">Partnerships</a> for institutions that want to support the project.</li>
+        </ul>
+      </li>
+      <li>
+        <h2>Next</h2>
+        <ul>
+        <li><strong>Demo collections</strong> on vikusviewer.org.</li>
+        <li><strong>Documentation</strong> on this website.</li>
+        </ul>
+      </li>
+      <li>
+        <h2>Later</h2>
+        <ul>
+        <li><strong>Version 2.</strong> A more modular viewer. Collections built with version 1 will keep working.</li>
+        <li><strong>A wizard.</strong> Upload images and metadata, get a viewer to look at or download. Free for up to 10,000 items, previews kept for two weeks.</li>
+        <li><strong>Hosting</strong> for institutions.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="page-note">If something here would help you, tell us.</p>
+    <div class="actions">
+        <a class="button primary" href="mailto:hello@vikusviewer.org">Tell us what you need</a>
+        <a class="button" href="/partnership">Become a partner</a>
+    </div>
+    </div>
+  </section>
+</Base>

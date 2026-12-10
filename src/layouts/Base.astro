@@ -1,0 +1,104 @@
+---
+// The frame of every page: head, top bar with language switch, footer.
+import { languages, ui, href, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Address of the page without the language, such as "/" or "/about". */
+  path: string;
+  title: string;
+  description: string;
+  /** Key of the navigation entry to mark as current. */
+  current?: "partnership" | "about";
+  /** The start page preloads fonts and loads assets/site.js. */
+  home?: boolean;
+}
+
+const { lang, path, title, description, current, home = false } = Astro.props;
+const t = ui[lang];
+const site = "https://vikusviewer.org";
+const url = (l: Lang) => site + href(l, path);
+const link = (p: string) => href(lang, p);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url(lang)}>
+{Object.keys(languages).map((l) => <link rel="alternate" hreflang={l} href={url(l as Lang)}>)}
+<link rel="alternate" hreflang="x-default" href={url("en")}>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VIKUS Viewer">
+<meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"}>
+<meta property="og:url" content={url(lang)}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={site + "/assets/teaser.jpg"}>
+<meta property="og:image:width" content="1250">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{home && <link rel="preload" href="/assets/fonts/lato-300.woff2" as="font" type="font/woff2" crossorigin>}
+{home && <link rel="preload" href="/assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>}
+<link rel="stylesheet" href="/assets/style.css">
+<script is:inline src="/assets/theme.js"></script>
+</head>
+
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+
+<header class="container topbar">
+  <a class="brand" href={link("/")}>VIKUS Viewer</a>
+  <nav class="nav" aria-label={t.navMain}>
+    <a href={link("/#collections")}>{t.collections}</a>
+    <a href="https://github.com/vikusviewer/vikus-viewer#readme" target="_blank" rel="noopener">{t.documentation}</a>
+    <a href={link("/partnership")} aria-current={current === "partnership" ? "page" : undefined}>{t.partnership}</a>
+    <a href={link("/about")} aria-current={current === "about" ? "page" : undefined}>{t.about}</a>
+  </nav>
+  <nav class="lang-switch" aria-label={t.language}>
+    {Object.entries(languages).map(([l, name]) => (
+      <a href={href(l as Lang, path)} lang={l} hreflang={l} title={name} aria-label={name} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</a>
+    ))}
+  </nav>
+  <a class="icon-link" href="https://github.com/vikusviewer" aria-label={t.github} target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+  <button class="theme-toggle" type="button" aria-label={t.theme} data-to-light={t.themeToLight} data-to-dark={t.themeToDark} hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="main">
+<slot />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="credits">
+      <p set:html={t.credits} />
+    </div>
+    <nav class="footer-links" aria-label={t.project}>
+      <h2>{t.project}</h2>
+      <a href={link("/about")}>{t.aboutLong}</a>
+      <a href={link("/roadmap")}>{t.roadmap}</a>
+      <a href={link("/partnership")}>{t.partnership}</a>
+      <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <nav class="footer-links" aria-label={t.contactLegal}>
+      <h2>{t.contact}</h2>
+      <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>
+      <a href={link("/terms")}>{t.terms}</a>
+      <a href={link("/imprint")}>{t.imprint}</a>
+      <a href={link("/privacy")}>{t.privacy}</a>
+    </nav>
+  </div>
+</footer>
+
+{home && <script is:inline src="/assets/site.js" defer></script>}
+</body>
+</html>

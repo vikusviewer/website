@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="de" path="/about" title="Über das Projekt · VIKUS Viewer" description="Woher VIKUS Viewer kommt und wie man mitmachen kann." current="about">
+  <div class="container page-head">
+    <p class="label">Projekt</p>
+    <h1>Über das Projekt</h1>
+    <p class="lead">VIKUS Viewer macht große kulturelle Sammlungen als Ganzes erkundbar. Er zeigt Tausende Bilder auf einer zoombaren Fläche und ordnet sie nach Zeit, Textur und Themen.</p>
+    <p class="page-sub">Museen, Archive, Bibliotheken und Forschende nutzen ihn für mehr als 80 Sammlungen und Prototypen. Viele davon stehen unter <a href="/de/#in-use">Im Einsatz</a>.</p>
+    <div class="actions">
+        <a class="button" href="/de/#in-use">Wer ihn nutzt</a>
+    </div>
+  </div>
+  <section class="block alt" aria-labelledby="principles">
+    <div class="container">
+      <h2 class="statement" id="principles">Grundsätze des Projekts</h2>
+      <ul class="feature-grid two" role="list">
+        <li>
+          <h3>Die ganze Sammlung auf einen Blick</h3>
+          <p>Jedes Objekt ist von Anfang an sichtbar. Muster über Zeit und Themen zeigen sich, bevor jemand einen Suchbegriff eintippt.</p>
+        </li>
+        <li>
+          <h3>Ihre Sammlung bleibt bei Ihnen</h3>
+          <p>Bilder und Metadaten bleiben auf Ihrem eigenen Server. Der Viewer braucht Ihre Bilder, eine Tabelle mit Metadaten, eine Konfigurationsdatei und einen kurzen Text über die Sammlung.</p>
+        </li>
+        <li>
+          <h3>Gebaut, um online zu bleiben</h3>
+          <p>Es gibt keine Datenbank und keine serverseitige Logik. Eine Sammlung, die heute funktioniert, läuft über Jahre weiter, ohne Wartung.</p>
+        </li>
+        <li>
+          <h3>Open Source, offen für Veränderung</h3>
+          <p>Der Code steht unter der MIT-Lizenz und darf frei genutzt und angepasst werden. Viele Projekte haben eigene Fassungen und Integrationen gebaut.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="block">
+    <div class="container">
+      <h2 class="statement">Wie das Projekt organisiert ist</h2>
+      <div class="prose">
+      <p>VIKUS Viewer ist aus dem Forschungsprojekt VIKUS an der Fachhochschule Potsdam hervorgegangen und seit 2017 Open Source. Er beruht auf dem Visualisierungscode von <a href="https://uclab.fh-potsdam.de/fw4/" target="_blank" rel="noopener">Past Visions</a>, einer gemeinsamen Arbeit von Katrin Glinka, Christopher Pietsch und Marian Dörk am Urban Complexity Lab. Im Dezember 2026 ist das Projekt in eine eigene <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">Organisation auf GitHub</a> und auf vikusviewer.org umgezogen.</p>
+      <p>Christopher Pietsch leitet und pflegt das Projekt, zusammen mit Mitwirkenden auf GitHub. Was geplant ist, steht auf der <a href="/de/roadmap">Roadmap</a>.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="/de/roadmap">Roadmap</a>
+        <a class="button" href="https://github.com/vikusviewer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="container">
+      <h2 class="statement">Mitmachen</h2>
+      <div class="prose">
+      <p>Melden Sie ein Problem oder schlagen Sie eine Idee in den <a href="https://github.com/vikusviewer/vikus-viewer/issues" target="_blank" rel="noopener">Issues</a> vor, oder tragen Sie Code und Dokumentation bei. Dabei hilft der <a href="https://github.com/vikusviewer/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Leitfaden für Beiträge</a> (auf Englisch).</p>
+      <p>Wenn Ihre Institution auf VIKUS Viewer setzt und das Projekt unterstützen möchte oder Hilfe bei Einrichtung, Hosting oder Anpassung braucht, schreiben Sie an <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="mailto:hello@vikusviewer.org">Schreiben Sie uns</a>
+        <a class="button" href="https://github.com/vikusviewer/vikus-viewer/issues" target="_blank" rel="noopener">Issue eröffnen</a>
+        <a class="button" href="https://github.com/vikusviewer/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Leitfaden für Beiträge</a>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="container">
+      <h2 class="statement">Zitieren</h2>
+      <div class="prose">
+      <p>Katrin Glinka, Christopher Pietsch und Marian Dörk (2017). <a href="https://www.digitalhumanities.org/dhq/vol/11/2/000290/000290.html" target="_blank" rel="noopener" lang="en">Past Visions and Reconciling Views: Visualizing Time, Texture and Themes in Cultural Collections</a>. <em lang="en">Digital Humanities Quarterly</em>, 11(2).</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://www.digitalhumanities.org/dhq/vol/11/2/000290/000290.html" target="_blank" rel="noopener">Zum Artikel</a>
+      </div>
+    </div>
+  </section>
+</Base>

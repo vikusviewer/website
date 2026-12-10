@@ -47,6 +47,6 @@
   button.addEventListener("click", function () {
     var open = wrap.classList.toggle("collapsed") === false;
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Show fewer" : label;
+    button.textContent = open ? (button.getAttribute("data-less") || "Show fewer") : label;
   });
 })();

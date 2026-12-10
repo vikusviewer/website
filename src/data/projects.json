@@ -1,0 +1,428 @@
+{
+  "institutions": [
+    {
+      "name": "22 Years of Music",
+      "url": "https://com-480-data-visualization.github.io/datavis-project-2022-vizards/src/chartview/",
+      "note": "EPFL, team Vizards"
+    },
+    {
+      "name": "AKU: Altägyptische Kursivschriften",
+      "url": "https://www.ifao.egnet.net/uploads/publications/enligne/BIGEN071_art_06.pdf#page=70"
+    },
+    {
+      "name": "anci Viewer / Klimathek",
+      "url": "https://anci.fh-potsdam.de/research/anciviewer/",
+      "note": "FH Potsdam and University of Potsdam"
+    },
+    {
+      "name": "Art of the March",
+      "url": "https://vikusviewer.fh-potsdam.de/artofthemarch/",
+      "note": "UCLAB and Northeastern University"
+    },
+    {
+      "name": "Becher Digital",
+      "url": "https://dhbern.github.io/vikus-viewer/",
+      "note": "University of Bern, Digital Humanities"
+    },
+    {
+      "name": "Briefsammlung Trew, 1500–1549",
+      "url": "https://github.com/dhlab-ub-fau-de/vikus-viewer-tutorial/blob/HEAD/content.md",
+      "note": "University Library Erlangen-Nürnberg"
+    },
+    {
+      "name": "Campus Wilhelminenhof",
+      "url": "https://museologie.htw-berlin.de/studium/praxisprojekte/aktuelle-projekte-vermittlung",
+      "note": "HTW Berlin"
+    },
+    {
+      "name": "Co-Design Collages",
+      "url": "https://uclab.fh-potsdam.de/collagingworkshop/",
+      "note": "Viktoria Brüggemann, Mark-Jan Bludau and Marian Dörk"
+    },
+    {
+      "name": "Collection Explorer",
+      "url": "https://artmuseum.williams.edu/wcma-digital-project/",
+      "note": "Williams College Museum of Art"
+    },
+    {
+      "name": "Corona-Memory.ch",
+      "url": "https://www.dh-ch.ch/blog/posts/outliers-in-the-visualization-of-a-digital-collection-real-and-alleged-errors-in-data.html",
+      "note": "University of Bern"
+    },
+    {
+      "name": "Data on Paintings: Wikidata, State of the Art",
+      "url": "https://uclab.fh-potsdam.de/inflect/artonwikidata/vv/",
+      "note": "UCLAB, FH Potsdam"
+    },
+    {
+      "name": "Desedição: Um Sopro de Vida",
+      "url": "https://desedicao.com.br/"
+    },
+    {
+      "name": "DFKV Illustrations",
+      "url": "https://dfk-paris.github.io/DFKV-illustrations/6_vikus_viewer/index.html",
+      "note": "German Center for Art History Paris"
+    },
+    {
+      "name": "Digitale Safari",
+      "url": "https://digitale-safari.com/",
+      "note": "Coding da Vinci Süd"
+    },
+    {
+      "name": "Faust in Bildern",
+      "url": "https://faust.klassik-stiftung.de/de/forschen/faust-in-den-museen-visuell/",
+      "note": "Klassik Stiftung Weimar"
+    },
+    {
+      "name": "From Data to Wisdom",
+      "url": "https://gh.calib.ro/fdtw-vikus/",
+      "note": "Calibro"
+    },
+    {
+      "name": "Goethe’s Library",
+      "url": "https://vikusviewer.fh-potsdam.de/goethe/",
+      "note": "UCLAB and Forschungsverbund Marbach Weimar Wolfenbüttel"
+    },
+    {
+      "name": "Himmelheber Digital",
+      "url": "https://africa-art-archive.ch/archive-viewer",
+      "note": "Africa Art Archive"
+    },
+    {
+      "name": "HKUST Digital Images",
+      "url": "https://library.hkust.edu.hk/ds-colab/p002",
+      "note": "HKUST Library"
+    },
+    {
+      "name": "imagineRio",
+      "url": "https://imaginerio.github.io/vikus-viewer/",
+      "note": "Rice University and partners"
+    },
+    {
+      "name": "Industriearchive Brandenburg",
+      "url": "https://industriearchive.museen-brandenburg.de/",
+      "note": "Museumsverband Brandenburg and partners"
+    },
+    {
+      "name": "INEL Dolgan Corpus",
+      "url": "https://inel.corpora.uni-hamburg.de/vikus_viewer/dolgan-1.0/",
+      "note": "University of Hamburg"
+    },
+    {
+      "name": "INEL Kamas Corpus",
+      "url": "https://inel.corpora.uni-hamburg.de/vikus_viewer/kamas-1.0/",
+      "note": "University of Hamburg"
+    },
+    {
+      "name": "INEL Selkup Corpus",
+      "url": "https://inel.corpora.uni-hamburg.de/vikus_viewer/selkup-1.0/",
+      "note": "University of Hamburg"
+    },
+    {
+      "name": "Kunst im öffentlichen Raum Pankow",
+      "url": "https://berlinopensource.de/projekt/kunst_pankow/",
+      "note": "Galerie Pankow, kulturBdigital and CityLAB Berlin"
+    },
+    {
+      "name": "Les Fabriques",
+      "url": "https://digital.inha.fr/fabriques-vikus/",
+      "note": "BnF and INHA, Paris"
+    },
+    {
+      "name": "Lewerentz digitala samling",
+      "url": "https://arkdes.se/lewerentz-prototyp/",
+      "note": "ArkDes"
+    },
+    {
+      "name": "Linked Stage Graph",
+      "url": "https://slod.fiz-karlsruhe.de/vikus/",
+      "note": "FIZ Karlsruhe and partners"
+    },
+    {
+      "name": "Materialität, Textsorten, Schreiberhände",
+      "url": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/d5758755-bea8-4312-bad3-7b3bb56d36c2/content#page=14",
+      "note": "Svenja A. Gülden, AKU Mainz"
+    },
+    {
+      "name": "Midiateca FAU-UFRJ",
+      "url": "https://mechlerc.github.io/vikus-viewer-midiateca/",
+      "note": "Universidade Federal do Rio de Janeiro"
+    },
+    {
+      "name": "Museu da Literatura Brasileira",
+      "url": "https://museudaliteratura.com.br/"
+    },
+    {
+      "name": "Nationalmuseum",
+      "url": "https://riksantikvarieambetet.github.io/VIKUS-Viewer-Nationalmuseum/",
+      "note": "Swedish National Heritage Board"
+    },
+    {
+      "name": "New World Nature",
+      "url": "https://www.hamilton.edu/offices/lits/digital-scholarship-collaborative/projects-pages/new-world-nature",
+      "note": "Hamilton College"
+    },
+    {
+      "name": "Nico and the Navigators",
+      "url": "https://archiv.navigators.de/"
+    },
+    {
+      "name": "noBody: Produktionsgeschichte",
+      "url": "https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Waltz",
+      "note": "Sasha Waltz & Guests"
+    },
+    {
+      "name": "Nonverbales Theater in Ost-Berlin",
+      "url": "https://kultur-b-digital.de/wissen/vermittlung-kunstpraxis/visualisierung-digitaler-sammlungen-im-web/#Mime",
+      "note": "Mime Centrum and partners"
+    },
+    {
+      "name": "PA-X Peace Agreements",
+      "url": "https://peacerep.github.io/peacerep_vikus/",
+      "note": "PeaceRep"
+    },
+    {
+      "name": "Palais Beauharnais",
+      "url": "https://www.dfk-paris.org/de/department/digital-humanities-601.html",
+      "note": "German Center for Art History Paris"
+    },
+    {
+      "name": "Pamphlets of the Seven Years’ War",
+      "url": "https://vikusviewer.fh-potsdam.de/recs/",
+      "note": "UCLAB, SPSG and Research Center Sanssouci"
+    },
+    {
+      "name": "Past Visions",
+      "url": "https://vikusviewer.fh-potsdam.de/fw4/",
+      "note": "UCLAB and Prussian Palaces and Gardens Foundation"
+    },
+    {
+      "name": "Petrus Peregrinus: Epistola de magnete",
+      "url": "https://www.raramagnetica.de/peregrinus/vikus/",
+      "note": "Christoph Sander"
+    },
+    {
+      "name": "Prussian Coins",
+      "url": "https://vikusviewer.fh-potsdam.de/muenzen/",
+      "note": "UCLAB and Prussian Palaces and Gardens Foundation"
+    },
+    {
+      "name": "Rara Magnetica",
+      "url": "https://www.raramagnetica.de/vikus/vismag/",
+      "note": "Christoph Sander"
+    },
+    {
+      "name": "Riksarkivet search prototype",
+      "url": "https://github.com/Riksarkivet/ra-sokprototyper#readme",
+      "note": "Swedish National Archives"
+    },
+    {
+      "name": "Signatures of Friendship",
+      "url": "https://csmc.demo.hcds.uni-hamburg.de/",
+      "note": "University of Hamburg, CSMC"
+    },
+    {
+      "name": "Situated Views",
+      "url": "https://imoreirasalles.github.io/vikus-viewer/",
+      "note": "Instituto Moreira Salles"
+    },
+    {
+      "name": "SmartSquare",
+      "url": "https://amh.de/jetzt-gehts-los-smartsquare-wird-am-hamburger-domplatz-sichtbar/",
+      "note": "HafenCity University and Archäologisches Museum Hamburg"
+    },
+    {
+      "name": "The Sphere: Numerical Tables",
+      "url": "https://sphaera.mpiwg-berlin.mpg.de/vikusTables/",
+      "note": "Max Planck Institute for the History of Science"
+    },
+    {
+      "name": "The Sphere: Scientific Illustrations",
+      "url": "https://sphaera.mpiwg-berlin.mpg.de/visualizations.html#scientific-illustrations",
+      "note": "Max Planck Institute for the History of Science"
+    },
+    {
+      "name": "Visual Contagions: Cars",
+      "url": "https://www.unige.ch/visualcontagions/expositions/jeu-de-paume-the-project/ivblockbusters/bagnoles",
+      "note": "Nicola Carboni, University of Geneva"
+    },
+    {
+      "name": "Visualizing the Bührle Collection",
+      "url": "https://cpietsch.github.io/kunsthaus-viewer/",
+      "note": "Kunsthaus Zürich"
+    },
+    {
+      "name": "Von Bildern und Bienen",
+      "url": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/32b945c9-a346-4575-9d67-d4f3f696f7e7/content#page=14",
+      "note": "Simone Gerhards and Tobias Konrad, AKU Mainz"
+    },
+    {
+      "name": "Working Women",
+      "url": "https://birte-nbr.github.io/vikus-viewer/",
+      "note": "Birte Neubauer, FAU and Museum für Kommunikation Bern"
+    }
+  ],
+  "experiments": [
+    {
+      "name": "ACAI",
+      "url": "https://felixnam.github.io/acai-vikus/",
+      "note": "FelixNam"
+    },
+    {
+      "name": "ARTigo Viewer",
+      "url": "https://www.harald-klinke.de/projects",
+      "note": "Harald Klinke"
+    },
+    {
+      "name": "BenLo Explorer",
+      "url": "https://benlo-explorer.github.io/"
+    },
+    {
+      "name": "CAR-E",
+      "url": "https://information-design-lab.github.io/gruppi/visual-contagions",
+      "note": "Margherita Zotti"
+    },
+    {
+      "name": "CN Queer Story",
+      "url": "https://swae-way.github.io/CNQueerStory/"
+    },
+    {
+      "name": "Cybersyn Boxes / Stafford Beer Archive",
+      "url": "https://ricardovv.github.io/ricardov_web_2026/vikus-viewer/",
+      "note": "Ricardo Vega Mora"
+    },
+    {
+      "name": "Digitizing Seth",
+      "url": "https://orbi.uliege.be/handle/2268/326344",
+      "note": "Jorke Grotenhuis"
+    },
+    {
+      "name": "Dura-Europos Field Photographs",
+      "url": "https://github.com/adalen04/dura-vikus"
+    },
+    {
+      "name": "Erinnerungen an die SLB Dresden",
+      "url": "https://robertcornelisschuppe.github.io/Erinnerungen-an-die-SLB/"
+    },
+    {
+      "name": "EvoInt Tracker v2",
+      "url": "https://github.com/EvoInt-Tracker/EvoInt-Tracker.github.io",
+      "note": "Marten-Ka"
+    },
+    {
+      "name": "FLIR Scene/Cluster Explorer",
+      "url": "https://github.com/Kazzu00/flir-leakage-pipeline/blob/9c951f150af30063012d00f93e2551dc20b7ab2e/docs/vikus_explorer.md",
+      "note": "Kazzu00"
+    },
+    {
+      "name": "Friedrich Sellows Exkursionsberichte",
+      "url": "https://laura-kaiser.github.io/mfn-selexk-vikusviewer/",
+      "note": "Laura Kaiser"
+    },
+    {
+      "name": "HAIT VikusViewer",
+      "url": "https://github.com/tihenning/HAIT_vikusviewer"
+    },
+    {
+      "name": "Handritade Kartverk",
+      "url": "https://byabbe.se/handritade-kartor/",
+      "note": "Abbe98"
+    },
+    {
+      "name": "KoVox / Recital Museum",
+      "url": "https://kovox.co.kr/viewer/",
+      "note": "Minji Kim"
+    },
+    {
+      "name": "Lego Sets 1955–2019",
+      "url": "https://github.com/vikusviewer/vikus-viewer/blob/7c42d3c52bffd55d57a0e1c84f931dbcb40d45d5/README.md#gallery",
+      "note": "Pin0"
+    },
+    {
+      "name": "Léonie Geisendorf",
+      "url": "https://k3lson.github.io/Leonie-Gesiendorf-Visualization/",
+      "note": "K3lson"
+    },
+    {
+      "name": "Lewerentz without a time axis",
+      "url": "https://github.com/Abbe98/vikus-lewerentz",
+      "note": "Abbe98"
+    },
+    {
+      "name": "Making Visible",
+      "url": "https://github.com/funkosaur/makingvisible2/blob/HEAD/public/data/long-hospital/config.json",
+      "note": "funkosaur"
+    },
+    {
+      "name": "Making Visible: Design Council Photographic Collection",
+      "url": "https://github.com/funkosaur/makingvisible/tree/HEAD/data/long-hospital",
+      "note": "funkosaur"
+    },
+    {
+      "name": "OECD Forum Viewer",
+      "url": "https://gitvfd.github.io/oecdforum-vikus-view/",
+      "note": "gitvfd"
+    },
+    {
+      "name": "Paul Mellon Centre",
+      "url": "https://alltheakhlaq.github.io/pmc-vikus-viewer/",
+      "note": "alltheakhlaq"
+    },
+    {
+      "name": "Picturing the Mind",
+      "url": "https://mnoichl.github.io/apicturehelduscaptive/",
+      "note": "Maximilian Noichl"
+    },
+    {
+      "name": "Prompted Identities",
+      "url": "https://ari01f.github.io/Prompted-Identities/",
+      "note": "ari01f"
+    },
+    {
+      "name": "Qingshan Hall Stone Network",
+      "url": "https://graceartstudio.github.io/qingshantang-stone-network/"
+    },
+    {
+      "name": "Recent Acquisitions",
+      "url": "https://bzweig633.github.io/vikus-nga/",
+      "note": "bzweig633, with NGA open data"
+    },
+    {
+      "name": "SMK Oil Paintings",
+      "url": "https://byabbe.se/smk-vikus-viewer/",
+      "note": "Abbe98"
+    },
+    {
+      "name": "Städel Collection",
+      "url": "https://vikusviewer.fh-potsdam.de/staedel/",
+      "note": "Demo"
+    },
+    {
+      "name": "Stadtmuseum prototype",
+      "url": "https://cpietsch.github.io/vikus-viewer-stadtmuseum/"
+    },
+    {
+      "name": "Stadtmuseum X AI",
+      "url": "https://sebastianruffberlin.github.io/stadtmuseum-viewer/",
+      "note": "Sebastian Ruff"
+    },
+    {
+      "name": "Veros geheime Bibliothek",
+      "url": "https://veronika-szuecs.com/vis/",
+      "note": "Veronika Szücs"
+    },
+    {
+      "name": "Vincent van Gogh",
+      "url": "https://vikusviewer.fh-potsdam.de/vangogh/",
+      "note": "Demo with data from the Van Gogh Museum"
+    },
+    {
+      "name": "Wadi Abu Subeira rock art prototype",
+      "url": "https://github.com/cpietsch/amu-test/tree/HEAD/data"
+    },
+    {
+      "name": "WiM: Wissenschaftler*innen in den Medien",
+      "url": "https://m-k-schumacher.github.io/VikusViewerWiM/"
+    }
+  ]
+}

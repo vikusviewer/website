@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="de" path="/terms" title="Nutzungsbedingungen · VIKUS Viewer" description="Lizenzen und Nutzungsbedingungen für die Software VIKUS Viewer, den gehosteten Viewer und die Sammlungen, die auf vikusviewer.org gezeigt werden.">
+  <div class="container page-head">
+    <p class="label">Rechtliches</p>
+    <h1>Nutzungsbedingungen</h1>
+    <p class="lead">Die Software ist frei und Open Source. Der gehostete Viewer lässt sich in vernünftigem Rahmen kostenlos nutzen. Bilder und Daten der Sammlungen gehören ihren Institutionen.</p>
+  </div>
+  <section class="block alt">
+    <div class="container">
+      <h2 class="statement">Software</h2>
+      <div class="prose">
+      <p>Der <a href="https://github.com/vikusviewer/vikus-viewer" target="_blank" rel="noopener">VIKUS Viewer</a> steht unter der <a href="https://github.com/vikusviewer/vikus-viewer/blob/main/LICENSE.md" target="_blank" rel="noopener">MIT-Lizenz</a>. Sie dürfen ihn nutzen, anpassen, hosten und weitergeben, auch kommerziell, solange Sie den Urheberrechts- und Lizenzhinweis beibehalten.</p>
+      <p>Die Skripte, der IIIF-Generator und sein Frontend in der <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">Organisation vikusviewer</a> stehen ebenfalls unter der MIT-Lizenz. Die Beispieldaten in vikus-viewer-data fallen nicht darunter. Sie gehören den Institutionen, von denen sie stammen.</p>
+      <p>Diese Bedingungen ändern keine dieser Lizenzen, und sie gelten nicht, wenn Sie die Software auf Ihrer eigenen Infrastruktur betreiben.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/vikusviewer/vikus-viewer/blob/main/LICENSE.md" target="_blank" rel="noopener">MIT-Lizenz</a>
+        <a class="button" href="https://github.com/vikusviewer" target="_blank" rel="noopener">Code auf GitHub</a>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="container">
+      <h2 class="statement">Gehosteter Viewer</h2>
+      <div class="prose">
+      <p>Unter <a href="https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json" target="_blank" rel="noopener">viewer.vikusviewer.org</a> hosten wir eine Kopie des Viewers, die eine Sammlung über die Adresse ihrer <code>config.json</code> anzeigen kann. Ihre Daten und Bilder bleiben auf Ihrem Server. Der Browser der Person, die die Sammlung ansieht, lädt sie direkt von dort, und wir speichern sie nicht.</p>
+      <ul>
+        <li>Der gehostete Viewer ist kostenlos nutzbar, auch für Institutionen und Unternehmen.</li>
+        <li>Wir bieten ihn ohne Zusage zur Verfügbarkeit an, und er kann sich mit der Software verändern. Wenn eine Sammlung unverändert online bleiben muss, hosten Sie eine eigene Kopie des Viewers.</li>
+        <li>Sie sind für die Inhalte verantwortlich, die Sie damit zeigen, und dafür, dass Sie die nötigen Rechte haben.</li>
+        <li>Wir können Nutzungen sperren, die rechtswidrig sind oder den Dienst für andere beeinträchtigen.</li>
+      </ul>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json" target="_blank" rel="noopener">Gehosteten Viewer öffnen</a>
+      </div>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="container">
+      <h2 class="statement">Sammlungen, Bilder und Daten</h2>
+      <div class="prose">
+      <p>Die Sammlungen, die auf dieser Website gezeigt oder verlinkt werden, stellen die Institutionen und Personen bereit, die sie veröffentlicht haben. Bilder und Metadaten gehören weiterhin ihnen, und die Softwarelizenz erfasst sie nicht. Bevor Sie etwas davon weiterverwenden, prüfen Sie die Angaben zu Rechten und Namensnennung der jeweiligen Sammlung.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="container">
+      <h2 class="statement">Name</h2>
+      <div class="prose">
+      <p>Sie dürfen gern sagen, dass Ihr Projekt mit VIKUS Viewer gebaut ist, und hierher verlinken. Bitte verwenden Sie den Namen nicht so, dass der Eindruck entsteht, das VIKUS-Viewer-Projekt betreibe oder unterstütze Ihr Projekt oder Ihren Dienst, wenn das nicht der Fall ist.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="container">
+      <h2 class="statement">Keine Gewährleistung</h2>
+      <div class="prose">
+      <p>Die Software und die Dienste auf vikusviewer.org werden so bereitgestellt, wie sie sind, ohne jede Gewährleistung, soweit das Gesetz es zulässt. Einzelheiten zur Software stehen in ihrer Lizenz.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="container">
+      <h2 class="statement">Fragen</h2>
+      <div class="prose">
+      <p>Bei Fragen zur Nutzung der Software, des gehosteten Viewers oder des Namens schreiben Sie an <a href="mailto:hello@vikusviewer.org">hello@vikusviewer.org</a>.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="mailto:hello@vikusviewer.org">Schreiben Sie uns</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,35 +1,44 @@
 # vikusviewer.org
 
-The website of [VIKUS Viewer](https://vikusviewer.org).
+The website of [VIKUS Viewer](https://vikusviewer.org), in English and German.
 
-The design is based on the original VIKUS Viewer microsite from 2018. It is plain HTML and CSS with no build step and no external requests. The only JavaScript is `assets/site.js` (arrow buttons of the collections band, "Show all" button of the project list) and `assets/theme.js` (light and dark theme). GitHub Pages serves the repository root as it is.
+The design is based on the original VIKUS Viewer microsite from 2018. The site is built with [Astro](https://astro.build) into plain HTML and CSS with no external requests. The only JavaScript in the browser is `assets/site.js` (arrow buttons of the collections band, "Show all" button of the project list) and `assets/theme.js` (light and dark theme).
+
+## Languages
+
+English pages are at the top level (`/about`), German pages under `/de/` (`/de/about`). Both use the same file names, so the language switch in the top bar always leads to the same page in the other language. A change to a text belongs in both languages.
 
 ## Edit
 
-- `index.html`: the start page
-- `about.html`, `roadmap.html`, `partnership.html`, `terms.html`, `imprint.html`, `privacy.html`: text pages. Each starts with a `.page-head`; the content is a series of `<section class="block">` bands, every second one with `alt`, each with an `h2.statement` and a `.prose` column or cards
-- `sitemap.xml`: add new pages here
-- `assets/style.css`: all styles
-- `assets/motif-*.svg`: the three motifs (time and tags are from the viewer, texture is new)
-- `assets/collections/`: screenshots of the showcased collections (WebP)
-- `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
-- `CNAME`: the custom domain for GitHub Pages
-- `favicon.svg`: the same icon as SVG, black in light mode and white in dark mode (browsers that support SVG favicons use it)
-- `favicon.ico`: the original VIKUS Viewer favicon (also as `assets/icon.png` and `assets/apple-touch-icon.png`)
+- `src/layouts/Base.astro`: the frame of every page (head, top bar, language switch, footer)
+- `src/i18n/ui.ts`: the texts of the top bar and footer in both languages
+- `src/components/Home.astro`: the start page, with its English and German texts at the top
+- `src/data/collections.ts`: the collections in the band on the start page, with their colours
+- `src/data/projects.json`: the project list "In use"; `src/data/projects.ts` holds the German wording of the notes
+- `src/pages/*.astro`: the English text pages; `src/pages/de/*.astro`: the German ones. Each starts with a `.page-head`; the content is a series of `<section class="block">` bands, every second one with `alt`, each with an `h2.statement` and a `.prose` column or cards
+- `public/`: files that are published as they are
+  - `assets/style.css`: all styles
+  - `assets/motif-*.svg`: the three motifs (time and tags are from the viewer, texture is new)
+  - `assets/collections/`: screenshots of the showcased collections (WebP)
+  - `assets/fonts/`: Lato, self-hosted (SIL Open Font License, see `OFL.txt`)
+  - `sitemap.xml`: add new pages here, in both languages
+  - `CNAME`: the custom domain for GitHub Pages
+  - `favicon.svg`, `favicon.ico`: the original VIKUS Viewer favicon (also as `assets/icon.png` and `assets/apple-touch-icon.png`); the SVG is black in light mode and white in dark mode
 
-Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Links within vikusviewer.org and `mailto:` links stay as they are.
-
-To add a collection, copy one of the `<li class="collection">` blocks in `index.html` and set its colours in the `style` attribute.
+Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Links within vikusviewer.org and `mailto:` links stay as they are. Links within the site start with `/` and have no `.html` (`/about`, `/de/about`).
 
 ## Preview locally
 
 ```
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:4321. `npm run build` writes the finished site to `dist/`.
 
-Pages link to each other without `.html` (`/about`), which GitHub Pages resolves. In the local preview, add `.html` by hand.
+## Publish
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, Pages must have "GitHub Actions" as its source.
 
 ## Links
 
