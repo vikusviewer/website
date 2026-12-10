@@ -7,7 +7,7 @@ export const defaultLang: Lang = "en";
 
 // Address of the newsletter sign-up (a Cloudflare Worker). While it is empty,
 // the sign-up form in the footer is not shown.
-export const newsletterEndpoint = "";
+export const newsletterEndpoint = "https://newsletter.vikusviewer.org/subscribe";
 
 export const ui = {
   en: {
