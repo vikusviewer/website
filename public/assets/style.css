@@ -310,7 +310,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* Footer: dark in both themes ----------------------------------------- */
 
 .footer { padding: var(--band) 0 2.5rem; background: var(--footer-bg); color: rgba(255, 255, 255, 0.72); font-size: var(--fs-small); color-scheme: dark; --focus: var(--cream); }
-.footer .container { display: grid; grid-template-columns: 1fr auto auto; gap: 2rem clamp(2rem, 6vw, 4.5rem); }
+.footer .container { display: grid; grid-template-columns: 1fr auto; gap: 2rem clamp(2rem, 6vw, 4.5rem); }
 .footer a { color: #fff; }
 .credits { max-width: 38em; }
 .credits p + p { margin-top: 0.75rem; }
@@ -456,7 +456,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .paths { grid-template-columns: 1fr; }
   .paths p { margin-inline: auto; }
   .circle.static { justify-self: center; }
-  .footer .container { grid-template-columns: 1fr 1fr; }
+  .footer .container { grid-template-columns: 1fr; }
   .phases, .feature-grid.two, .notes { grid-template-columns: 1fr; }
   .credits { grid-column: 1 / -1; }
 }
