@@ -1,6 +1,8 @@
 ---
-// The start page, in both languages. The texts are in the two blocks below;
-// the collections and the project list come from src/data.
+// The start page, in both languages. It holds the whole site apart from the
+// legal pages and the documentation: the navigation in the top bar jumps to its
+// sections. The texts are in the two blocks below; the collections and the
+// project list come from src/data.
 import Base from "../layouts/Base.astro";
 import { href, type Lang } from "../i18n/ui";
 import { collections } from "../data/collections";
@@ -11,6 +13,7 @@ const { lang } = Astro.props;
 const count = institutions.length + experiments.length;
 const ext = 'target="_blank" rel="noopener"';
 const mail = "mailto:hello@vikusviewer.org";
+const hosted = "https://viewer.vikusviewer.org/?config=https://vikusviewer.fh-potsdam.de/fw4/vis/data/config.json";
 
 const texts = {
   en: {
@@ -42,16 +45,74 @@ const texts = {
     showAll: `Show all ${count} projects`,
     showFewer: "Show fewer",
     indexNote: `Built with VIKUS Viewer, from A to Z. There are also integrations and pipelines for <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus" ${ext}>Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed" ${ext}>WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface" ${ext}>WordPress export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator" ${ext}>IIIF</a> and <a href="https://github.com/digitalhumanists/corpus-services" ${ext}>language corpora</a>. Is yours missing? <a href="${mail}">Tell us</a>.`,
+    partnership: "Partnership",
+    partnershipTitle: "Free and open source. Institutions that use it can help keep it maintained.",
+    partnershipLead: "A yearly contribution from institutions pays for maintenance, documentation and the work on the <a href=\"#roadmap\">roadmap</a>. In return, Supporters and Sustaining Partners get the services listed below.",
+    levels: [
+      ["Open source", [
+        "Use the viewer, the scripts and the documentation under the MIT License.",
+        "Host your collection on your own server.",
+        "Use the hosted viewer.",
+        "Have your collection listed on this website.",
+      ]],
+      ["Supporter", [
+        "We host your collection, images included, at your-name.vikusviewer.org or under your own domain. Up to 20,000 items, larger collections by arrangement.",
+        "We keep your viewer up to date. If you host it yourself, we help you update it once a year.",
+        "A training session once a year.",
+        "Support by email.",
+      ]],
+      ["Sustaining Partner", [
+        "Everything in Supporter, for several collections.",
+        "Your contribution pays for new features and for version 2.",
+        "A say in the priorities for each year.",
+        "Early access to version 2 and to new features.",
+        "Listed as a partner on this website, with your logo.",
+      ]],
+    ],
+    partnershipNote: "Supporters and Sustaining Partners decide every year whether to continue. Contributions are invoiced as a service. Nothing in the open source level depends on a partnership.",
     forInstitutions: "For institutions",
     institutionsTitle: "Bring your collection online with VIKUS Viewer",
     fundTitle: "Fund open-source development",
-    fundText: `A yearly contribution from your institution pays for maintenance, documentation and new features. The <a href="${href(lang, "/partnership")}">partnership</a> page lists what you get in return.`,
+    fundText: "Become a Supporter or Sustaining Partner. Write to us and we will tell you about the yearly contribution.",
     fundButton: "Ask about funding",
     fundSubject: "Funding open-source development",
     customTitle: "Commission a customization",
     customText: `We adapt the viewer to your collection, with its own design, views and data, as we did for the <a href="https://cpietsch.github.io/kunsthaus-viewer/" ${ext}>Bührle Collection</a> at Kunsthaus Zürich.`,
     customButton: "Ask about a customization",
     customSubject: "Customization",
+    roadmap: "Roadmap",
+    roadmapTitle: "What we are working on, and what comes after",
+    phases: [
+      ["Now", [
+        `<a href="https://github.com/vikusviewer/vikus-viewer/releases/tag/v1.0.0" ${ext}>Version 1</a> is the viewer as it is today.`,
+        `The project has its own <a href="https://github.com/vikusviewer" ${ext}>organization on GitHub</a> and this website.`,
+        `A <a href="${hosted}" ${ext}>hosted viewer</a> opens any collection from the address of its <code>config.json</code>.`,
+        `<a href="#partnership">Partnerships</a> for institutions that want to support the project.`,
+      ]],
+      ["Next", [
+        "<strong>Demo collections</strong> on vikusviewer.org.",
+        "<strong>Documentation</strong> on this website.",
+      ]],
+      ["Later", [
+        "<strong>Version 2.</strong> A more modular viewer. Collections built with version 1 will keep working.",
+        "<strong>A wizard.</strong> Upload images and metadata, get a viewer to look at or download. Free for up to 10,000 items, previews kept for two weeks.",
+        "<strong>Hosting</strong> for institutions.",
+      ]],
+    ],
+    roadmapNote: `There are no dates yet. If something here would help you, <a href="${mail}">tell us</a>.`,
+    about: "About",
+    aboutTitle: "Where VIKUS Viewer comes from and how to take part",
+    principles: [
+      ["The whole collection at a glance", "Every object is visible from the start. Patterns across time and themes show up before anyone types a search term."],
+      ["Your collection stays yours", "Images and metadata stay on your own server. The viewer needs your images, a spreadsheet of metadata, a configuration file and a short text about the collection."],
+      ["Built to stay online", "There is no database and no server-side logic. A collection that works today keeps working for years, without maintenance."],
+      ["Open source, open to change", "The code is free to use and adapt under the MIT License. Many projects have built their own versions and integrations."],
+    ],
+    notes: [
+      ["How the project is organized", `VIKUS Viewer grew out of the research project VIKUS at the University of Applied Sciences Potsdam and has been open source since 2017. It is based on the visualization code behind <a href="https://uclab.fh-potsdam.de/fw4/en/" ${ext}>Past Visions</a>, a collaborative effort by Katrin Glinka, Christopher Pietsch and Marian Dörk at the Urban Complexity Lab. The project is led and maintained by Christopher Pietsch, together with contributors on <a href="https://github.com/vikusviewer" ${ext}>GitHub</a>.`],
+      ["Take part", `Report a problem or suggest an idea in the <a href="https://github.com/vikusviewer/vikus-viewer/issues" ${ext}>issues</a>, or contribute code and documentation with the help of the <a href="https://github.com/vikusviewer/.github/blob/main/CONTRIBUTING.md" ${ext}>contributing guide</a>. For everything else, write to <a href="${mail}">hello@vikusviewer.org</a>.`],
+      ["Cite", `Katrin Glinka, Christopher Pietsch and Marian Dörk (2017). <a href="https://www.digitalhumanities.org/dhq/vol/11/2/000290/000290.html" ${ext}>Past Visions and Reconciling Views: Visualizing Time, Texture and Themes in Cultural Collections</a>. <em>Digital Humanities Quarterly</em>, 11(2).`],
+    ],
   },
   de: {
     title: "VIKUS Viewer: Kulturelle Sammlungen entlang von Zeit, Textur und Themen erkunden",
@@ -82,16 +143,74 @@ const texts = {
     showAll: `Alle ${count} Projekte anzeigen`,
     showFewer: "Weniger anzeigen",
     indexNote: `Mit VIKUS Viewer gebaut, von A bis Z. Dazu kommen Integrationen und Pipelines für <a href="https://gitlab.com/Daniel-KM/Omeka-S-module-Vikus" ${ext}>Omeka&nbsp;S</a>, <a href="https://github.com/mateuswetah/vikus-viewer-embed" ${ext}>WordPress</a>, <a href="https://github.com/technologiestiftung/vikus-wordpress-interface" ${ext}>WordPress-Export</a>, <a href="https://github.com/vikusviewer/vikus-IIIF-generator" ${ext}>IIIF</a> und <a href="https://github.com/digitalhumanists/corpus-services" ${ext}>Sprachkorpora</a>. Fehlt Ihr Projekt? <a href="${mail}">Schreiben Sie uns</a>.`,
+    partnership: "Partnerschaft",
+    partnershipTitle: "Frei und Open Source. Institutionen, die ihn nutzen, können dazu beitragen, dass er gepflegt wird.",
+    partnershipLead: "Ein jährlicher Beitrag von Institutionen finanziert Wartung, Dokumentation und die Arbeit an der <a href=\"#roadmap\">Roadmap</a>. Dafür erhalten Supporter und Sustaining Partner die unten genannten Leistungen.",
+    levels: [
+      ["Open Source", [
+        "Viewer, Skripte und Dokumentation unter der MIT-Lizenz nutzen.",
+        "Die Sammlung auf dem eigenen Server hosten.",
+        "Den gehosteten Viewer nutzen.",
+        "Die Sammlung auf dieser Website aufführen lassen.",
+      ]],
+      ["Supporter", [
+        "Wir hosten Ihre Sammlung samt Bildern unter <span style=\"white-space: nowrap\">ihr-name.vikusviewer.org</span> oder unter Ihrer eigenen Domain. Bis zu 20.000 Objekte, größere Sammlungen nach Absprache.",
+        "Wir halten Ihren Viewer aktuell. Wenn Sie ihn selbst hosten, helfen wir Ihnen einmal im Jahr beim Update.",
+        "Eine Schulung pro Jahr.",
+        "Support per E-Mail.",
+      ]],
+      ["Sustaining Partner", [
+        "Alle Leistungen der Stufe Supporter, für mehrere Sammlungen.",
+        "Ihr Beitrag finanziert neue Funktionen und Version 2.",
+        "Mitsprache bei den Prioritäten jedes Jahres.",
+        "Früher Zugang zu Version 2 und zu neuen Funktionen.",
+        "Nennung als Partner auf dieser Website, mit Ihrem Logo.",
+      ]],
+    ],
+    partnershipNote: "Supporter und Sustaining Partner entscheiden jedes Jahr neu, ob sie weitermachen. Die Beiträge werden als Dienstleistung in Rechnung gestellt. Nichts in der Stufe Open Source hängt von einer Partnerschaft ab.",
     forInstitutions: "Für Institutionen",
     institutionsTitle: "Bringen Sie Ihre Sammlung mit VIKUS Viewer ins Netz",
     fundTitle: "Open-Source-Entwicklung fördern",
-    fundText: `Ein jährlicher Beitrag Ihrer Institution finanziert Wartung, Dokumentation und neue Funktionen. Was Sie dafür erhalten, steht auf der Seite <a href="${href(lang, "/partnership")}">Partnerschaft</a>.`,
+    fundText: "Werden Sie Supporter oder Sustaining Partner. Schreiben Sie uns, und wir nennen Ihnen den jährlichen Beitrag.",
     fundButton: "Förderung anfragen",
     fundSubject: "Förderung der Open-Source-Entwicklung",
     customTitle: "Anpassung beauftragen",
     customText: `Wir passen den Viewer an Ihre Sammlung an, mit eigenem Design, eigenen Ansichten und Daten, wie bei der <a href="https://cpietsch.github.io/kunsthaus-viewer/" ${ext}>Sammlung Bührle</a> am Kunsthaus Zürich.`,
     customButton: "Anpassung anfragen",
     customSubject: "Anpassung",
+    roadmap: "Roadmap",
+    roadmapTitle: "Woran wir arbeiten und was danach kommt",
+    phases: [
+      ["Jetzt", [
+        `<a href="https://github.com/vikusviewer/vikus-viewer/releases/tag/v1.0.0" ${ext}>Version 1</a> ist der Viewer, wie er heute ist.`,
+        `Das Projekt hat eine eigene <a href="https://github.com/vikusviewer" ${ext}>Organisation auf GitHub</a> und diese Website.`,
+        `Ein <a href="${hosted}" ${ext}>gehosteter Viewer</a> öffnet jede Sammlung über die Adresse ihrer <code>config.json</code>.`,
+        `<a href="#partnership">Partnerschaften</a> für Institutionen, die das Projekt unterstützen möchten.`,
+      ]],
+      ["Als Nächstes", [
+        "<strong>Demo-Sammlungen</strong> auf vikusviewer.org.",
+        "<strong>Dokumentation</strong> auf dieser Website.",
+      ]],
+      ["Später", [
+        "<strong>Version 2.</strong> Ein modularer Viewer. Sammlungen, die mit Version 1 gebaut wurden, funktionieren weiter.",
+        "<strong>Ein Assistent.</strong> Bilder und Metadaten hochladen und einen Viewer zum Ansehen oder Herunterladen erhalten. Kostenlos für bis zu 10.000 Objekte, Vorschauen bleiben zwei Wochen erhalten.",
+        "<strong>Hosting</strong> für Institutionen.",
+      ]],
+    ],
+    roadmapNote: `Termine gibt es noch nicht. Wenn Ihnen etwas davon helfen würde, <a href="${mail}">sagen Sie es uns</a>.`,
+    about: "Über das Projekt",
+    aboutTitle: "Woher VIKUS Viewer kommt und wie man mitmachen kann",
+    principles: [
+      ["Die ganze Sammlung auf einen Blick", "Jedes Objekt ist von Anfang an sichtbar. Muster über Zeit und Themen zeigen sich, bevor jemand einen Suchbegriff eintippt."],
+      ["Ihre Sammlung bleibt bei Ihnen", "Bilder und Metadaten bleiben auf Ihrem eigenen Server. Der Viewer braucht Ihre Bilder, eine Tabelle mit Metadaten, eine Konfigurationsdatei und einen kurzen Text über die Sammlung."],
+      ["Gebaut, um online zu bleiben", "Es gibt keine Datenbank und keine serverseitige Logik. Eine Sammlung, die heute funktioniert, läuft über Jahre weiter, ohne Wartung."],
+      ["Open Source, offen für Veränderung", "Der Code steht unter der MIT-Lizenz und darf frei genutzt und angepasst werden. Viele Projekte haben eigene Fassungen und Integrationen gebaut."],
+    ],
+    notes: [
+      ["Wie das Projekt organisiert ist", `VIKUS Viewer ist aus dem Forschungsprojekt VIKUS an der Fachhochschule Potsdam hervorgegangen und seit 2017 Open Source. Er beruht auf dem Visualisierungscode von <a href="https://uclab.fh-potsdam.de/fw4/" ${ext}>Past Visions</a>, einer gemeinsamen Arbeit von Katrin Glinka, Christopher Pietsch und Marian Dörk am Urban Complexity Lab. Christopher Pietsch leitet und pflegt das Projekt, zusammen mit Mitwirkenden auf <a href="https://github.com/vikusviewer" ${ext}>GitHub</a>.`],
+      ["Mitmachen", `Melden Sie ein Problem oder schlagen Sie eine Idee in den <a href="https://github.com/vikusviewer/vikus-viewer/issues" ${ext}>Issues</a> vor, oder tragen Sie Code und Dokumentation bei. Dabei hilft der <a href="https://github.com/vikusviewer/.github/blob/main/CONTRIBUTING.md" ${ext}>Leitfaden für Beiträge</a> (auf Englisch). Für alles andere schreiben Sie an <a href="${mail}">hello@vikusviewer.org</a>.`],
+      ["Zitieren", `Katrin Glinka, Christopher Pietsch und Marian Dörk (2017). <a href="https://www.digitalhumanities.org/dhq/vol/11/2/000290/000290.html" ${ext} lang="en">Past Visions and Reconciling Views: Visualizing Time, Texture and Themes in Cultural Collections</a>. <em lang="en">Digital Humanities Quarterly</em>, 11(2).`],
+    ],
   },
 };
 const t = texts[lang];
@@ -115,7 +234,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true
     </picture>
   </section>
 
-  <section class="about">
+  <section class="intro">
     <div class="container">
       <p class="lead" set:html={t.lead} />
 
@@ -189,6 +308,25 @@ const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true
     </div>
   </section>
 
+  <section class="alt" id="partnership" aria-labelledby="partnership-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">{t.partnership}</p>
+        <h2 class="statement" id="partnership-title">{t.partnershipTitle}</h2>
+        <p class="section-lead" set:html={t.partnershipLead} />
+      </div>
+      <ul class="feature-grid levels" role="list">
+        {t.levels.map(([name, items]) => (
+          <li>
+            <h3>{name}</h3>
+            <ul>{items.map((item) => <li set:html={item} />)}</ul>
+          </li>
+        ))}
+      </ul>
+      <p class="page-note">{t.partnershipNote}</p>
+    </div>
+  </section>
+
   <section class="institutions" id="institutions">
     <div class="container">
       <div>
@@ -207,6 +345,49 @@ const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true
           </li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">{t.roadmap}</p>
+        <h2 class="statement" id="roadmap-title">{t.roadmapTitle}</h2>
+      </div>
+      <ol class="phases" role="list">
+        {t.phases.map(([name, items]) => (
+          <li>
+            <h3>{name}</h3>
+            <ul>{items.map((item) => <li set:html={item} />)}</ul>
+          </li>
+        ))}
+      </ol>
+      <p class="page-note" set:html={t.roadmapNote} />
+    </div>
+  </section>
+
+  <section class="alt" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">{t.about}</p>
+        <h2 class="statement" id="about-title">{t.aboutTitle}</h2>
+      </div>
+      <ul class="feature-grid two" role="list">
+        {t.principles.map(([name, text]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="notes" role="list">
+        {t.notes.map(([name, text]) => (
+          <li>
+            <h3>{name}</h3>
+            <p set:html={text} />
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

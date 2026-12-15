@@ -76,8 +76,9 @@ export const ui = {
   },
 } as const;
 
-// Address of a page in a language: href("de", "/about") is "/de/about",
-// href("en", "/about") is "/about". The start page is "/" and "/de/".
+// Address of a page in a language: href("de", "/terms") is "/de/terms",
+// href("en", "/terms") is "/terms". The start page is "/" and "/de/", and a
+// section of it is href("de", "/#about"), which is "/de/#about".
 export function href(lang: Lang, path: string): string {
   const [page, hash = ""] = path.split("#");
   const anchor = hash ? "#" + hash : "";

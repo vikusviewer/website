@@ -50,3 +50,33 @@
     button.textContent = open ? (button.getAttribute("data-less") || "Show fewer") : label;
   });
 })();
+
+// Top bar: a line below it once the page is scrolled, and the navigation
+// entry of the section that is in view is marked as current.
+(function () {
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+
+  var links = [].slice.call(bar.querySelectorAll('.nav a[href*="#"]'));
+  var sections = links.map(function (a) {
+    return document.getElementById(a.getAttribute("href").split("#")[1]);
+  });
+
+  function update() {
+    bar.classList.toggle("scrolled", window.scrollY > 4);
+    // The current section is the last one whose top has passed the upper third.
+    var line = window.innerHeight / 3;
+    var current = -1;
+    sections.forEach(function (section, i) {
+      if (section && section.getBoundingClientRect().top <= line) current = i;
+    });
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
