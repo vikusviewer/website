@@ -378,8 +378,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .phases > li:first-child strong { color: #000; }
 .phases > li:first-child code { background: rgba(0, 0, 0, 0.08); color: #000; }
 
-/* About: three short texts below the principles */
-.notes { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-top: var(--head-gap); }
+/* About: two short texts below the principles */
+.notes { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-top: var(--head-gap); }
 .notes li { padding-top: 1rem; border-top: 1px solid var(--line); }
 .notes h3 { font-size: var(--fs-h3); font-weight: 900; margin-bottom: 0.3rem; }
 .notes p { color: var(--muted); text-wrap: pretty; }

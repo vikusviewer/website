@@ -25,7 +25,7 @@ export const ui = {
     themeToDark: "Switch to dark theme",
     language: "Language",
     credits:
-      '<em>VIKUS Viewer</em> is <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">open source software</a>. It grew out of the research project <a href="https://uclab.fh-potsdam.de/vikus/" target="_blank" rel="noopener">VIKUS</a> (2014–2017) at the <a href="https://uclab.fh-potsdam.de" target="_blank" rel="noopener">Urban Complexity Lab</a> of the <a href="https://www.fh-potsdam.de" target="_blank" rel="noopener">University of Applied Sciences Potsdam</a>.',
+      '<em>VIKUS Viewer</em> was designed and developed by Christopher Pietsch and is <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">open source software on GitHub</a>. It is based on the visualization code behind <a href="https://uclab.fh-potsdam.de/fw4/en/" target="_blank" rel="noopener">Past Visions</a>, a collaborative effort by Katrin Glinka, Christopher Pietsch and Marian Dörk at the <a href="https://uclab.fh-potsdam.de" target="_blank" rel="noopener">Urban Complexity Lab</a> of the <a href="https://www.fh-potsdam.de" target="_blank" rel="noopener">University of Applied Sciences Potsdam</a> during the research project <a href="https://uclab.fh-potsdam.de/vikus/" target="_blank" rel="noopener">VIKUS</a> (2014–2017).',
     project: "Project",
     roadmap: "Roadmap",
     contact: "Contact",
@@ -58,7 +58,7 @@ export const ui = {
     themeToDark: "Zum dunklen Farbschema wechseln",
     language: "Sprache",
     credits:
-      '<em>VIKUS Viewer</em> ist <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">Open-Source-Software</a>. Er ist aus dem Forschungsprojekt <a href="https://uclab.fh-potsdam.de/vikus/" target="_blank" rel="noopener">VIKUS</a> (2014–2017) am <a href="https://uclab.fh-potsdam.de" target="_blank" rel="noopener">Urban Complexity Lab</a> der <a href="https://www.fh-potsdam.de" target="_blank" rel="noopener">Fachhochschule Potsdam</a> hervorgegangen.',
+      '<em>VIKUS Viewer</em> wurde von Christopher Pietsch gestaltet und entwickelt und ist <a href="https://github.com/vikusviewer" target="_blank" rel="noopener">Open-Source-Software auf GitHub</a>. Er beruht auf dem Visualisierungscode von <a href="https://uclab.fh-potsdam.de/fw4/" target="_blank" rel="noopener">Past Visions</a>, einer gemeinsamen Arbeit von Katrin Glinka, Christopher Pietsch und Marian Dörk am <a href="https://uclab.fh-potsdam.de" target="_blank" rel="noopener">Urban Complexity Lab</a> der <a href="https://www.fh-potsdam.de" target="_blank" rel="noopener">Fachhochschule Potsdam</a> im Forschungsprojekt <a href="https://uclab.fh-potsdam.de/vikus/" target="_blank" rel="noopener">VIKUS</a> (2014–2017).',
     project: "Projekt",
     roadmap: "Roadmap",
     contact: "Kontakt",
